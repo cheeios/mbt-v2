@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #F5F3EE;
+  --color-bg2: #ECEAE4;
+  --color-ink: #1A1917;
+  --color-ink2: #4A4845;
+  --color-ink3: #8A8884;
+  --color-border: rgba(26, 25, 23, 0.1);
+  --color-l1: #F6CF2B;
+  --color-l2: #D92B2B;
+  --color-l3: #F07020;
+  --color-l4: #7B4F2E;
+  --color-l5: #2D9E5F;
+  --color-l6: #1E5FA8;
+  --color-l7: #7B3FA0;
+  --color-l11: #F5E070;
+  --font-sans: var(--font-dm-sans), 'DM Sans', sans-serif;
+  --font-serif: var(--font-dm-serif-display), 'DM Serif Display', serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── CSS custom properties — mirrors the original HTML ── */
+:root {
+  --bg: #F5F3EE;
+  --bg2: #ECEAE4;
+  --ink: #1A1917;
+  --ink2: #4A4845;
+  --ink3: #8A8884;
+  --white: #FFFFFF;
+  --border: rgba(26, 25, 23, 0.1);
+  --l1: #F6CF2B;
+  --l2: #D92B2B;
+  --l3: #F07020;
+  --l4: #7B4F2E;
+  --l5: #2D9E5F;
+  --l6: #1E5FA8;
+  --l7: #7B3FA0;
+  --l11: #F5E070;
+  --nav-h: 60px;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography ── */
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* ── Fade-in animation ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Custom scrollbar for route lists ── */
+.route-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.route-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.route-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* ── Station diagram line ── */
+.stop-line::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 18px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--line-color, #ccc);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* ── Mobile responsive helpers ── */
+@media (max-width: 960px) {
+  .hero-stats {
+    position: static !important;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+  .two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .three-col-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section[id] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .hero-stats {
+    display: none !important;
+  }
+  .three-col-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+/* ── Line link hover ── */
+.line-link-hover:hover {
+  background: var(--bg2) !important;
+}
+
+/* ── Dropdown nav ── */
+.nav-dropdown {
+  position: relative;
+}
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 200px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(26, 25, 23, 0.1);
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown.open .nav-dropdown-menu {
+  display: block;
+}
+.nav-dropdown-item {
+  display: block;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.nav-dropdown-item:hover {
+  background: var(--bg2);
+  color: var(--ink);
 }
