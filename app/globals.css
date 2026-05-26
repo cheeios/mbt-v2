@@ -37,6 +37,32 @@
   --l7: #7B3FA0;
   --l11: #F5E070;
   --nav-h: 60px;
+  /* ── Always-dark surfaces (footer, stats bar, dark panels) ── */
+  --ink-surface: #1A1917;
+  /* ── Nav backdrop ── */
+  --nav-bg: rgba(245, 243, 238, 0.92);
+  /* ── Station/route tags ── */
+  --tag-rail-bg: #EBF2FB;
+  --tag-rail-color: #1E5FA8;
+  --tag-misc-bg: rgba(26, 25, 23, 0.06);
+  --tag-misc-color: #4A4845;
+}
+
+/* ── Dark mode (Option B: page inverts, always-dark panels stay dark) ── */
+[data-theme="dark"] {
+  --bg: #1C1A18;
+  --bg2: #252321;
+  --white: #252321;
+  --ink: #F0EDE8;
+  --ink2: #B0ADA8;
+  --ink3: #6A6866;
+  --border: rgba(245, 243, 238, 0.1);
+  --nav-bg: rgba(28, 26, 24, 0.92);
+  --tag-rail-bg: rgba(30, 95, 168, 0.22);
+  --tag-rail-color: #7EB8F7;
+  --tag-misc-bg: rgba(245, 243, 238, 0.08);
+  --tag-misc-color: #B0ADA8;
+  /* --ink-surface stays #1A1917 in dark mode — intentional */
 }
 
 /* ── Reset ── */
@@ -60,6 +86,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* ── Typography ── */

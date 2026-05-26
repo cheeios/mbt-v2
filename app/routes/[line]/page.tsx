@@ -92,7 +92,7 @@ export default async function LineDetailPage({ params }: Props) {
       {/* ── Stats bar ─────────────────────────────────────────── */}
       <div
         style={{
-          background: 'var(--ink)',
+          background: 'var(--ink-surface)',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
           overflowX: 'auto',
           WebkitOverflowScrolling: 'touch',
@@ -497,12 +497,13 @@ export default async function LineDetailPage({ params }: Props) {
                     alignItems: 'center',
                     gap: 5,
                     fontSize: 11,
-                    color: 'var(--l6)',
+                    color: 'var(--tag-rail-color)',
                   }}
                 >
                   <span
                     style={{
-                      background: '#EBF2FB',
+                      background: 'var(--tag-rail-bg)',
+                      color: 'var(--tag-rail-color)',
                       padding: '1px 5px',
                       borderRadius: 2,
                       fontSize: 9,
@@ -604,10 +605,10 @@ export default async function LineDetailPage({ params }: Props) {
                                   borderRadius: 2,
                                   whiteSpace: 'nowrap',
                                   ...(tag.cls === 'rail'
-                                    ? { background: '#EBF2FB', color: '#1E5FA8' }
+                                    ? { background: 'var(--tag-rail-bg)', color: 'var(--tag-rail-color)' }
                                     : {
-                                        background: 'rgba(26,25,23,0.06)',
-                                        color: '#4A4845',
+                                        background: 'var(--tag-misc-bg)',
+                                        color: 'var(--tag-misc-color)',
                                       }),
                                 }}
                               >

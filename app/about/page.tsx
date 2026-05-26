@@ -49,7 +49,7 @@ export default function AboutPage() {
       <PageHeader prev={{ label: 'Discussion', href: '/discussion' }} />
 
       {/* ── Origin opener ─────────────────────────────────────── */}
-      <section style={{ background: 'var(--ink)', padding: '80px 40px 100px' }}>
+      <section style={{ background: 'var(--ink-surface)', padding: '80px 40px 100px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <SecLabel dark>The origin</SecLabel>
           <FadeIn>
@@ -343,7 +343,7 @@ export default function AboutPage() {
           {/* Actions */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {/* Download PDF */}
-            <div style={{ background: 'var(--ink)', padding: '32px 28px' }}>
+            <div style={{ background: 'var(--ink-surface)', padding: '32px 28px' }}>
               <div
                 style={{
                   fontSize: 10,
@@ -455,7 +455,7 @@ export default function AboutPage() {
             </div>
 
             {/* AI disclosure */}
-            <div style={{ background: 'var(--ink)', padding: 28 }}>
+            <div style={{ background: 'var(--ink-surface)', padding: 28 }}>
               <div
                 style={{
                   fontSize: 10,

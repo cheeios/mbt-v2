@@ -82,7 +82,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${dmSans.variable} ${dmSerifDisplay.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Reads localStorage before first paint — prevents white flash on dark mode reload */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('mbt-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <Nav />
         <main>{children}</main>

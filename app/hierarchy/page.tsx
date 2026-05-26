@@ -29,54 +29,54 @@ export default function HierarchyPage() {
             <div>
               <svg width="100%" viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <style>{`.ht{font-family:Georgia,serif;font-style:italic;fill:#1A1917;text-anchor:middle;dominant-baseline:central;}`}</style>
+                  <style>{`.ht{font-family:Georgia,serif;font-style:italic;fill:var(--ink);text-anchor:middle;dominant-baseline:central;}`}</style>
                 </defs>
-                <polygon points="20,20 380,20 340,78 60,78" fill="#1A1917" opacity="0.07" />
-                <line x1="20" y1="20" x2="380" y2="20" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="20" y1="20" x2="60" y2="78" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="380" y1="20" x2="340" y2="78" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="60" y1="78" x2="340" y2="78" stroke="#1A1917" strokeWidth="1" />
+                <polygon points="20,20 380,20 340,78 60,78" fill="var(--ink)" opacity="0.07" />
+                <line x1="20" y1="20" x2="380" y2="20" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="20" y1="20" x2="60" y2="78" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="380" y1="20" x2="340" y2="78" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="60" y1="78" x2="340" y2="78" stroke="var(--ink)" strokeWidth="1" />
                 <text className="ht" x="200" y="49" fontSize="11">
                   Rail System | LRT 1, LRT 2, MRT 3, MRT 7, PNR
                 </text>
-                <polygon points="60,78 340,78 305,133 95,133" fill="#1A1917" opacity="0.04" />
-                <line x1="60" y1="78" x2="95" y2="133" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="340" y1="78" x2="305" y2="133" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="95" y1="133" x2="305" y2="133" stroke="#1A1917" strokeWidth="1" />
+                <polygon points="60,78 340,78 305,133 95,133" fill="var(--ink)" opacity="0.04" />
+                <line x1="60" y1="78" x2="95" y2="133" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="340" y1="78" x2="305" y2="133" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="95" y1="133" x2="305" y2="133" stroke="var(--ink)" strokeWidth="1" />
                 <text className="ht" x="200" y="106" fontSize="11">
                   Bus System | City Buses, Provincial Buses
                 </text>
-                <polygon points="95,133 305,133 272,186 128,186" fill="#1A1917" opacity="0.04" />
-                <line x1="95" y1="133" x2="128" y2="186" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="305" y1="133" x2="272" y2="186" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="128" y1="186" x2="272" y2="186" stroke="#1A1917" strokeWidth="1" />
+                <polygon points="95,133 305,133 272,186 128,186" fill="var(--ink)" opacity="0.04" />
+                <line x1="95" y1="133" x2="128" y2="186" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="305" y1="133" x2="272" y2="186" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="128" y1="186" x2="272" y2="186" stroke="var(--ink)" strokeWidth="1" />
                 <text className="ht" x="200" y="160" fontSize="11">
                   UV Express, Jeepney
                 </text>
-                <polygon points="128,186 272,186 241,238 159,238" fill="#1A1917" opacity="0.04" />
-                <line x1="128" y1="186" x2="159" y2="238" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="272" y1="186" x2="241" y2="238" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="159" y1="238" x2="241" y2="238" stroke="#1A1917" strokeWidth="1" />
+                <polygon points="128,186 272,186 241,238 159,238" fill="var(--ink)" opacity="0.04" />
+                <line x1="128" y1="186" x2="159" y2="238" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="272" y1="186" x2="241" y2="238" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="159" y1="238" x2="241" y2="238" stroke="var(--ink)" strokeWidth="1" />
                 <text className="ht" x="200" y="212" fontSize="10">
                   TNVS Cars, Taxi, Private Vehicles
                 </text>
-                <polygon points="159,238 241,238 214,302 186,302" fill="#1A1917" opacity="0.04" />
-                <line x1="159" y1="238" x2="186" y2="302" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="241" y1="238" x2="214" y2="302" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="186" y1="302" x2="214" y2="302" stroke="#1A1917" strokeWidth="1" />
+                <polygon points="159,238 241,238 214,302 186,302" fill="var(--ink)" opacity="0.04" />
+                <line x1="159" y1="238" x2="186" y2="302" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="241" y1="238" x2="214" y2="302" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="186" y1="302" x2="214" y2="302" stroke="var(--ink)" strokeWidth="1" />
                 <text className="ht" x="200" y="263" fontSize="10">
                   Tricycle, Motorcycle, Habal-habal
                 </text>
-                <polygon points="186,302 214,302 200,362" fill="#1A1917" opacity="0.08" />
-                <line x1="186" y1="302" x2="200" y2="362" stroke="#1A1917" strokeWidth="1.5" />
-                <line x1="214" y1="302" x2="200" y2="362" stroke="#1A1917" strokeWidth="1.5" />
+                <polygon points="186,302 214,302 200,362" fill="var(--ink)" opacity="0.08" />
+                <line x1="186" y1="302" x2="200" y2="362" stroke="var(--ink)" strokeWidth="1.5" />
+                <line x1="214" y1="302" x2="200" y2="362" stroke="var(--ink)" strokeWidth="1.5" />
                 <text className="ht" x="200" y="322" fontSize="10">
                   Bike, Walk
                 </text>
                 <text
                   fontFamily="Arial,sans-serif"
                   fontSize="9"
-                  fill="#8A8884"
+                  fill="var(--ink3)"
                   x="200"
                   y="400"
                   textAnchor="middle"
@@ -114,7 +114,7 @@ export default function HierarchyPage() {
                 className="two-col-grid"
                 style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginTop: 28 }}
               >
-                <div style={{ background: 'var(--ink)', color: 'white', padding: 24 }}>
+                <div style={{ background: 'var(--ink-surface)', color: 'white', padding: 24 }}>
                   <div
                     style={{
                       fontFamily: 'var(--font-serif)',

@@ -97,7 +97,7 @@ export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
             cx={toSvgX(lon).toFixed(1)}
             cy={toSvgY(lat).toFixed(1)}
             r={1.8}
-            fill="#F5F3EE"
+            style={{ fill: 'var(--bg)' }}
             stroke={color}
             strokeWidth={1.2}
           />
@@ -114,8 +114,7 @@ export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
             y={(y - s / 2).toFixed(1)}
             width={s}
             height={s}
-            fill="#F5F3EE"
-            stroke="#555"
+            style={{ fill: 'var(--bg)', stroke: 'var(--ink2)' }}
             strokeWidth={1.5}
             rx={1}
           />
@@ -129,7 +128,7 @@ export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
           cx={toSvgX(lon as number).toFixed(1)}
           cy={toSvgY(lat as number).toFixed(1)}
           r={4.5}
-          fill="#F5F3EE"
+          style={{ fill: 'var(--bg)' }}
           stroke={color as string}
           strokeWidth={2}
         />
@@ -143,7 +142,7 @@ export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
           y={(toSvgY(lat as number) + (dy as number)).toFixed(1)}
           fontSize="7"
           fontFamily="DM Sans, sans-serif"
-          fill="#8A8884"
+          style={{ fill: 'var(--ink3)' }}
           textAnchor={anchor as 'start' | 'end' | 'middle'}
         >
           {txt as string}

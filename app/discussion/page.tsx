@@ -133,7 +133,7 @@ export default function DiscussionPage() {
         }
 
         .essay-closing {
-          background: var(--ink);
+          background: var(--ink-surface);
           padding: 72px 24px;
         }
         @media (min-width: 768px) {

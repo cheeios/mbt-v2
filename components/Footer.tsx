@@ -8,7 +8,7 @@ export default function Footer() {
       {/* Disclaimer */}
       <div
         style={{
-          background: 'var(--ink)',
+          background: 'var(--ink-surface)',
           padding: '48px 40px',
         }}
       >
@@ -75,7 +75,7 @@ export default function Footer() {
       {/* Footer */}
       <footer
         style={{
-          background: 'var(--ink)',
+          background: 'var(--ink-surface)',
           borderTop: '1px solid rgba(255,255,255,0.06)',
           padding: '36px 40px',
           display: 'flex',

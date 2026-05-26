@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import ThemeToggle from './ThemeToggle';
 
 const LINE_COLORS = ['#F6CF2B', '#D92B2B', '#F07020', '#2D9E5F', '#1E5FA8'];
 
@@ -76,7 +77,7 @@ export default function Nav() {
           right: 0,
           zIndex: 100,
           height: 'var(--nav-h)',
-          background: 'rgba(245,243,238,0.92)',
+          background: 'var(--nav-bg)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           borderBottom: '1px solid var(--border)',
@@ -288,55 +289,63 @@ export default function Nav() {
                 color: 'white',
                 padding: '6px 14px',
                 borderRadius: 2,
-                background: 'var(--ink)',
+                background: 'var(--ink-surface)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 transition: 'background 0.15s',
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--l2)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--ink)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--ink-surface)'; }}
             >
               Read Proposal
             </a>
           </li>
+
+          {/* Theme toggle — desktop */}
+          <li>
+            <ThemeToggle />
+          </li>
         </ul>
 
-        {/* Hamburger */}
-        <button
-          className="flex md:hidden"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Menu"
-          style={{
-            flexDirection: 'column',
-            gap: 5,
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            padding: 6,
-          }}
-        >
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              style={{
-                display: 'block',
-                width: 22,
-                height: 2,
-                background: 'var(--ink)',
-                borderRadius: 1,
-                transition: 'all 0.3s',
-                transform:
-                  mobileOpen && i === 0
-                    ? 'translateY(7px) rotate(45deg)'
-                    : mobileOpen && i === 2
-                    ? 'translateY(-7px) rotate(-45deg)'
-                    : mobileOpen && i === 1
-                    ? 'scaleX(0)'
-                    : 'none',
-              }}
-            />
-          ))}
-        </button>
+        {/* Theme toggle — mobile (next to hamburger) */}
+        <div className="flex md:hidden" style={{ alignItems: 'center', gap: 4 }}>
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Menu"
+            style={{
+              flexDirection: 'column',
+              gap: 5,
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              padding: 6,
+              display: 'flex',
+            }}
+          >
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                style={{
+                  display: 'block',
+                  width: 22,
+                  height: 2,
+                  background: 'var(--ink)',
+                  borderRadius: 1,
+                  transition: 'all 0.3s',
+                  transform:
+                    mobileOpen && i === 0
+                      ? 'translateY(7px) rotate(45deg)'
+                      : mobileOpen && i === 2
+                      ? 'translateY(-7px) rotate(-45deg)'
+                      : mobileOpen && i === 1
+                      ? 'scaleX(0)'
+                      : 'none',
+                }}
+              />
+            ))}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
