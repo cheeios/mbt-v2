@@ -67,7 +67,7 @@ export default function Footer() {
             }}
           >
             For research and advocacy purposes only. Not for sale. Not for political use.
-            Version 3 — July 2025.
+            Version 4 — May 2026.
           </p>
         </div>
       </div>
