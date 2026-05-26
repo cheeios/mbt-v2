@@ -108,7 +108,7 @@ export default function LtfrbPage() {
                   </span>
                 </div>
               ))}
-              <div style={{ background: 'var(--ink)', padding: '20px 28px' }}>
+              <div style={{ background: 'var(--ink-surface)', padding: '20px 28px' }}>
                 <div
                   style={{ fontSize: 12, fontWeight: 500, color: 'white', marginBottom: 4 }}
                 >

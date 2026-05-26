@@ -19,7 +19,7 @@ export default function WhyPage() {
         next={{ label: 'Jeepney', href: '/jeepney' }}
       />
 
-      <section style={{ padding: '0 0 100px', background: 'var(--ink)', color: 'white' }}>
+      <section style={{ padding: '0 0 100px', background: 'var(--ink-surface)', color: 'white' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '60px 40px 0' }}>
           <SecLabel dark>The case for BRT</SecLabel>
           <div

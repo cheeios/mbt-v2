@@ -89,7 +89,7 @@ export default function EdsaPage() {
                   Bus stations along the EDSA Busway at launch
                 </div>
               </div>
-              <div style={{ background: 'var(--ink)', color: 'white', padding: '32px 24px' }}>
+              <div style={{ background: 'var(--ink-surface)', color: 'white', padding: '32px 24px' }}>
                 <div style={{ fontFamily: 'var(--font-serif)', fontSize: 40, lineHeight: 1 }}>
                   370K+
                 </div>

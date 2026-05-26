@@ -24,7 +24,7 @@ export default function LinesSection() {
 
   return (
     <section id="lines" style={{ background: 'var(--white)' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '100px 40px' }}>
+      <div className="lines-inner" style={{ maxWidth: 1100, margin: '0 auto', padding: '100px 40px' }}>
         <div
           style={{
             fontSize: 10,
@@ -52,7 +52,6 @@ export default function LinesSection() {
           }}
         >
           <h2
-            className="fade-in"
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(32px, 5vw, 56px)',
@@ -63,7 +62,6 @@ export default function LinesSection() {
             Seven corridors.<br />One network.
           </h2>
           <p
-            className="fade-in body-text"
             style={{ paddingBottom: 4, fontSize: 15, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink2)' }}
           >
             Each BRT main line occupies one dedicated median lane — physically separated from
@@ -173,7 +171,7 @@ export default function LinesSection() {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: 40,
-              background: 'var(--ink)',
+              background: 'var(--ink-surface)',
               color: 'white',
               padding: 36,
               marginTop: 2,
@@ -343,14 +341,16 @@ export default function LinesSection() {
             {LINES.map((line) => (
               <div
                 key={line.id}
+                className="rationale-row"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '4px 180px 1fr',
                   background: 'var(--white)',
                 }}
               >
-                <div style={{ background: line.color }} />
+                <div className="rationale-bar" style={{ background: line.color }} />
                 <div
+                  className="rationale-label"
                   style={{
                     padding: '20px 18px',
                     borderRight: '1px solid var(--border)',
@@ -373,7 +373,10 @@ export default function LinesSection() {
                     {line.from} → {line.to}
                   </div>
                 </div>
-                <div style={{ padding: '20px 24px' }}>
+                <div
+                  className="rationale-body"
+                  style={{ padding: '20px 24px' }}
+                >
                   <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--ink)', marginBottom: 5 }}>
                     {line.rationaleTitle}
                   </div>
@@ -405,6 +408,15 @@ export default function LinesSection() {
           }
         }
         @media (max-width: 640px) {
+          /* Remove the inner div's 40px horizontal padding — the outer
+             section[id] rule already gives 20px, so this was doubling up
+             and leaving only ~270px content on a 390px phone. */
+          #lines .lines-inner {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-top: 60px !important;
+            padding-bottom: 60px !important;
+          }
           #lines .lines-grid-inner {
             grid-template-columns: repeat(2, 1fr) !important;
           }
@@ -412,6 +424,28 @@ export default function LinesSection() {
             grid-template-columns: 1fr !important;
             gap: 24px !important;
             padding: 24px !important;
+          }
+          /* Rationale rows: stack label above rationale text.
+             Color bar becomes a left rail spanning both rows. */
+          #lines .rationale-row {
+            grid-template-columns: 4px 1fr !important;
+            grid-template-rows: auto auto;
+          }
+          #lines .rationale-bar {
+            grid-row: 1 / 3;
+          }
+          #lines .rationale-label {
+            grid-column: 2;
+            grid-row: 1;
+            border-right: none !important;
+            padding-bottom: 12px !important;
+          }
+          #lines .rationale-body {
+            grid-column: 2;
+            grid-row: 2;
+            padding-top: 16px !important;
+            padding-left: 18px !important;
+            border-top: 1px solid var(--border);
           }
         }
       `}</style>

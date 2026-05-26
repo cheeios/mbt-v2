@@ -25,7 +25,7 @@ export default function JeepneyPage() {
             className="two-col-grid"
             style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginBottom: 2 }}
           >
-            <div style={{ background: 'var(--ink)', color: 'white', padding: '40px 36px' }}>
+            <div style={{ background: 'var(--ink-surface)', color: 'white', padding: '40px 36px' }}>
               <div
                 style={{
                   fontFamily: 'var(--font-serif)',
@@ -114,21 +114,21 @@ export default function JeepneyPage() {
                 title: 'What MBT opposes',
                 body: 'A blanket phaseout that eliminates traditional jeepneys with no acknowledgment of the cultural and economic loss it represents.',
                 tag: 'Opposed',
-                tagBg: '#FEF0F0',
+                tagBg: 'rgba(217,43,43,0.12)',
                 tagColor: 'var(--l2)',
               },
               {
                 title: 'What MBT proposes',
                 body: 'Route rationalization — jeepneys off highways and major arterials (which BRT now serves), retained as Tier 3 lines on narrow streets where buses cannot operate.',
                 tag: 'Supported',
-                tagBg: '#EDF7F2',
+                tagBg: 'rgba(45,158,95,0.12)',
                 tagColor: 'var(--l5)',
               },
               {
                 title: 'On e-jeepneys',
                 body: "The e-jeepney is not a jeepney — it is a mini-bus in a different body. What traditional jeepneys need is proper safety enforcement and appropriate routing, not forced replacement.",
                 tag: "Regulate, don't replace",
-                tagBg: '#FEF4EC',
+                tagBg: 'rgba(240,112,32,0.12)',
                 tagColor: 'var(--l3)',
               },
             ].map((item) => (
@@ -168,7 +168,7 @@ export default function JeepneyPage() {
           <div
             style={{
               marginTop: 2,
-              background: 'var(--ink)',
+              background: 'var(--ink-surface)',
               padding: '24px 32px',
               fontFamily: 'var(--font-serif)',
               fontStyle: 'italic',

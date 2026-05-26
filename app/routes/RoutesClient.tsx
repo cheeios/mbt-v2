@@ -69,7 +69,7 @@ export default function RoutesClient() {
               {s.label}
             </div>
           ))}
-          <div style={{ padding: '11px 18px', background: 'var(--ink)', border: '1px solid var(--ink)', fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.55)' }}>
+          <div style={{ padding: '11px 18px', background: 'var(--ink-surface)', border: '1px solid var(--ink-surface)', fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.55)' }}>
             <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 20, display: 'block', lineHeight: 1, marginBottom: 3, color: 'var(--l1)', letterSpacing: '-0.01em' }}>24/7</strong>
             Operations
           </div>

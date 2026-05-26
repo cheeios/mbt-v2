@@ -206,7 +206,7 @@ export default function HomePage() {
                   textDecoration: 'none',
                   borderRadius: 2,
                   background: 'var(--ink)',
-                  color: 'white',
+                  color: 'var(--bg)',
                   border: '1.5px solid var(--ink)',
                 }}
               >

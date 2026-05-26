@@ -61,7 +61,7 @@ export default function ProblemPage() {
             className="two-col-grid"
             style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginTop: 48 }}
           >
-            <div style={{ background: 'var(--ink)', color: 'white', padding: '36px 32px' }}>
+            <div style={{ background: 'var(--ink-surface)', color: 'white', padding: '36px 32px' }}>
               <div style={{ fontFamily: 'var(--font-serif)', fontSize: 48, lineHeight: 1 }}>
                 ₱3.5B
               </div>
