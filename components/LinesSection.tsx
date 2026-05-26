@@ -42,6 +42,7 @@ export default function LinesSection() {
         </div>
 
         <div
+          className="two-col-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
@@ -72,6 +73,7 @@ export default function LinesSection() {
 
         {/* Lines grid */}
         <div
+          className="lines-grid-inner"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(7, 1fr)',
@@ -166,6 +168,7 @@ export default function LinesSection() {
         {activeLine && (
           <div
             ref={detailRef}
+            className="lines-detail-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
@@ -404,6 +407,11 @@ export default function LinesSection() {
         @media (max-width: 640px) {
           #lines .lines-grid-inner {
             grid-template-columns: repeat(2, 1fr) !important;
+          }
+          #lines .lines-detail-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
+            padding: 24px !important;
           }
         }
       `}</style>

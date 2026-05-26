@@ -244,7 +244,6 @@ export default function HomePage() {
             position: 'absolute',
             bottom: 40,
             right: 40,
-            display: 'flex',
             gap: 2,
           }}
           className="hidden md:flex"

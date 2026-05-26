@@ -149,6 +149,12 @@ body {
     gap: 40px !important;
   }
   .three-col-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* Fix: homepage network overview uses .routes-layout but the
+     responsive override only existed inside RoutesClient. Adding
+     here ensures it also fires on the homepage. */
+  .routes-layout {
     grid-template-columns: 1fr !important;
   }
 }
