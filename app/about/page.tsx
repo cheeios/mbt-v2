@@ -36,9 +36,9 @@ const MILESTONES = [
     color: '#2D9E5F',
   },
   {
-    date: '2025 – 2026',
+    date: 'May 2026',
     title: 'Manila Busway Transit.',
-    body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4.',
+    body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4 — May 2026.',
     color: '#1E5FA8',
   },
 ];
@@ -214,7 +214,7 @@ export default function AboutPage() {
             }}
           >
             &ldquo;The proposal is not perfect and will never be perfect &mdash; it&apos;s
-            just that somethings are meant to change, especially for the benefit of the
+            just that some things are meant to change, especially for the benefit of the
             Filipino commuters.&rdquo;
           </div>
           <div
