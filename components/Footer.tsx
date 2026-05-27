@@ -100,7 +100,7 @@ export default function Footer() {
             Manila Busway Transit · mbt.ph
           </div>
           <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', marginTop: 4 }}>
-            Carlo I. Corcuera ·{' '}
+            Carlo Corcuera ·{' '}
             <a
               href="mailto:carlo@mbt.ph"
               style={{ fontSize: 13, fontWeight: 500, color: 'var(--l6)', textDecoration: 'none' }}

@@ -313,7 +313,7 @@ export default function AboutPage() {
               }}
             >
               <div style={{ fontFamily: 'var(--font-serif)', fontSize: 20, marginBottom: 4 }}>
-                Carlo I. Corcuera
+                Carlo Corcuera
               </div>
               <div
                 style={{

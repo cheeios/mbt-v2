@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   description:
     'A citizen-driven proposal for a complete city bus network in Metro Manila — 7 BRT corridors, 73+ routes, one unified system for 14 million daily commuters.',
-  authors: [{ name: 'Carlo I. Corcuera' }],
-  creator: 'Carlo I. Corcuera',
+  authors: [{ name: 'Carlo Corcuera' }],
+  creator: 'Carlo Corcuera',
   openGraph: {
     type: 'website',
     url: 'https://mbt.ph/',

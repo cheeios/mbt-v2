@@ -174,7 +174,7 @@ export default function DiscussionPage() {
 
         {/* Opening */}
         <FadeIn>
-          <div className="essay-opening-label">From the author — Carlo I. Corcuera</div>
+          <div className="essay-opening-label">From the author — Carlo Corcuera</div>
           <h1 className="essay-lede">These are my thoughts. Not the proposal&apos;s — mine.</h1>
           <p className="essay-intro">
             Everything else on this site is the proposal — structured, referenced, designed
