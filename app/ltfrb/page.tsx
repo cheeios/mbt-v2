@@ -37,13 +37,21 @@ export default function LtfrbPage() {
                   <p>
                     The Land Transportation Franchising and Regulatory Board was established in{' '}
                     <strong style={{ fontWeight: 500, color: 'var(--ink)' }}>1987</strong> — when
-                    Metro Manila still had large undeveloped areas.
+                    Metro Manila still had large undeveloped areas. Its model made sense then:
+                    operators propose routes, government approves or denies.
                   </p>
                   <p style={{ marginTop: 16 }}>
                     That logic no longer holds. Today, all 636 km² of Metro Manila is fully
-                    built-out. Every major road already has people on it. Yet the LTFRB framework
-                    hasn&apos;t changed. Routes still exist because an operator found them profitable
-                    — not because a planner found them necessary.
+                    built-out — and actively expanding. The Manila Bay reclamation projects, the
+                    construction of the New Manila International Airport (NMIA) in Bulacan, and new
+                    expressway corridors within and adjacent to the metro will bring additional trip
+                    demand into an already saturated road network. MBT does not compete with these
+                    investments. It complements them — providing the internal distribution network
+                    that makes large-scale infrastructure useful to the daily commuter.
+                  </p>
+                  <p style={{ marginTop: 16 }}>
+                    Yet the LTFRB framework hasn&apos;t changed. Routes still exist because an
+                    operator found them profitable — not because a planner found them necessary.
                   </p>
                   <p style={{ marginTop: 16 }}>
                     <em style={{ fontStyle: 'italic', color: 'var(--ink)' }}>

@@ -46,6 +46,11 @@
   --tag-rail-color: #1E5FA8;
   --tag-misc-bg: rgba(26, 25, 23, 0.06);
   --tag-misc-color: #4A4845;
+  /* ── Text highlight ── */
+  --highlight-bg: #FFCDD2;
+  --highlight-color: #1A1917;
+  --highlight-bg-green: #C6F6D5;
+  --highlight-color-green: #1A1917;
 }
 
 /* ── Dark mode (Option B: page inverts, always-dark panels stay dark) ── */
@@ -63,6 +68,11 @@
   --tag-misc-bg: rgba(245, 243, 238, 0.08);
   --tag-misc-color: #B0ADA8;
   /* --ink-surface stays #1A1917 in dark mode — intentional */
+  /* ── Text highlight ── */
+  --highlight-bg: #7F1D1D;
+  --highlight-color: #F0EDE8;
+  --highlight-bg-green: #14532D;
+  --highlight-color-green: #F0EDE8;
 }
 
 /* ── Reset ── */
