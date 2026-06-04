@@ -1,6 +1,26 @@
 export interface StationTag {
   l: string;
-  cls: 'rail' | 'mbt';
+  cls: 'rail' | 'mbt' | 'feeder';
+  icon?: 'subway';
+}
+
+const FEEDER_PALETTE: Record<string, { bg: string; color: string }> = {
+  '1': { bg: '#FFFBE6', color: '#7a6200' },
+  '2': { bg: '#FEF0F0', color: '#D92B2B' },
+  '3': { bg: '#FEF4EC', color: '#F07020' },
+  '4': { bg: '#F5EFE9', color: '#7B4F2E' },
+  '5': { bg: '#EDF7F2', color: '#2D9E5F' },
+  '6': { bg: '#EBF2FB', color: '#1E5FA8' },
+  '7': { bg: '#F4EFF8', color: '#7B3FA0' },
+};
+
+export function feederTagColors(label: string): { bg: string; color: string } {
+  return FEEDER_PALETTE[label[0]] ?? { bg: 'rgba(26,25,23,0.06)', color: '#4A4845' };
+}
+
+export function mbtTagColors(label: string): { bg: string; color: string } {
+  const digit = label.replace(/^L/i, '');
+  return FEEDER_PALETTE[digit] ?? { bg: 'rgba(26,25,23,0.06)', color: '#4A4845' };
 }
 
 export interface Station {
@@ -50,35 +70,37 @@ export const LINES: Line[] = [
     from: 'Navotas Terminal',
     to: 'SM Mall of Asia',
     km: '34.87',
-    stops: 25,
+    stops: 28,
     feederCount: 9,
     tertiaryCount: 2,
     stations: [
-      { n: 'Navotas Terminal', type: 't' },
+      { n: 'Navotas Terminal', type: 't', tags: [{ l: 'L5', cls: 'mbt' }] },
       { n: 'Dagat-Dagatan Stop', d: '1.65 km' },
-      { n: 'A. Mabini Stop', d: '1.07 km' },
-      { n: 'MCU Stop', d: '1.60 km', tags: [{ l: 'LRT1', cls: 'rail' }] },
+      { n: 'A. Mabini Stop', d: '1.07 km', tags: [{ l: '10', cls: 'feeder' }] },
+      { n: 'MCU Stop', d: '1.60 km', tags: [{ l: 'LRT1', cls: 'rail' }, { l: '11', cls: 'feeder' }] },
       { n: 'Bagong Barrio Stop', d: '1.18 km' },
-      { n: 'Balintawak Station', d: '835 m', tags: [{ l: 'LRT1', cls: 'rail' }], type: 'ix' },
+      { n: 'Balintawak Station', d: '835 m', tags: [{ l: 'LRT1', cls: 'rail' }, { l: '12', cls: 'feeder' }, { l: '13', cls: 'feeder' }], type: 'ix' },
       { n: 'Kaingin Stop', d: '750 m' },
-      { n: 'FPJ Stop', d: '1.02 km' },
+      { n: 'FPJ Stop', d: '1.02 km', tags: [{ l: 'LRT1', cls: 'rail' }, { l: '14', cls: 'feeder' }, { l: '23', cls: 'feeder' }], type: 'ix' },
       { n: 'SM North Avenue Stop', d: '900 m' },
-      { n: 'North Avenue Interchange', d: '630 m', tags: [{ l: 'MRT3', cls: 'rail' }], type: 'ix' },
-      { n: 'EDSA–Quezon Ave. Interchange', d: '1.01 km', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'L2', cls: 'mbt' }], type: 'ix' },
+      { n: 'North Avenue Interchange', d: '630 m', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'LRT1*', cls: 'rail' }, { l: 'MRT7*', cls: 'rail' }, { l: 'MMS*', cls: 'rail', icon: 'subway' }, { l: '15', cls: 'feeder' }, { l: '16', cls: 'feeder' }, { l: '26', cls: 'feeder' }], type: 'ix' },
+      { n: 'EDSA–Quezon Ave. Interchange', d: '1.01 km', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'MMS*', cls: 'rail', icon: 'subway' }, { l: 'L2', cls: 'mbt' }], type: 'ix' },
       { n: 'Nepa Q-Mart Stop', d: '2 km' },
-      { n: 'Main Avenue Stop', d: '1.88 km' },
+      { n: 'Aurora Interchange', d: '1.20 km', tags: [{ l: 'LRT2', cls: 'rail' }, { l: 'L6', cls: 'mbt' }, { l: '17', cls: 'feeder' }], type: 'ix' },
+      { n: 'Main Avenue Stop', d: '680 m', tags: [{ l: '62', cls: 'feeder' }] },
       { n: 'Santolan-Annapolis Stop', d: '770 m' },
-      { n: 'White Plains Avenue Stop', d: '912 m' },
-      { n: 'Ortigas Avenue Stop', d: '800 m', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'L3', cls: 'mbt' }, { l: 'L7', cls: 'mbt' }], type: 'ix' },
-      { n: 'SM Megamall Stop', d: '656 m', tags: [{ l: 'MRT3', cls: 'rail' }] },
-      { n: 'Pioneer Stop', d: '1.90 km' },
+      { n: 'White Plains Avenue Stop', d: '912 m', tags: [{ l: '24', cls: 'feeder' }] },
+      { n: 'Ortigas Avenue Stop', d: '800 m', tags: [{ l: 'L7', cls: 'mbt' }], type: 'ix' },
+      { n: 'SM Megamall Stop', d: '656 m', tags: [{ l: 'MRT3', cls: 'rail' }, { l: '30', cls: 'feeder' }] },
+      { n: 'Pioneer Stop', d: '1.90 km', tags: [{ l: '300', cls: 'feeder' }] },
       { n: 'Guadalupe Station', d: '590 m', tags: [{ l: 'MRT3', cls: 'rail' }] },
-      { n: 'Kalayaan Avenue Stop', d: '1.35 km' },
+      { n: 'Kalayaan Avenue Stop', d: '1.35 km', tags: [{ l: '33', cls: 'feeder' }] },
       { n: 'Buendia Stop', d: '5.6 m' },
-      { n: 'Antonio Arnaiz Stop', d: '1 km' },
-      { n: 'Magallanes Station', d: '1.22 km' },
-      { n: 'Ayala Station', d: '2.10 km', tags: [{ l: 'MRT3', cls: 'rail' }] },
-      { n: 'Roxas Boulevard Stop', d: '980 m' },
+      { n: 'Antonio Arnaiz Stop', d: '1 km', tags: [{ l: '18', cls: 'feeder' }] },
+      { n: 'Ayala Station', d: '1.22 km', tags: [{ l: 'MRT3', cls: 'rail' }] },
+      { n: 'Magallanes Station', d: '1.10 km', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'L4', cls: 'mbt' }], type: 'ix' },
+      { n: 'Taft Avenue Interchange', d: '1.50 km', tags: [{ l: 'MRT3', cls: 'rail' }, { l: 'LRT1', cls: 'rail' }, { l: '10', cls: 'feeder' }], type: 'ix' },
+      { n: 'Roxas Boulevard Stop', d: '980 m', tags: [{ l: 'L5', cls: 'mbt' }] },
       { n: 'SM Mall of Asia Terminal', type: 't' },
     ],
     routes: [

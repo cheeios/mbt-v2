@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { LINES, type Line, type Station } from '@/data/lines';
+import { LINES, feederTagColors, mbtTagColors, type Line, type Station } from '@/data/lines';
+import { TbTrain } from 'react-icons/tb';
 import RouteMap from '@/components/RouteMap';
 
 export default function RoutesClient() {
@@ -212,14 +213,22 @@ export default function RoutesClient() {
 }
 
 /* ── Station tag ── */
-function StopTag({ cls, label }: { cls: 'rail' | 'mbt'; label: string }) {
-  const style: React.CSSProperties =
+function StopTag({ cls, label, icon }: { cls: 'rail' | 'mbt' | 'feeder'; label: string; icon?: string }) {
+  const { bg, color } =
     cls === 'rail'
-      ? { background: '#EBF2FB', color: '#1E5FA8' }
-      : { background: 'rgba(26,25,23,0.06)', color: '#4A4845' };
+      ? { bg: '#EBF2FB', color: '#1E5FA8' }
+      : cls === 'feeder'
+      ? feederTagColors(label)
+      : cls === 'mbt'
+      ? mbtTagColors(label)
+      : { bg: 'rgba(26,25,23,0.06)', color: '#4A4845' };
   return (
-    <span style={{ fontSize: 9, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 6px', borderRadius: 2, whiteSpace: 'nowrap', ...style }}>
-      {label}
+    <span style={{ fontSize: 9, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 6px', borderRadius: 2, whiteSpace: 'nowrap', background: bg, color }}>
+      {icon === 'subway' ? (
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+          <TbTrain size={12} />*
+        </span>
+      ) : label}
     </span>
   );
 }
@@ -283,7 +292,7 @@ function RouteStop({ station, isLast, lineColor }: { station: Station; isLast: b
         {station.tags && station.tags.length > 0 && (
           <div style={{ display: 'flex', gap: 4, marginTop: 3, flexWrap: 'wrap' }}>
             {station.tags.map((tag) => (
-              <StopTag key={tag.l} cls={tag.cls} label={tag.l} />
+              <StopTag key={tag.l} cls={tag.cls} label={tag.l} icon={tag.icon} />
             ))}
           </div>
         )}

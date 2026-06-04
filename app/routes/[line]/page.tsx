@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { LINES, getLineBySlug } from '@/data/lines';
+import { LINES, getLineBySlug, feederTagColors, mbtTagColors } from '@/data/lines';
+import { TbTrain } from 'react-icons/tb';
 import RouteMap from '@/components/RouteMap';
 
 type Props = {
@@ -515,6 +516,54 @@ export default async function LineDetailPage({ params }: Props) {
                   </span>
                   Rail connection
                 </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    fontSize: 11,
+                    color: 'var(--tag-rail-color)',
+                  }}
+                >
+                  <span
+                    style={{
+                      background: 'var(--tag-rail-bg)',
+                      color: 'var(--tag-rail-color)',
+                      padding: '1px 5px',
+                      borderRadius: 2,
+                      fontSize: 9,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 2,
+                    }}
+                  >
+                    <TbTrain size={12} />
+                  </span>
+                  Metro Manila Subway Project
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    fontSize: 11,
+                    color: 'var(--ink3)',
+                  }}
+                >
+                  <span
+                    style={{
+                      background: 'var(--tag-rail-bg)',
+                      color: 'var(--tag-rail-color)',
+                      padding: '1px 5px',
+                      borderRadius: 2,
+                      fontSize: 9,
+                      letterSpacing: '0.06em',
+                    }}
+                  >
+                    *
+                  </span>
+                  Proposed / Planned
+                </div>
               </div>
 
               {/* Stops */}
@@ -606,13 +655,21 @@ export default async function LineDetailPage({ params }: Props) {
                                   whiteSpace: 'nowrap',
                                   ...(tag.cls === 'rail'
                                     ? { background: 'var(--tag-rail-bg)', color: 'var(--tag-rail-color)' }
+                                    : tag.cls === 'feeder'
+                                    ? (() => { const { bg, color } = feederTagColors(tag.l); return { background: bg, color }; })()
+                                    : tag.cls === 'mbt'
+                                    ? (() => { const { bg, color } = mbtTagColors(tag.l); return { background: bg, color }; })()
                                     : {
                                         background: 'var(--tag-misc-bg)',
                                         color: 'var(--tag-misc-color)',
                                       }),
                                 }}
                               >
-                                {tag.l}
+                                {tag.icon === 'subway' ? (
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                                    <TbTrain size={12} />*
+                                  </span>
+                                ) : tag.l}
                               </span>
                             ))}
                           </div>
