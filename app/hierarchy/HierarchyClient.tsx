@@ -390,7 +390,7 @@ export default function HierarchyClient() {
       </section>
 
       {/* ── Figure 1.2: Railway Stations ── */}
-      <section style={{ borderTop: '2px solid var(--ink)', background: 'var(--white)' }}>
+      <section>
         <div style={{ padding: '60px 40px 80px', maxWidth: 1100, margin: '0 auto' }}>
           <div
             className="two-col-grid"
@@ -398,7 +398,7 @@ export default function HierarchyClient() {
           >
             {/* LEFT: Essay */}
             <div style={{ fontSize: 14, lineHeight: 1.9, color: 'var(--ink)', fontWeight: 400, fontFamily: '"Times New Roman", Times, serif', textAlign: 'justify' }}>
-              <p>Opening different social media platforms that relate to public transportation, it is easy to spot-on that even any Juan Dela Cruz out there knows the real solutions in Metro Manila&apos;s traffic problems; often you would see comments like, &ldquo;build more trains&rdquo;, &ldquo;create more subways&rdquo;, &ldquo;start supporting railways&rdquo;. Right? Because indeed this is the reality for almost all successful cities out there. The question is, why can&apos;t we do it in Manila, right?</p>
+              <p><span style={{ float: 'left', fontSize: 67, lineHeight: 0.78, paddingRight: 6, marginTop: 4, fontFamily: '"Times New Roman", Times, serif', fontWeight: 700 }}>O</span>pening different social media platforms that relate to public transportation, it is easy to spot-on that even any Juan Dela Cruz out there knows the real solutions in Metro Manila&apos;s traffic problems; often you would see comments like, &ldquo;build more trains&rdquo;, &ldquo;create more subways&rdquo;, &ldquo;start supporting railways&rdquo;. Right? Because indeed this is the reality for almost all successful cities out there. The question is, why can&apos;t we do it in Manila, right?</p>
               <p style={{ marginTop: 14 }}>The table on the right showcases the live count of the &ldquo;active&rdquo; and &ldquo;pending&rdquo; railway stations in Metro Manila. Together in the table includes other crucial information like the year of its operability and where it connects to other railway systems. As you can see, there was a spike in the number of stations during the late 1990&apos;s and around 84&apos; to 85&apos; &mdash; where, Metro Manila was once held the first city to have a rapid transit service in Southeast Asia. Wow! Upon celebrating the new millennium, Metro Manila was already about to have 31 stations (upon the completion of MRT3).</p>
               <p style={{ marginTop: 14 }}>This number increases up to 42 total stations including the LRT2 that happens during the early 2000&apos;s. Even up to the late 2010&apos;s, Metro Manila was able to inaugurate two more additional stations for LRT1, thus increasing the total active stations in Metro Manila, up to 44 stations.</p>
               <p style={{ marginTop: 14 }}>But for almost a decade, no stations were inaugurated. No additional stations were built, nothing increased in terms of railway stations, only an increase in population. In a past survey from Philippine Statistics Authority, Metro Manila had a total population of 11 million people during 2010.<sup style={{ fontSize: 9, color: 'var(--ink3)' }}>[1]</sup> Mind you, in 2010, 11 million people were using 44 rail stations.</p>
