@@ -66,7 +66,7 @@ export default function Footer() {
               maxWidth: 700,
             }}
           >
-            For research and advocacy purposes only. Not for sale. Not for political use.
+            For public discussion and advocacy only. Not for sale. Not for political use.
             Version 4 — May 2026.
           </p>
         </div>
