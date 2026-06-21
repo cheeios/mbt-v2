@@ -141,7 +141,7 @@ export default function ProblemPage() {
               <p style={{ marginTop: 14 }}>I remember in exams during grade school, that usual choices are only letters A to D, and no E to Z &mdash; then how can we even use and promote letters E to Z if indeed our provided options are just only A, B, C, and D?</p>
               <p style={{ marginTop: 14 }}>The duty of making these decisions lies not to the 14 million people. It does not lie within the normal commuter &mdash; that&apos;s way above our paycheck. But despite that, these same individuals are the same people that gets affected the most. And if they start doing their own ways of moving within the city, then we raise questions? Questions whether building more roads are necessary? Whether such a conglomerate is fine in building more expressways?</p>
               <p style={{ marginTop: 14 }}>Transportation is the backbone of every economy. It is the daily lives of everyone, yet from the looks of it, it seems to be the least supported.</p>
-              <p style={{ marginTop: 14, textAlign: 'center' }}><strong>Can we really create a better Metro Manila without bettering our public transportation? Is it really possible to grow as a region despite the setbacks made due to our public transportation?</strong></p>
+              <p style={{ marginTop: 14 }}>Can we really create a better Metro Manila without bettering our public transportation? Is it really possible to grow as a region despite the setbacks made due to our public transportation?</p>
             </div>
           </div>
 
