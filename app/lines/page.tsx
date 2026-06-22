@@ -54,8 +54,8 @@ export default function LinesPage() {
                 reside outside Metro Manila, the expected travel time is real.
               </p>
               <p style={{ marginTop: 14 }}>
-                This is where urban planning comes in and takes its beauty. A lot of known people/urban planners can be
-                hired to write up or even plan Metro Manila, but I guessed we don&apos;t need them anymore, right? Since
+                This is where urban planning comes in and takes its beauty. A lot of highly decorated urban planners can be
+                commissioned to write up or even plan Metro Manila, but I guess we don&apos;t need them anymore, right? Since
                 we can do it? I mean we have been doing it ever since the world began, might as well end the world
                 without one, right?
               </p>
@@ -86,8 +86,8 @@ export default function LinesPage() {
               </p>
               <p style={{ marginTop: 14 }}>
                 Again, I might sound crazy to suggest that, but in this region where we are supposed to move 14
-                million passengers, we have to be creative. We have to distribute the people and filter them, this way
-                we can honestly consume the other parts of the region.
+                million passengers, we have to be creative. That&apos;s the only way to do it. We have to distribute the people and filter them, 
+                that way we can honestly consume the other parts of the region.
               </p>
               <p style={{ marginTop: 14 }}>
                 Another wild take for some, but truly makes sense to me is the Red Line. This Line starts from Quirino
@@ -112,52 +112,56 @@ export default function LinesPage() {
             {/* RIGHT column */}
             <div style={{ fontSize: 14, lineHeight: 1.9, color: 'var(--ink)', fontWeight: 400, fontFamily: '"Times New Roman", Times, serif', textAlign: 'justify' }}>
               <p>
-                The C5 Route as well, to me this is also an obvious one. This route is something that we sleep on for
+                The C5 Route too, to me this is also an obvious one. This route is something that we sleep on for
                 the majority of time. If you check the Orange Line, it literally starts in a place where nobody gets
                 there, and honestly it is designed that way. Isolated, far from the current supply of people, this aims
-                so that we can redistribute the movement of people.
+                so that we can distribute the movement of people.
               </p>
               <p style={{ marginTop: 14 }}>
                 This is why the network of bus systems plays a crucial role, as much as we only want the main lines —
                 these feeder lines and even tertiary lines are the game changer. They are like the ones that connect and
-                make the system complete in contrast to the current existing routes in the region.
+                make the system complete in contrast to the current existing routes in the region today, which are mostly scattered and fragmented.
               </p>
               <p style={{ marginTop: 14 }}>
                 Imagine riding a BRT Line that starts in Quezon City and will pass through Pasig City&apos;s business
-                district, and will casually drop you off either in 26th Street Stop or even in Upper McKinley Stop and
-                you&apos;re already in BGC. To top it all up, this line will end up connected to Line 4 — Osme&ntilde;a
+                district, and can casually drop you off either in 26th Street Stop or even in Upper McKinley Stop and
+                you&apos;re already connected to BGC. To top it all up, this line will end up connected to Line 4 — Osme&ntilde;a
                 Line. This line on the other hand will traverse within Osme&ntilde;a Highway, even up to SLEX and will
                 end within Muntinlupa City.
               </p>
               <p style={{ marginTop: 14 }}>
-                This is what we lack in Metro Manila. Compared to other regions outside the country, their railway
-                system is connected. In our current situation, it&apos;s really hard to connect what is yet to be
+                This is what we lack in Metro Manila today, compared to other regions outside the country, their public transportation
+                is connected. In our current situation, it&apos;s really hard to connect what is yet to be
                 built.
               </p>
               <p style={{ marginTop: 14 }}>
                 For Line 4, this literally starts at Quirino Avenue, Manila City - where no site of possible terminals may be
                 positioned yet, and will end also in SM Center Muntinlupa. Again, eyebrows are raised, since these two
                 mentioned &ldquo;terminals&rdquo; are relatively non-existent, but at the same time, check again the
-                map of Metro Manila. Imagine the SLEX having a BRT Line within its median lane and will connect you to
-                both the heart of Manila City and up to Muntinlupa City, and let&apos;s not forget the other
-                districts/communities it will run through, Makati business district, Villamor Air Base, even a possible
-                transfer to an airport line, the residential side of Para&ntilde;aque, and even up to Alabang Town
-                Center.
+                map of Metro Manila. 
+              </p>
+              <p style={{ marginTop: 14 }}>
+                Imagine the SLEX having a BRT Line within its median lane and will connect you to
+                the heart of Manila City and up to Muntinlupa City, and let&apos;s not forget the other
+                communities it will run through, Makati Central Business District, Villamor Air Base, BRT Line 3 that
+                runs through BGC & Pasig, and even a possible transfer line to the Ninoy Aquino International Airport (NAIA), 
+                and also let’s not forget the residential side of Para&ntilde;aque, and even up to Alabang Town Center.
               </p>
               <p style={{ marginTop: 14 }}>
                 I know it&apos;s hard to imagine how these lines will be executed, but it&apos;s much more doable than
                 other crazy ideas like turning C5 on a one-way road during rush hour,<sup style={{ fontSize: 9, color: 'var(--ink3)' }}>[1][2]</sup> or even creating another elevated expressway on top of EDSA.<sup style={{ fontSize: 9, color: 'var(--ink3)' }}>[3]</sup>
               </p>
               <p style={{ marginTop: 14 }}>
-                I know these &ldquo;wild ideas&rdquo; are really wild but the same goes with the people it will serve.
-                It may be a wild idea but this might work. Again, redistribution of demand is necessary to balance the
-                region especially if we are tasked to move 14 million people and more.
+                I know these might be deemed as &ldquo;wild idea&rdquo; but the same goes with the current status of our public 
+                transportation, the current system is also wild in a way we let &ldquo;operators&rdquo; passively decide which routes
+                to run into, and only judging it based on its &ldquo;economic viability&rdquo;, and not even a city wide plan to follow.  
+                It may be a wild idea but this might work.
               </p>
               <p style={{ marginTop: 14 }}>
                 For Line 6 and Line 7, these are lines that support people from the East side of Metro Manila. Both
                 lines are parallel to each other, as it aims to decongest and push commuters to enter Metro Manila
-                through BRT Lines that will link them both in Cubao and Gilmore, where transfer towards LRT2, MRT3,
-                EDSA BRT and other feeder lines that plays a crucial role in moving people within the city.
+                through BRT Lines that will link them both in Cubao and Gilmore, in Quezon City where transfer towards LRT2, MRT3,
+                EDSA BRT and other feeder lines that plays a crucial role in moving people within the region.
               </p>
               <p style={{ marginTop: 14 }}>
                 This is a prime example of expanding people&apos;s options from letters E to Z. As we can promote mass
@@ -173,16 +177,13 @@ export default function LinesPage() {
               </p>
               <p style={{ marginTop: 14 }}>
                 This may seem crazy but let&apos;s also ask ourselves, what other options are still available for us, if we
-                really want to improve our public transportation.
+                really want to improve our public transportation, specifically in terms of our short-term planning?
               </p>
               <p style={{ marginTop: 14 }}>
-                Honestly, I can just write all these without even attributing an alternate plan/solution, right? But
-                what makes those words new if I will not float an alternate idea? Every Juan can clamor for better
-                public transportation, every Juan can just point out what is wrong in the system, and honestly,
-                it&apos;s the easiest job in the world — spreading frustrations about how terrible public
-                transportation we have. But that&apos;s not me, I&apos;d rather come-up with a wild idea in bettering
-                public transportation as this is the only way to spark conversation that can hopefully, change the real
-                situation in our region.
+                Honestly, I can just write all these without even attributing an alternate plan/solution, right? But what makes those words new if I will not float an alternate idea?
+              </p>
+              <p style={{ marginTop: 14 }}>
+                Every Juan can clamor for better public transportation, every Juan can just point out what is wrong in the system, and honestly, it&apos;s the easiest job in the world &mdash; spreading frustrations about how terrible public transportation we have. But that&apos;s not me, I&apos;d rather come up with a wild idea in bettering public transportation as this is the only way to spark conversation that can hopefully, change the real situation in our region.
               </p>
             </div>
           </div>

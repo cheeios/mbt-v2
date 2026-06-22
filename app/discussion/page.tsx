@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import React from 'react';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     'Personal thoughts from the author — on urban planning, the car-centric city, what the government has done, and why this proposal still exists.',
 };
 
-const THOUGHTS = [
+const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = [
   {
     label: 'On urban planning',
     heading: 'We have been acting like it is the first time. We are not.',
@@ -42,7 +43,7 @@ const THOUGHTS = [
     body: [
       'The number of people affected keeps growing. Every time I visit another city and see a functioning transit system, I am reminded of how achievable this actually is. The answer is not complicated: build more subways, build more trains. And if that future arrives — if Metro Manila one day has a complete rail network — then Manila Busway Transit may no longer be necessary.',
       'I have made peace with that. The goal was never MBT. The goal was always the commuter.',
-      'I have also never submitted this proposal directly to any government office — not yet, at least. But I want to. Especially this newer version. The idea is not terrible. Sometimes I think that what the government and private entities have been attempting in Metro Manila is actually harder to pull off than what MBT is proposing.',
+      <><s>I have also never submitted this proposal directly to any government office — not yet, at least. But I want to.</s> Especially this newer version. The idea is not terrible. Sometimes I think that what the government and private entities have been attempting in Metro Manila is actually harder to pull off than what MBT is proposing.</>,
     ],
   },
 ];
