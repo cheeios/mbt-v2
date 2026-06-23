@@ -15,6 +15,7 @@
   --color-l6: #1E5FA8;
   --color-l7: #7B3FA0;
   --color-l11: #F5E070;
+  --color-l20: #A81C1C;
   --font-sans: var(--font-dm-sans), 'DM Sans', sans-serif;
   --font-serif: var(--font-dm-serif-display), 'DM Serif Display', serif;
 }
@@ -36,6 +37,7 @@
   --l6: #1E5FA8;
   --l7: #7B3FA0;
   --l11: #F5E070;
+  --l20: #A81C1C;
   --nav-h: 60px;
   /* ── Always-dark surfaces (footer, stats bar, dark panels) ── */
   --ink-surface: #1A1917;
@@ -161,6 +163,9 @@ body {
   .three-col-grid {
     grid-template-columns: repeat(2, 1fr) !important;
   }
+  .four-col-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
   /* Fix: homepage network overview uses .routes-layout but the
      responsive override only existed inside RoutesClient. Adding
      here ensures it also fires on the homepage. */
@@ -178,6 +183,9 @@ body {
     display: none !important;
   }
   .three-col-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .four-col-grid {
     grid-template-columns: 1fr !important;
   }
   .two-col-grid {
