@@ -36,9 +36,9 @@ const MILESTONES = [
     color: '#2D9E5F',
   },
   {
-    date: 'May 2026',
+    date: 'June 2026',
     title: 'Manila Busway Transit.',
-    body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4 — May 2026.',
+    body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4.1 — June 2026.',
     color: '#1E5FA8',
   },
 ];
