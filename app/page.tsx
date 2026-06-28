@@ -101,6 +101,23 @@ export default function HomePage() {
             opacity: 0.4,
           }}
         />
+        {/* Visual map — right-side hero art */}
+        <div
+          className="hidden md:block"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            right: '-1px',         /* ← nudge left/right */
+            transform: 'translateY(-50%)',  /* ← nudge up/down */
+            width: '46vw',          /* ← resize */
+            pointerEvents: 'none',
+            opacity: 0.48,          /* ← dim/brighten */
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/visual-map.svg" alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
+        </div>
+
         {/* Line routes background SVG */}
         <div
           style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}
@@ -339,7 +356,8 @@ export default function HomePage() {
           >
             {/* Map */}
             <div className="hidden md:block">
-              <RouteMap activeId={0} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/visual-map.svg" alt="MBT network map" style={{ width: '100%', height: 'auto', display: 'block' }} />
               <p
                 style={{
                   marginTop: 8,
