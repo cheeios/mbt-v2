@@ -69,8 +69,8 @@ export default function MapPage() {
           Pinch · Drag
         </div>
         <a
-          href="/transit-map.svg"
-          download="MBT-Transit-Map.svg"
+          href="/TransitMap_MBT.pdf"
+          download="MBT-Transit-Map.pdf"
           style={{
             fontSize: 10,
             letterSpacing: '0.12em',
@@ -83,7 +83,7 @@ export default function MapPage() {
             whiteSpace: 'nowrap',
           }}
         >
-          Download SVG
+          Download PDF
         </a>
       </div>
 
