@@ -220,6 +220,34 @@ export default function Nav() {
           {/* Standalone links */}
           <li>
             <Link
+              href="/proposal"
+              style={{
+                fontSize: 12,
+                fontWeight: pathname === '/proposal' ? 500 : 400,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                color: pathname === '/proposal' ? 'var(--ink)' : 'var(--ink2)',
+                padding: '6px 12px',
+                borderRadius: 2,
+                background: pathname === '/proposal' ? 'var(--bg2)' : 'transparent',
+                transition: 'background 0.15s, color 0.15s',
+                display: 'inline-block',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'var(--bg2)';
+                e.currentTarget.style.color = 'var(--ink)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = pathname === '/proposal' ? 'var(--bg2)' : 'transparent';
+                e.currentTarget.style.color = pathname === '/proposal' ? 'var(--ink)' : 'var(--ink2)';
+              }}
+            >
+              Proposal
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/map"
               style={{
                 fontSize: 12,
@@ -432,6 +460,22 @@ export default function Nav() {
 
           {/* Standalone links */}
           <div style={{ padding: '8px 20px' }}>
+            <Link
+              href="/proposal"
+              onClick={() => setMobileOpen(false)}
+              style={{
+                display: 'block',
+                padding: '10px 0',
+                fontSize: 13,
+                fontWeight: pathname === '/proposal' ? 500 : 400,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                color: pathname === '/proposal' ? 'var(--ink)' : 'var(--ink2)',
+                textDecoration: 'none',
+              }}
+            >
+              Proposal
+            </Link>
             <Link
               href="/map"
               onClick={() => setMobileOpen(false)}
