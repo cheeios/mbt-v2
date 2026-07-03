@@ -369,7 +369,7 @@ export default function AboutPage() {
                 — all in one place.
               </div>
               <a
-                href="/mbt-proposal.pdf"
+                href="/mbt-proposal-v4.2.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
