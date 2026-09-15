@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Map,
+  Marker,
   Popup,
   NavigationControl,
   LngLatBounds,
@@ -14,7 +15,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { LINES } from '@/data/lines';
 import { MAIN_ROUTES, SUB_ROUTES, RAIL_ROUTES } from '@/data/routes';
 import { RAIL_LINES } from '@/data/rail-lines';
-import { HEAT_POINTS } from '@/data/heatpoints';
+import { HEAT_POINTS, CATEGORY_COLORS } from '@/data/heatpoints';
+import { GATEWAYS } from '@/data/gateways';
+import { CENTRAL_HUB } from '@/data/central-hub';
 
 // MapLibre derives its worker script URL from import.meta.url at runtime, which
 // resolves to a bundler-hashed chunk path that doesn't exist under Turbopack —
@@ -32,6 +35,8 @@ const ZOOM = 10.5;
 interface LayerMeta {
   label: string;
   baseWidth: number;
+  badgeNumber?: string;
+  badgeColor?: string;
 }
 
 export default function TestMap() {
@@ -44,15 +49,26 @@ export default function TestMap() {
   const layerMeta = useRef<Record<string, LayerMeta>>({});
   const hoveredLayerId = useRef<string | null>(null);
   const popupRef = useRef<Popup | null>(null);
+  const gatewayMarkersRef = useRef<Marker[]>([]);
+  const hubMarkerRef = useRef<Marker | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
   const [showMain, setShowMain] = useState(true);
   const [showFeeders, setShowFeeders] = useState(true);
   const [showTertiary, setShowTertiary] = useState(true);
   const [showRail, setShowRail] = useState(false);
+  const [showGateways, setShowGateways] = useState(false);
+  const [showHub, setShowHub] = useState(false);
   const [showCommercial, setShowCommercial] = useState(false);
   const [showResidential, setShowResidential] = useState(false);
   const [showUniversity, setShowUniversity] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(true);
+
+  // The full checklist eats a lot of a phone screen over the map — start collapsed
+  // on narrow viewports so the map is visible on load, still one tap away.
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) setLegendOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -90,6 +106,10 @@ export default function TestMap() {
           })),
         },
       });
+      const hexToRgb = (hex: string) => {
+        const n = parseInt(hex.slice(1), 16);
+        return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+      };
       const heatColor = (rgb: string): ExpressionSpecification => [
         'interpolate',
         ['linear'],
@@ -118,7 +138,7 @@ export default function TestMap() {
           'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 10, 1, 15, 3],
           'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 40, 15, 90],
           'heatmap-opacity': 0.75,
-          'heatmap-color': heatColor('14,124,134'), // teal
+          'heatmap-color': heatColor(hexToRgb(CATEGORY_COLORS.commercial)),
         },
       });
       map.addLayer({
@@ -132,7 +152,7 @@ export default function TestMap() {
           'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 10, 1, 15, 3],
           'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 40, 15, 90],
           'heatmap-opacity': 0.75,
-          'heatmap-color': heatColor('74,72,69'), // gray, matches --ink2
+          'heatmap-color': heatColor(hexToRgb(CATEGORY_COLORS.residential)),
         },
       });
       map.addLayer({
@@ -146,7 +166,7 @@ export default function TestMap() {
           'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 10, 1, 15, 3],
           'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 40, 15, 90],
           'heatmap-opacity': 0.75,
-          'heatmap-color': heatColor('63,59,140'), // indigo
+          'heatmap-color': heatColor(hexToRgb(CATEGORY_COLORS.university)),
         },
       });
       for (const p of HEAT_POINTS) extend([[p.lon, p.lat]]);
@@ -210,7 +230,12 @@ export default function TestMap() {
           paint: { 'line-color': line.color, 'line-width': baseWidth },
         });
         mainLayerIds.current.push(layerId);
-        layerMeta.current[layerId] = { label: `L${line.id} — ${line.name}`, baseWidth };
+        layerMeta.current[layerId] = {
+          label: `${line.name} · ${line.geo} Line System`,
+          baseWidth,
+          badgeNumber: String(line.id),
+          badgeColor: line.color,
+        };
 
         extend(coordinates);
       }
@@ -250,8 +275,13 @@ export default function TestMap() {
         if (route.tertiary) tertiaryLayerIds.current.push(layerId);
         else feederLayerIds.current.push(layerId);
 
-        const label = `L${route.lineId} · ${route.routeCode} — ${route.routeName ?? ''}${route.tertiary ? ' (tertiary)' : ''}`;
-        layerMeta.current[layerId] = { label, baseWidth };
+        const label = `${route.routeName ?? `Route ${route.routeCode}`} · ${route.tertiary ? 'Tertiary' : 'Feeder'}`;
+        layerMeta.current[layerId] = {
+          label,
+          baseWidth,
+          badgeNumber: route.routeCode ?? undefined,
+          badgeColor: line.color,
+        };
 
         extend(coordinates);
       }
@@ -279,12 +309,23 @@ export default function TestMap() {
         const meta = layerMeta.current[layerId];
         if (meta) {
           map.setPaintProperty(layerId, 'line-width', meta.baseWidth + 2);
-          popup
-            .setLngLat(lngLat)
-            .setHTML(
-              `<span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:#1A1917;">${meta.label}</span>`
-            )
-            .addTo(map);
+          if (meta.badgeNumber) {
+            popup
+              .setLngLat(lngLat)
+              .setHTML(
+                `<span style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:${meta.badgeColor};color:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.35);">${meta.badgeNumber}</span>`
+              )
+              .addTo(map);
+            popup.addClassName('badge-popup');
+          } else {
+            popup
+              .setLngLat(lngLat)
+              .setHTML(
+                `<span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--ink);">${meta.label}</span>`
+              )
+              .addTo(map);
+            popup.removeClassName('badge-popup');
+          }
         }
         map.getCanvas().style.cursor = 'pointer';
       };
@@ -348,6 +389,104 @@ export default function TestMap() {
     for (const id of railLayerIds.current) map.setLayoutProperty(id, 'visibility', vis);
   }, [showRail, mapReady]);
 
+  // Gateway terminals are plain DOM markers (not a vector layer), plotted in
+  // /test-map/editor's Gateways mode and stored in data/gateways.ts — so toggling
+  // adds/removes them directly instead of flipping a layer's visibility property.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !showGateways) return;
+
+    const markers = GATEWAYS.map((g) => {
+      const el = document.createElement('div');
+      el.style.position = 'relative';
+      el.style.width = '0px';
+      el.style.height = '0px';
+      el.title = `${g.name}${g.built ? '' : ' (proposed)'}`;
+
+      const s = 12;
+      const diamond = document.createElement('div');
+      diamond.style.position = 'absolute';
+      diamond.style.left = `${-s / 2}px`;
+      diamond.style.top = `${-s / 2}px`;
+      diamond.style.width = `${s}px`;
+      diamond.style.height = `${s}px`;
+      diamond.style.transform = 'rotate(45deg)';
+      diamond.style.background = '#fff';
+      diamond.style.border = '2px solid #1A1917';
+      diamond.style.boxShadow = '0 1px 4px rgba(0,0,0,0.45)';
+      el.appendChild(diamond);
+
+      const label = document.createElement('div');
+      label.textContent = g.letter;
+      label.style.position = 'absolute';
+      label.style.left = '50%';
+      label.style.top = `${-s - 15}px`;
+      label.style.transform = 'translateX(-50%)';
+      label.style.fontFamily = "'DM Sans', sans-serif";
+      label.style.fontSize = '11px';
+      label.style.fontWeight = '700';
+      label.style.color = '#1A1917';
+      label.style.whiteSpace = 'nowrap';
+      label.style.pointerEvents = 'none';
+      el.appendChild(label);
+
+      return new Marker({ element: el }).setLngLat([g.lon, g.lat]).addTo(map);
+    });
+    gatewayMarkersRef.current = markers;
+
+    return () => {
+      markers.forEach((m) => m.remove());
+      gatewayMarkersRef.current = [];
+    };
+  }, [showGateways, mapReady]);
+
+  // The unified hub — same DOM-marker approach as gateways, but a single larger
+  // plain circle (data/central-hub.ts) so it reads as "the one central point."
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !showHub) return;
+
+    const s = 22;
+    const el = document.createElement('div');
+    el.style.position = 'relative';
+    el.style.width = '0px';
+    el.style.height = '0px';
+    el.title = CENTRAL_HUB.name;
+
+    const circle = document.createElement('div');
+    circle.style.position = 'absolute';
+    circle.style.left = `${-s / 2}px`;
+    circle.style.top = `${-s / 2}px`;
+    circle.style.width = `${s}px`;
+    circle.style.height = `${s}px`;
+    circle.style.borderRadius = '50%';
+    circle.style.background = '#1A1917';
+    circle.style.border = '3px solid #fff';
+    circle.style.boxShadow = '0 1px 5px rgba(0,0,0,0.5)';
+    el.appendChild(circle);
+
+    const label = document.createElement('div');
+    label.textContent = 'Grand Central';
+    label.style.position = 'absolute';
+    label.style.left = '50%';
+    label.style.top = `${-s / 2 - 16}px`;
+    label.style.transform = 'translateX(-50%)';
+    label.style.fontFamily = "'DM Sans', sans-serif";
+    label.style.fontSize = '11px';
+    label.style.fontWeight = '700';
+    label.style.color = '#1A1917';
+    label.style.whiteSpace = 'nowrap';
+    el.appendChild(label);
+
+    const marker = new Marker({ element: el }).setLngLat([CENTRAL_HUB.lon, CENTRAL_HUB.lat]).addTo(map);
+    hubMarkerRef.current = marker;
+
+    return () => {
+      marker.remove();
+      hubMarkerRef.current = null;
+    };
+  }, [showHub, mapReady]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !map.getLayer('heat-commercial')) return;
@@ -368,6 +507,10 @@ export default function TestMap() {
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <style>{`
+        .badge-popup .maplibregl-popup-content { background: transparent; box-shadow: none; padding: 0; }
+        .badge-popup .maplibregl-popup-tip { display: none; }
+      `}</style>
       <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
 
       <div
@@ -378,15 +521,39 @@ export default function TestMap() {
           background: 'var(--bg)',
           border: '1px solid var(--border)',
           borderRadius: 8,
-          padding: '10px 14px',
+          padding: legendOpen ? '10px 14px' : '8px 10px',
           fontSize: 12,
           color: 'var(--ink2)',
           boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
           display: 'flex',
           flexDirection: 'column',
-          gap: 6,
+          gap: legendOpen ? 6 : 0,
         }}
       >
+        <button
+          onClick={() => setLegendOpen((v) => !v)}
+          aria-expanded={legendOpen}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 16,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            margin: legendOpen ? '0 0 2px' : 0,
+            font: 'inherit',
+            fontWeight: 600,
+            color: 'var(--ink)',
+            cursor: 'pointer',
+          }}
+        >
+          Legend
+          <span style={{ color: 'var(--ink3)', fontSize: 11 }}>{legendOpen ? '− Hide' : '+ Show'}</span>
+        </button>
+
+        {legendOpen && (
+          <>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input type="checkbox" checked={showMain} onChange={(e) => setShowMain(e.target.checked)} />
           Main lines
@@ -404,12 +571,21 @@ export default function TestMap() {
           <input type="checkbox" checked={showRail} onChange={(e) => setShowRail(e.target.checked)} />
           Rail Lines
         </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input type="checkbox" checked={showGateways} onChange={(e) => setShowGateways(e.target.checked)} />
+          Gateways
+        </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input type="checkbox" checked={showHub} onChange={(e) => setShowHub(e.target.checked)} />
+          Central Hub
+        </label>
         <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={showCommercial}
             onChange={(e) => setShowCommercial(e.target.checked)}
+            style={{ accentColor: CATEGORY_COLORS.commercial }}
           />
           Commercial density
         </label>
@@ -418,6 +594,7 @@ export default function TestMap() {
             type="checkbox"
             checked={showResidential}
             onChange={(e) => setShowResidential(e.target.checked)}
+            style={{ accentColor: CATEGORY_COLORS.residential }}
           />
           Population Dense Area
         </label>
@@ -426,9 +603,12 @@ export default function TestMap() {
             type="checkbox"
             checked={showUniversity}
             onChange={(e) => setShowUniversity(e.target.checked)}
+            style={{ accentColor: CATEGORY_COLORS.university }}
           />
           University density
         </label>
+          </>
+        )}
       </div>
     </div>
   );

@@ -2540,7 +2540,14 @@
       "label": null,
       "category": "university",
       "weight": 2
+    },
+    {
+      "lat": 14.59697473784341,
+      "lon": 121.05536059769514,
+      "label": null,
+      "category": "university",
+      "weight": 3
     }
   ],
-  "savedAt": "2026-09-15T03:30:22.060Z"
+  "savedAt": "2026-09-15T06:09:16.253Z"
 }

@@ -12,6 +12,9 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { LINES } from '@/data/lines';
 import { RAIL_LINES } from '@/data/rail-lines';
+import { GATEWAYS, GATEWAY_LETTERS, type GatewayLetter } from '@/data/gateways';
+import { CENTRAL_HUB } from '@/data/central-hub';
+import { CATEGORY_COLORS } from '@/data/heatpoints';
 
 // See components/TestMap.tsx for why this is required under Turbopack.
 setWorkerUrl('/maplibre-gl-worker.mjs');
@@ -23,16 +26,8 @@ const ZOOM = 11;
 type Category = 'commercial' | 'residential' | 'university';
 type Anchor = { lat: number; lon: number; label: string; category?: Category; weight?: number };
 type LonLat = [number, number];
-type Network = 'brt' | 'rail' | 'heat';
-
-// Deliberately outside the BRT (7-hue) and existing-rail (5-hue) palettes so a
-// heat blob is never mistaken for a line — the old red/blue/violet collided with
-// L2, L6/MRT-3, and L7/LRT-2 respectively.
-const CATEGORY_COLORS: Record<Category, string> = {
-  commercial: '#0E7C86', // teal
-  residential: '#4A4845', // gray — matches the site's own --ink2 token
-  university: '#3F3B8C', // indigo
-};
+type Network = 'brt' | 'rail' | 'heat' | 'gateway' | 'hub';
+type GatewayPoints = Record<GatewayLetter, { lat: number; lon: number }>;
 
 // "residential" is the stored value (unchanged, matches saved data/heatpoints.json)
 // — this only affects the display name, since a blanket "Residential" label reads
@@ -89,6 +84,54 @@ function saveSession(key: string, session: LineSession) {
   }
 }
 
+const GATEWAY_STORAGE_KEY = 'mbt-route-editor-v1-gateway';
+
+function defaultGatewayPoints(): GatewayPoints {
+  return Object.fromEntries(GATEWAYS.map((g) => [g.letter, { lat: g.lat, lon: g.lon }])) as GatewayPoints;
+}
+
+function loadGatewaySession(): GatewayPoints {
+  const fallback = defaultGatewayPoints();
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(GATEWAY_STORAGE_KEY);
+    if (raw) return { ...fallback, ...JSON.parse(raw) };
+  } catch {
+    // ignore corrupt storage
+  }
+  return fallback;
+}
+
+function saveGatewaySession(points: GatewayPoints) {
+  try {
+    window.localStorage.setItem(GATEWAY_STORAGE_KEY, JSON.stringify(points));
+  } catch {
+    // storage full/unavailable — editing still works, just won't persist
+  }
+}
+
+const HUB_STORAGE_KEY = 'mbt-route-editor-v1-hub';
+
+function loadHubSession(): { lat: number; lon: number } {
+  const fallback = { lat: CENTRAL_HUB.lat, lon: CENTRAL_HUB.lon };
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(HUB_STORAGE_KEY);
+    if (raw) return { ...fallback, ...JSON.parse(raw) };
+  } catch {
+    // ignore corrupt storage
+  }
+  return fallback;
+}
+
+function saveHubSession(point: { lat: number; lon: number }) {
+  try {
+    window.localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(point));
+  } catch {
+    // storage full/unavailable — editing still works, just won't persist
+  }
+}
+
 async function fetchRoadSegment(a: Anchor, b: Anchor): Promise<LonLat[]> {
   const url = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
   const res = await fetch(url);
@@ -125,6 +168,11 @@ export default function RouteEditor() {
   const railIdRef = useRef(RAIL_LINES[0].id);
   const heatCategoryRef = useRef<Category>('commercial');
   const heatWeightRef = useRef(2);
+  const gatewayMarkersRef = useRef<Marker[]>([]);
+  const gatewayPointsRef = useRef<GatewayPoints>(defaultGatewayPoints());
+  const selectedGatewayRef = useRef<GatewayLetter>(GATEWAY_LETTERS[0]);
+  const hubMarkerRef = useRef<Marker | null>(null);
+  const hubPointRef = useRef<{ lat: number; lon: number }>({ lat: CENTRAL_HUB.lat, lon: CENTRAL_HUB.lon });
   const onMapClickRef = useRef<(lngLat: { lat: number; lng: number }) => void>(() => {});
 
   const [network, setNetwork] = useState<Network>('brt');
@@ -133,6 +181,12 @@ export default function RouteEditor() {
   const [railId, setRailId] = useState(RAIL_LINES[0].id);
   const [heatCategory, setHeatCategory] = useState<Category>('commercial');
   const [heatWeight, setHeatWeight] = useState(2);
+  const [gatewayPoints, setGatewayPoints] = useState<GatewayPoints>(defaultGatewayPoints());
+  const [selectedGateway, setSelectedGateway] = useState<GatewayLetter>(GATEWAY_LETTERS[0]);
+  const [hubPoint, setHubPoint] = useState<{ lat: number; lon: number }>({
+    lat: CENTRAL_HUB.lat,
+    lon: CENTRAL_HUB.lon,
+  });
   const [anchors, setAnchors] = useState<Anchor[]>([]);
   const [showGhost, setShowGhost] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -235,9 +289,148 @@ export default function RouteEditor() {
     });
   }, [activeColor, updatePathSource]);
 
+  // Gateways are a fixed set of 8 named points, not a sequence — clicking the map
+  // repositions whichever letter is currently selected, rather than adding a new
+  // point. All 8 stay visible at once so the plotter keeps the whole set in view.
+  const rebuildGatewayMarkers = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    gatewayMarkersRef.current.forEach((m) => m.remove());
+    gatewayMarkersRef.current = GATEWAY_LETTERS.map((letter) => {
+      const p = gatewayPointsRef.current[letter];
+      const isSelected = letter === selectedGatewayRef.current;
+      const s = isSelected ? 16 : 11;
+
+      const el = document.createElement('div');
+      el.style.position = 'relative';
+      el.style.width = '0px';
+      el.style.height = '0px';
+      el.style.cursor = 'grab';
+
+      const diamond = document.createElement('div');
+      diamond.style.position = 'absolute';
+      diamond.style.left = `${-s / 2}px`;
+      diamond.style.top = `${-s / 2}px`;
+      diamond.style.width = `${s}px`;
+      diamond.style.height = `${s}px`;
+      diamond.style.transform = 'rotate(45deg)';
+      diamond.style.background = isSelected ? '#1A1917' : '#fff';
+      diamond.style.border = `2px solid ${isSelected ? '#fff' : '#1A1917'}`;
+      diamond.style.boxShadow = '0 1px 4px rgba(0,0,0,0.45)';
+      el.appendChild(diamond);
+
+      const label = document.createElement('div');
+      label.textContent = letter;
+      label.style.position = 'absolute';
+      label.style.left = '50%';
+      label.style.top = `${-s - 15}px`;
+      label.style.transform = 'translateX(-50%)';
+      label.style.fontFamily = "'DM Sans', sans-serif";
+      label.style.fontSize = '11px';
+      label.style.fontWeight = '700';
+      label.style.color = isSelected ? '#1A1917' : '#6B6862';
+      label.style.whiteSpace = 'nowrap';
+      el.appendChild(label);
+
+      const marker = new Marker({ element: el, draggable: true }).setLngLat([p.lon, p.lat]).addTo(map);
+
+      marker.on('dragend', () => {
+        const { lng, lat } = marker.getLngLat();
+        const updated = { ...gatewayPointsRef.current, [letter]: { lat, lon: lng } };
+        gatewayPointsRef.current = updated;
+        setGatewayPoints(updated);
+        saveGatewaySession(updated);
+      });
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedGatewayRef.current = letter;
+        setSelectedGateway(letter);
+        rebuildGatewayMarkers();
+      });
+
+      return marker;
+    });
+  }, []);
+
+  // The unified hub is a single fixed point — clicking the map (or dragging its
+  // marker) always repositions the one hub, rendered as a large plain circle so
+  // it reads as "the one central point" against the diamond gateway markers.
+  const rebuildHubMarker = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    hubMarkerRef.current?.remove();
+    const p = hubPointRef.current;
+    const s = 22;
+
+    const el = document.createElement('div');
+    el.style.position = 'relative';
+    el.style.width = '0px';
+    el.style.height = '0px';
+    el.style.cursor = 'grab';
+    el.title = CENTRAL_HUB.name;
+
+    const circle = document.createElement('div');
+    circle.style.position = 'absolute';
+    circle.style.left = `${-s / 2}px`;
+    circle.style.top = `${-s / 2}px`;
+    circle.style.width = `${s}px`;
+    circle.style.height = `${s}px`;
+    circle.style.borderRadius = '50%';
+    circle.style.background = '#1A1917';
+    circle.style.border = '3px solid #fff';
+    circle.style.boxShadow = '0 1px 5px rgba(0,0,0,0.5)';
+    el.appendChild(circle);
+
+    const label = document.createElement('div');
+    label.textContent = 'Grand Central';
+    label.style.position = 'absolute';
+    label.style.left = '50%';
+    label.style.top = `${-s / 2 - 16}px`;
+    label.style.transform = 'translateX(-50%)';
+    label.style.fontFamily = "'DM Sans', sans-serif";
+    label.style.fontSize = '11px';
+    label.style.fontWeight = '700';
+    label.style.color = '#1A1917';
+    label.style.whiteSpace = 'nowrap';
+    el.appendChild(label);
+
+    const marker = new Marker({ element: el, draggable: true }).setLngLat([p.lon, p.lat]).addTo(map);
+
+    marker.on('dragend', () => {
+      const { lng, lat } = marker.getLngLat();
+      const updated = { lat, lon: lng };
+      hubPointRef.current = updated;
+      setHubPoint(updated);
+      saveHubSession(updated);
+    });
+
+    hubMarkerRef.current = marker;
+  }, []);
+
   const handleMapClick = useCallback(
     async (lngLat: { lat: number; lng: number }) => {
       if (busyRef.current) return;
+
+      if (networkRef.current === 'gateway') {
+        const letter = selectedGatewayRef.current;
+        const updated = { ...gatewayPointsRef.current, [letter]: { lat: lngLat.lat, lon: lngLat.lng } };
+        gatewayPointsRef.current = updated;
+        setGatewayPoints(updated);
+        saveGatewaySession(updated);
+        rebuildGatewayMarkers();
+        return;
+      }
+
+      if (networkRef.current === 'hub') {
+        const updated = { lat: lngLat.lat, lon: lngLat.lng };
+        hubPointRef.current = updated;
+        setHubPoint(updated);
+        saveHubSession(updated);
+        rebuildHubMarker();
+        return;
+      }
+
       const prevAnchors = anchorsRef.current;
 
       if (networkRef.current === 'heat') {
@@ -294,7 +487,7 @@ export default function RouteEditor() {
         saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: newAnchors, segments: segmentsRef.current });
       }
     },
-    [rebuildMarkers, updatePathSource]
+    [rebuildMarkers, rebuildGatewayMarkers, rebuildHubMarker, updatePathSource]
   );
 
   onMapClickRef.current = handleMapClick;
@@ -406,6 +599,8 @@ export default function RouteEditor() {
 
     return () => {
       markersRef.current.forEach((m) => m.remove());
+      gatewayMarkersRef.current.forEach((m) => m.remove());
+      hubMarkerRef.current?.remove();
       map.remove();
       mapRef.current = null;
     };
@@ -417,14 +612,70 @@ export default function RouteEditor() {
     lineIdRef.current = lineId;
     routeCodeRef.current = routeCode;
     railIdRef.current = railId;
-    const session = loadSession(targetKey(network, lineId, routeCode, railId));
-    anchorsRef.current = session.anchors;
-    segmentsRef.current = session.segments;
-    setAnchors(session.anchors);
     setError(null);
     setSaveMessage(null);
 
     const map = mapRef.current;
+
+    // Gateways are a separate fixed-8-point overlay, not a brt/rail/heat session.
+    if (network === 'gateway') {
+      anchorsRef.current = [];
+      segmentsRef.current = [];
+      setAnchors([]);
+      if (!map || !mapReady) return;
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
+      hubMarkerRef.current?.remove();
+      hubMarkerRef.current = null;
+      map.setLayoutProperty('ghost-path-line', 'visibility', 'none');
+      updatePathSource();
+
+      const gwSession = loadGatewaySession();
+      gatewayPointsRef.current = gwSession;
+      setGatewayPoints(gwSession);
+      rebuildGatewayMarkers();
+
+      const pts = GATEWAY_LETTERS.map((l) => gwSession[l]);
+      const bounds = pts.reduce(
+        (b, p) => b.extend([p.lon, p.lat]),
+        new LngLatBounds([pts[0].lon, pts[0].lat], [pts[0].lon, pts[0].lat])
+      );
+      map.fitBounds(bounds, { padding: 80, duration: 0 });
+      return;
+    }
+
+    // The unified hub is a single fixed point, same story as gateways but with one node.
+    if (network === 'hub') {
+      anchorsRef.current = [];
+      segmentsRef.current = [];
+      setAnchors([]);
+      if (!map || !mapReady) return;
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
+      gatewayMarkersRef.current.forEach((m) => m.remove());
+      gatewayMarkersRef.current = [];
+      map.setLayoutProperty('ghost-path-line', 'visibility', 'none');
+      updatePathSource();
+
+      const hubSession = loadHubSession();
+      hubPointRef.current = hubSession;
+      setHubPoint(hubSession);
+      rebuildHubMarker();
+
+      map.flyTo({ center: [hubSession.lon, hubSession.lat], zoom: 13, duration: 0 });
+      return;
+    }
+
+    gatewayMarkersRef.current.forEach((m) => m.remove());
+    gatewayMarkersRef.current = [];
+    hubMarkerRef.current?.remove();
+    hubMarkerRef.current = null;
+
+    const session = loadSession(targetKey(network, lineId, routeCode, railId));
+    anchorsRef.current = session.anchors;
+    segmentsRef.current = session.segments;
+    setAnchors(session.anchors);
+
     if (!map || !mapReady) return;
 
     // Rail lines have no "existing (inaccurate) path" to reference — only BRT lines do.
@@ -496,13 +747,71 @@ export default function RouteEditor() {
     })
     .join('\n');
 
+  const gatewayExportText = GATEWAY_LETTERS.map((letter) => {
+    const g = GATEWAYS.find((gw) => gw.letter === letter)!;
+    const p = gatewayPoints[letter];
+    return `${letter} — ${g.name} — ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`;
+  }).join('\n');
+
+  const hubExportText = `${CENTRAL_HUB.name} — ${hubPoint.lat.toFixed(6)}, ${hubPoint.lon.toFixed(6)}`;
+
   const copyToClipboard = (text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
   };
 
-  const canSave = (network === 'heat' ? anchors.length >= 1 : anchors.length >= 2) && !busy && !saving;
+  const canSave =
+    (network === 'gateway' || network === 'hub'
+      ? true
+      : network === 'heat'
+        ? anchors.length >= 1
+        : anchors.length >= 2) &&
+    !busy &&
+    !saving;
 
   const saveRoute = useCallback(async () => {
+    if (networkRef.current === 'gateway') {
+      setSaving(true);
+      setSaveMessage(null);
+      setError(null);
+      try {
+        const gateways = GATEWAY_LETTERS.map((letter) => ({ letter, ...gatewayPointsRef.current[letter] }));
+        const res = await fetch('/api/save-gateways', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gateways }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
+        setSaveMessage(`Saved to ${data.path}`);
+      } catch (err) {
+        setError((err as Error).message);
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
+
+    if (networkRef.current === 'hub') {
+      setSaving(true);
+      setSaveMessage(null);
+      setError(null);
+      try {
+        const res = await fetch('/api/save-central-hub', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: CENTRAL_HUB.name, ...hubPointRef.current }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
+        setSaveMessage(`Saved to ${data.path}`);
+      } catch (err) {
+        setError((err as Error).message);
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
+
     if (networkRef.current === 'heat') {
       if (anchorsRef.current.length < 1) return;
       setSaving(true);
@@ -610,6 +919,8 @@ export default function RouteEditor() {
             <option value="brt">MBT — Proposed BRT</option>
             <option value="rail">Existing Rail (LRT / MRT / NSCR)</option>
             <option value="heat">Density — Commercial / Population / University</option>
+            <option value="gateway">Gateways — Provincial bus terminals</option>
+            <option value="hub">Central Hub — Unified Grand Central Station</option>
           </select>
         </div>
 
@@ -724,7 +1035,7 @@ export default function RouteEditor() {
               together along curves for a more accurate alignment.
             </div>
           </>
-        ) : (
+        ) : network === 'heat' ? (
           <>
             <div>
               <label style={{ fontSize: 12, color: 'var(--ink2)', display: 'block', marginBottom: 6 }}>
@@ -778,24 +1089,81 @@ export default function RouteEditor() {
               point from the list below at any time. This feeds a heatmap layer, not a line.
             </div>
           </>
+        ) : network === 'gateway' ? (
+          <>
+            <div>
+              <label style={{ fontSize: 12, color: 'var(--ink2)', display: 'block', marginBottom: 6 }}>
+                Editing gateway
+              </label>
+              <select
+                value={selectedGateway}
+                onChange={(e) => {
+                  const letter = e.target.value as GatewayLetter;
+                  selectedGatewayRef.current = letter;
+                  setSelectedGateway(letter);
+                  rebuildGatewayMarkers();
+                }}
+                style={{
+                  width: '100%',
+                  padding: '8px 10px',
+                  borderRadius: 6,
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg)',
+                  color: 'var(--ink)',
+                  fontSize: 14,
+                }}
+              >
+                {GATEWAYS.map((g) => (
+                  <option key={g.letter} value={g.letter}>
+                    {g.letter} — {g.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ fontSize: 11, color: 'var(--ink3)', lineHeight: 1.5 }}>
+              All 8 gateways are always shown — the selected one renders dark and larger. Click
+              anywhere on the map to move it there, or drag its marker directly. Pick a different
+              gateway above (or click its marker on the map) before placing the next one.
+            </div>
+          </>
+        ) : (
+          <div style={{ fontSize: 11, color: 'var(--ink3)', lineHeight: 1.5 }}>
+            {CENTRAL_HUB.name} — a single unified point, distinct from the gateways. Click anywhere
+            on the map to move it there, or drag its marker directly.
+          </div>
         )}
 
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={undo} disabled={busy || anchors.length === 0} style={btnStyle}>
-            Undo last point
-          </button>
-          <button onClick={clearAll} disabled={busy || anchors.length === 0} style={btnStyle}>
-            Clear all
-          </button>
-        </div>
+        {network !== 'gateway' && network !== 'hub' && (
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button onClick={undo} disabled={busy || anchors.length === 0} style={btnStyle}>
+              Undo last point
+            </button>
+            <button onClick={clearAll} disabled={busy || anchors.length === 0} style={btnStyle}>
+              Clear all
+            </button>
+          </div>
+        )}
 
         <div>
           <button onClick={saveRoute} disabled={!canSave} style={{ ...btnStyle, flex: 'none', width: '100%' }}>
-            {saving ? 'Saving…' : network === 'heat' ? 'Save points to /data' : 'Save route to /data'}
+            {saving
+              ? 'Saving…'
+              : network === 'heat'
+                ? 'Save points to /data'
+                : network === 'gateway'
+                  ? 'Save gateways to /data'
+                  : network === 'hub'
+                    ? 'Save hub to /data'
+                    : 'Save route to /data'}
           </button>
           <div style={{ fontSize: 10, color: 'var(--ink3)', marginTop: 4, fontFamily: 'monospace' }}>
             {network === 'heat' ? (
               '→ data/heatpoints.json (all points, overwritten each save)'
+            ) : network === 'gateway' ? (
+              '→ data/gateways.json (all 8 gateways, overwritten each save)'
+            ) : network === 'hub' ? (
+              '→ data/central-hub.json (overwritten each save)'
             ) : (
               <>
                 → data/routes/
@@ -814,7 +1182,7 @@ export default function RouteEditor() {
         {error && <div style={{ fontSize: 12, color: '#D92B2B' }}>{error}</div>}
         {saveMessage && <div style={{ fontSize: 12, color: 'var(--ink2)' }}>{saveMessage}</div>}
 
-        {network !== 'heat' && (
+        {network === 'brt' || network === 'rail' ? (
           <div style={{ fontSize: 12, color: 'var(--ink3)', lineHeight: 1.5 }}>
             {network === 'rail'
               ? 'Click the map to add waypoints in order — each new click connects to the previous point with a straight line.'
@@ -822,8 +1190,76 @@ export default function RouteEditor() {
             Drag a pin to adjust it (adjacent segments re-snap automatically). The first point is
             always Start, the last is always End.
           </div>
+        ) : null}
+
+        {network === 'gateway' && (
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--ink2)', marginBottom: 6 }}>Gateways (8)</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 280, overflowY: 'auto' }}>
+              {GATEWAYS.map((g) => {
+                const p = gatewayPoints[g.letter];
+                const isSelected = g.letter === selectedGateway;
+                return (
+                  <button
+                    key={g.letter}
+                    onClick={() => {
+                      selectedGatewayRef.current = g.letter;
+                      setSelectedGateway(g.letter);
+                      rebuildGatewayMarkers();
+                    }}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'flex-start',
+                      gap: 2,
+                      textAlign: 'left',
+                      padding: '6px 8px',
+                      borderRadius: 6,
+                      border: `1px solid ${isSelected ? 'var(--ink)' : 'var(--border)'}`,
+                      background: isSelected ? 'var(--bg2)' : 'var(--bg)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink)' }}>{g.letter}</span>
+                      <span style={{ fontSize: 12, color: 'var(--ink)' }}>{g.name}</span>
+                      {!g.built && (
+                        <span style={{ fontSize: 9, color: 'var(--ink3)' }}>(proposed)</span>
+                      )}
+                    </div>
+                    <div style={{ fontSize: 10, fontFamily: 'monospace', color: 'var(--ink3)' }}>
+                      {p.lat.toFixed(6)}, {p.lon.toFixed(6)}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
 
+        {network === 'hub' && (
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--ink2)', marginBottom: 6 }}>Central hub</div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2,
+                padding: '6px 8px',
+                borderRadius: 6,
+                border: '1px solid var(--ink)',
+                background: 'var(--bg2)',
+              }}
+            >
+              <span style={{ fontSize: 12, color: 'var(--ink)' }}>{CENTRAL_HUB.name}</span>
+              <span style={{ fontSize: 10, fontFamily: 'monospace', color: 'var(--ink3)' }}>
+                {hubPoint.lat.toFixed(6)}, {hubPoint.lon.toFixed(6)}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {network !== 'gateway' && network !== 'hub' && (
         <div>
           <div style={{ fontSize: 12, color: 'var(--ink2)', marginBottom: 6 }}>
             {network === 'heat' ? `Points (${anchors.length})` : `Waypoints (${anchors.length})`}
@@ -949,8 +1385,63 @@ export default function RouteEditor() {
                 })}
           </div>
         </div>
+        )}
 
-        {anchors.length > 0 && (
+        {network === 'gateway' && (
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <span style={{ fontSize: 12, color: 'var(--ink2)' }}>Gateway reference (name + coords)</span>
+              <button onClick={() => copyToClipboard(gatewayExportText)} style={smallBtnStyle}>
+                Copy
+              </button>
+            </div>
+            <textarea
+              readOnly
+              value={gatewayExportText}
+              style={{
+                width: '100%',
+                height: 160,
+                fontSize: 11,
+                fontFamily: 'monospace',
+                padding: 8,
+                borderRadius: 6,
+                border: '1px solid var(--border)',
+                background: 'var(--bg2)',
+                color: 'var(--ink)',
+                resize: 'vertical',
+              }}
+            />
+          </div>
+        )}
+
+        {network === 'hub' && (
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <span style={{ fontSize: 12, color: 'var(--ink2)' }}>Hub reference (name + coords)</span>
+              <button onClick={() => copyToClipboard(hubExportText)} style={smallBtnStyle}>
+                Copy
+              </button>
+            </div>
+            <textarea
+              readOnly
+              value={hubExportText}
+              style={{
+                width: '100%',
+                height: 60,
+                fontSize: 11,
+                fontFamily: 'monospace',
+                padding: 8,
+                borderRadius: 6,
+                border: '1px solid var(--border)',
+                background: 'var(--bg2)',
+                color: 'var(--ink)',
+                resize: 'vertical',
+              }}
+            />
+          </div>
+        )}
+
+        {network !== 'gateway' && network !== 'hub' && anchors.length > 0 && (
           <>
             {network !== 'heat' && (
               <div>

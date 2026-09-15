@@ -1,4 +1,5 @@
 import { LINES, toSvgX, toSvgY } from '@/data/lines';
+import { GATEWAYS } from '@/data/gateways';
 
 const INTERCHANGE_NODES: [number, number][] = [
   [14.65122876168289, 120.94781866283915],
@@ -50,20 +51,9 @@ export const DRAW_ORDER: [number, string, number][] = [
   [7, '#7B3FA0', 2.5],
 ];
 
-// Provincial bus gateway terminals — see /gateways. Several coincide with
-// existing line termini (VGC, PITX, SM Muntinlupa, Taytay); the rest are
-// unbuilt/proposed terminals placed approximately at the Metro Manila
-// boundary (location "subject to planning" per the /gateways footnote).
-const GATEWAY_NODES: [number, number, string][] = [
-  [14.735, 120.936, 'NW'],
-  [14.686, 120.983, 'N'],
-  [14.73, 121.02, 'NNE'],
-  [14.632, 121.145, 'NE'],
-  [14.57762020027059, 121.14316923204228, 'SE'],
-  [14.415, 121.043, 'SSE'],
-  [14.37780415225894, 121.04639748203935, 'S'],
-  [14.507776378831869, 120.99148984885977, 'SW'],
-];
+// Provincial bus gateway terminals — see /gateways. Coordinates come from
+// data/gateways.ts (plotted/edited via /test-map/editor's Gateways mode).
+const GATEWAY_NODES: [number, number, string][] = GATEWAYS.map((g) => [g.lat, g.lon, g.letter]);
 
 export default function RouteMap({
   activeId = 0,
