@@ -1,0 +1,2546 @@
+{
+  "points": [
+    {
+      "lat": 14.552790200544678,
+      "lon": 121.0247326764403,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552345241215164,
+      "lon": 121.02574403382647,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.551388575617395,
+      "lon": 121.02687031818544,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.550142679321539,
+      "lon": 121.02769779240981,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.549030265972192,
+      "lon": 121.02666344962984,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.549386238853756,
+      "lon": 121.02556015066466,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.550276168546489,
+      "lon": 121.02454879328036,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55109935031821,
+      "lon": 121.023721319056,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552167257232014,
+      "lon": 121.02413505616727,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.56013290389339,
+      "lon": 121.01775352952717,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559814422178277,
+      "lon": 121.01836462074829,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.559313949981501,
+      "lon": 121.01900704998025,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55804001563068,
+      "lon": 121.02149842188169,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558767979017446,
+      "lon": 121.01991585230894,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558297836271919,
+      "lon": 121.02093433767749,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560572711221042,
+      "lon": 121.01864666284973,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560754700204427,
+      "lon": 121.02046426750707,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560906357575334,
+      "lon": 121.02189014702299,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560648539982694,
+      "lon": 121.01955546517843,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560769865945375,
+      "lon": 121.02124771779108,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560876026108772,
+      "lon": 121.02295563940851,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560860860375172,
+      "lon": 121.02402113179397,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.560678871479311,
+      "lon": 121.02477324406584,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.56034522478214,
+      "lon": 121.02558803236064,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.56005707495575,
+      "lon": 121.02629313761565,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55926845245287,
+      "lon": 121.02605810253107,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558616320177734,
+      "lon": 121.02538433528696,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558449495331843,
+      "lon": 121.02460088500294,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558161343029226,
+      "lon": 121.02314366747618,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557964185973617,
+      "lon": 121.02231321017655,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55822200670346,
+      "lon": 121.02398979378188,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559526271658484,
+      "lon": 121.0203859224793,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559511105830836,
+      "lon": 121.02159243591552,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559677929873914,
+      "lon": 121.022532576255,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559753758941952,
+      "lon": 121.02345704758972,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559708261504028,
+      "lon": 121.02467923003206,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.559086462244537,
+      "lon": 121.02411514582786,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558874140144255,
+      "lon": 121.02261092128401,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558783144896196,
+      "lon": 121.02163944293238,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55896513535474,
+      "lon": 121.01621796697128,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558494993029356,
+      "lon": 121.017142438306,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557918688166637,
+      "lon": 121.01792588859001,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557236219934694,
+      "lon": 121.01910106401408,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556705409850451,
+      "lon": 121.0201352183887,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557524373445531,
+      "lon": 121.01848997279296,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555871277137797,
+      "lon": 121.02135740083094,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55546179265177,
+      "lon": 121.02190581602912,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555067473540035,
+      "lon": 121.0222818721644,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554582156743109,
+      "lon": 121.02312799847141,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554218168445573,
+      "lon": 121.02364507565738,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556129100312063,
+      "lon": 121.02068363358683,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556614413706711,
+      "lon": 121.01836462074829,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556083602126648,
+      "lon": 121.01801990262385,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555446626544764,
+      "lon": 121.01756550145956,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554930978299012,
+      "lon": 121.0170327552662,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554551824408321,
+      "lon": 121.0184743037882,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555416294328836,
+      "lon": 121.01927342307698,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556083602126648,
+      "lon": 121.0195711341845,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554673153723684,
+      "lon": 121.01789455057792,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554142337473863,
+      "lon": 121.02032324645631,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555006808998499,
+      "lon": 121.02088733066063,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55423333463581,
+      "lon": 121.02162377392636,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.553960343037446,
+      "lon": 121.02091866867141,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554203002253075,
+      "lon": 121.0227049353179,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.553835212923957,
+      "lon": 121.05308155069838,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.5536183713549,
+      "lon": 121.0472050674822,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.551850270610714,
+      "lon": 121.04684317262064,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.550048794908065,
+      "lon": 121.04625724760854,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552367358142376,
+      "lon": 121.0453955931772,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554002013986022,
+      "lon": 121.04586088657027,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554902737541667,
+      "lon": 121.04422374315152,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.54819726289415,
+      "lon": 121.04606768363323,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.546679328668588,
+      "lon": 121.04565408950725,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.546462480070232,
+      "lon": 121.04837691750794,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.548130540729602,
+      "lon": 121.04779099249436,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.546996260852197,
+      "lon": 121.05118591095095,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.547596762689778,
+      "lon": 121.04970386533086,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.54871435898285,
+      "lon": 121.04968663224179,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.549615104117208,
+      "lon": 121.0482390527983,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.551149698473338,
+      "lon": 121.04872157927906,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552634241556632,
+      "lon": 121.04913517340634,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552734322753324,
+      "lon": 121.05091018153325,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.551283140956599,
+      "lon": 121.05101358006476,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.550332361502583,
+      "lon": 121.05051382049498,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.549248134321303,
+      "lon": 121.05213373082466,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.54778024903645,
+      "lon": 121.05170290360974,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.550332361502583,
+      "lon": 121.05251285877387,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55119973941396,
+      "lon": 121.05282305436828,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552267276779276,
+      "lon": 121.05304708452024,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554519237969913,
+      "lon": 121.04925574623314,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.553868714639862,
+      "lon": 121.05073779185477,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555286519432372,
+      "lon": 121.05159944628457,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55622059761204,
+      "lon": 121.05196134114613,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557137991975608,
+      "lon": 121.05204750658851,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558188820832214,
+      "lon": 121.05253003306927,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558972769259256,
+      "lon": 121.0527368301336,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554585958202622,
+      "lon": 121.05337445441148,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.5553198794356,
+      "lon": 121.0537708154497,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.556153877873555,
+      "lon": 121.05397761251277,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.557188031558397,
+      "lon": 121.05425334193046,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.558122101688227,
+      "lon": 121.05468416914675,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55491955906588,
+      "lon": 121.05077225803137,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554952919123906,
+      "lon": 121.04770476825826,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555436639406224,
+      "lon": 121.04875598666348,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.554819478859471,
+      "lon": 121.05018633301927,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.553801994189584,
+      "lon": 121.05221983747487,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.552050575164174,
+      "lon": 121.05209920585435,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.555236479418383,
+      "lon": 121.05278852939932,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.55652083618736,
+      "lon": 121.05327105588003,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.553575675603852,
+      "lon": 121.05379391852921,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.589735741634598,
+      "lon": 121.06143556090251,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.589057432807934,
+      "lon": 121.06220018898694,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.58800913323661,
+      "lon": 121.0633471311142,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.588733693766557,
+      "lon": 121.06059128405866,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.588039965647681,
+      "lon": 121.06118068487439,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.587330819088564,
+      "lon": 121.06202496171704,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.587022493785227,
+      "lon": 121.0629010980652,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.588548699815632,
+      "lon": 121.06277366005054,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.587417269020094,
+      "lon": 121.06042028270917,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586817285008422,
+      "lon": 121.06123294369695,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586322702364072,
+      "lon": 121.0604705504004,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585354089877754,
+      "lon": 121.06029481720896,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.58601460113887,
+      "lon": 121.06116592011011,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.584952459399403,
+      "lon": 121.06122456574917,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586460536983367,
+      "lon": 121.06210425032248,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585341641700197,
+      "lon": 121.06207911647755,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.584830839789518,
+      "lon": 121.06204560468342,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585892982115638,
+      "lon": 121.06218802980504,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586411889480658,
+      "lon": 121.06293366720598,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585820010669494,
+      "lon": 121.06361228102008,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585049755038924,
+      "lon": 121.06336932051869,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.584725436073114,
+      "lon": 121.06264881696274,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.58684160871698,
+      "lon": 121.06353687948524,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.583715097921512,
+      "lon": 121.06299589061621,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.582739342578378,
+      "lon": 121.05912977776393,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.58343512303955,
+      "lon": 121.0595480714299,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.58205621053176,
+      "lon": 121.05863958987493,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.585415689960044,
+      "lon": 121.05886902704941,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586475208676347,
+      "lon": 121.0588181059752,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.587768800195363,
+      "lon": 121.05849984924089,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.586904992049057,
+      "lon": 121.06430224756906,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.620668399607311,
+      "lon": 121.05344628712271,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.620215927913051,
+      "lon": 121.05227205791283,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.62123147419129,
+      "lon": 121.05457895069742,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.620163321429104,
+      "lon": 121.05526794562178,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.618999277178531,
+      "lon": 121.05295789090303,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.619638837023814,
+      "lon": 121.05412192952076,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.619024439413593,
+      "lon": 121.05588741378375,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.619713637089305,
+      "lon": 121.05698736156006,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.654072452573658,
+      "lon": 121.0325158581361,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.657020767534945,
+      "lon": 121.02995991867226,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.656188585879633,
+      "lon": 121.03283535056903,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.652740942490368,
+      "lon": 121.03354806445782,
+      "label": null,
+      "category": "commercial",
+      "weight": 3
+    },
+    {
+      "lat": 14.65209896152281,
+      "lon": 121.03590739319276,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.657282309687957,
+      "lon": 121.02762516627894,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.540349223305526,
+      "lon": 120.98167127812235,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.5380360152066,
+      "lon": 120.98186769483561,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.535944600736428,
+      "lon": 120.98190043095542,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.533853166471815,
+      "lon": 120.981998639312,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.531603268119724,
+      "lon": 120.98212958378707,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.417931582447906,
+      "lon": 121.04132032814618,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.41633116771473,
+      "lon": 121.03900689462864,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.415306896254847,
+      "lon": 121.04178301484922,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.593887436446565,
+      "lon": 121.0843283821946,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.594343499933018,
+      "lon": 121.08537564653756,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.59451241209571,
+      "lon": 121.08635309325598,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.594579976924095,
+      "lon": 121.08733053997582,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.589101613051085,
+      "lon": 121.07899878453094,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.587807035879663,
+      "lon": 121.07878933293512,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.58670434291453,
+      "lon": 121.07841546009422,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.585739482039727,
+      "lon": 121.07800598031679,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.584740157390485,
+      "lon": 121.07748967972805,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.583878666983864,
+      "lon": 121.07693777220271,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.610488435845895,
+      "lon": 121.08003042118924,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.609908042064873,
+      "lon": 121.07949727597668,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.608296687986197,
+      "lon": 121.07967364333604,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.62155736379492,
+      "lon": 121.05453171110292,
+      "label": null,
+      "category": "commercial",
+      "weight": 2
+    },
+    {
+      "lat": 14.700387057818546,
+      "lon": 121.08351532248287,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.696457537070401,
+      "lon": 121.0816248680045,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.69719675924297,
+      "lon": 121.08528510965442,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.69303373859583,
+      "lon": 121.08383710196847,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.698389858718755,
+      "lon": 121.08951071141968,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.702371244402983,
+      "lon": 121.09127825257355,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.7013986061732,
+      "lon": 121.08806045771775,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.703110446559776,
+      "lon": 121.08753756605347,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.705328038016447,
+      "lon": 121.09115758526661,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.696690975921129,
+      "lon": 121.09244470320897,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.69318936696314,
+      "lon": 121.0804986398058,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.695056898724545,
+      "lon": 121.08922690835311,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.533633519244844,
+      "lon": 121.10959049651882,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.535849438511335,
+      "lon": 121.10633405295539,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.537477977583094,
+      "lon": 121.1035128847613,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.540438509868707,
+      "lon": 121.10397330009067,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.543176171082663,
+      "lon": 121.1040719605179,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.546200292278257,
+      "lon": 121.10522299883854,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.538846830774915,
+      "lon": 121.10696599972448,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.541711844886223,
+      "lon": 121.10719620738917,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.540905396460772,
+      "lon": 121.11000964272023,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.536348797533137,
+      "lon": 121.10904238225618,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.538377431948803,
+      "lon": 121.11084793512299,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.54499064876876,
+      "lon": 121.1017698838753,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.542603175031559,
+      "lon": 121.10160544982932,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.543430835516986,
+      "lon": 121.09946780723408,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.545850132995596,
+      "lon": 121.09930337318809,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.541584511715385,
+      "lon": 121.09798790082152,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.547123436813564,
+      "lon": 121.10752507548119,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.544194827057893,
+      "lon": 121.09756037230215,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.548396733287333,
+      "lon": 121.10614382949586,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.539228834803879,
+      "lon": 121.10061884555472,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.539865506715813,
+      "lon": 121.10200009153999,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.544417657425342,
+      "lon": 121.10759084909847,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.555697777593991,
+      "lon": 121.09351618791567,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.554548680852406,
+      "lon": 121.08623470488112,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.553757077393755,
+      "lon": 121.08911036303596,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.55784274216694,
+      "lon": 121.0938855385051,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.556949009462201,
+      "lon": 121.0922762252257,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.557025615264365,
+      "lon": 121.08900483429579,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.555084926742154,
+      "lon": 121.08784401816047,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.554037969268379,
+      "lon": 121.0918541102672,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.554906178257369,
+      "lon": 121.0926455758131,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.55633616208658,
+      "lon": 121.09465062186752,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.55572331300877,
+      "lon": 121.0912737021996,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.55636169742749,
+      "lon": 121.09032394354244,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.6924792367669,
+      "lon": 121.08911465990218,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.693765357932975,
+      "lon": 121.09149096900228,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.69031744158211,
+      "lon": 121.08990676293706,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.69018061838348,
+      "lon": 121.0925376765831,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.688182989914523,
+      "lon": 121.090415972029,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.684926542726757,
+      "lon": 121.08798308414168,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.68500863862991,
+      "lon": 121.090415972029,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.685774865574373,
+      "lon": 121.09259425537033,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.687389406414738,
+      "lon": 121.09434819780188,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.687389406414738,
+      "lon": 121.09683766447864,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.689414406882321,
+      "lon": 121.09593240386937,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.690700546086063,
+      "lon": 121.09794095084675,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.693984271419993,
+      "lon": 121.09757318872403,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.692397143669666,
+      "lon": 121.10085475843346,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.693491715765475,
+      "lon": 121.09941199933519,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.688456638729377,
+      "lon": 121.09980805085263,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.69004379509812,
+      "lon": 121.09997778721663,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.696063938607509,
+      "lon": 121.09089689172839,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.697897312997227,
+      "lon": 121.09143439021511,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.696583852310823,
+      "lon": 121.08900150232779,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.691877220003548,
+      "lon": 121.091773862943,
+      "label": null,
+      "category": "residential",
+      "weight": 1
+    },
+    {
+      "lat": 14.698185042182757,
+      "lon": 121.09471532109671,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.700485015761672,
+      "lon": 121.09579613801708,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.702262251482537,
+      "lon": 121.09659594253657,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.704562182120483,
+      "lon": 121.09700665296572,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.703893113888341,
+      "lon": 121.09413167996138,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.701593176202934,
+      "lon": 121.09417491263741,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.699795026230802,
+      "lon": 121.09315894473394,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.698812310106689,
+      "lon": 121.09676887324451,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.700715011787253,
+      "lon": 121.09817393523826,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.7030358672191,
+      "lon": 121.09888727440551,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.700568650707709,
+      "lon": 121.10063819781521,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.370117485316001,
+      "lon": 121.02223013101099,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.373356243456897,
+      "lon": 121.02435032766942,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.384454558740316,
+      "lon": 121.02349409440365,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.387861158049603,
+      "lon": 121.01885236632194,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.387969568566561,
+      "lon": 121.01497253475941,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.387851085990306,
+      "lon": 121.01158837470825,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.391616952854505,
+      "lon": 121.01145725060212,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.391616952859948,
+      "lon": 121.01529374507771,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.391694391263812,
+      "lon": 121.01917118413127,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.387396519256853,
+      "lon": 121.0220492832218,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.390881286687673,
+      "lon": 121.02216920401702,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.394830624033844,
+      "lon": 121.01977078810745,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.394288562260371,
+      "lon": 121.01717250420683,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.394288562260371,
+      "lon": 121.01385469553156,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.749851790944916,
+      "lon": 121.02335382542338,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.749164926090813,
+      "lon": 121.02149242931182,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.75271772251432,
+      "lon": 121.02205574655568,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.753688790819652,
+      "lon": 121.02124750877164,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.755015121013642,
+      "lon": 121.02129649287906,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.756341443121343,
+      "lon": 121.02112504849998,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.757904598080813,
+      "lon": 121.02362323802049,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.757951966237798,
+      "lon": 121.0250682692116,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.757501968332448,
+      "lon": 121.02205574655568,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.757786177643752,
+      "lon": 121.02599896726741,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.751770334625775,
+      "lon": 121.02009638222728,
+      "label": null,
+      "category": "commercial",
+      "weight": 1
+    },
+    {
+      "lat": 14.680326143794176,
+      "lon": 121.08216099872993,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.681692720010261,
+      "lon": 121.08295790544071,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.683374648244396,
+      "lon": 121.08375481215154,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.684180567605708,
+      "lon": 121.08236022540689,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.683146887886565,
+      "lon": 121.08165387627628,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.6821482435179,
+      "lon": 121.08082074653362,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.679047160882092,
+      "lon": 121.08025928953157,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.681324796484446,
+      "lon": 121.07522428803685,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.682621286155793,
+      "lon": 121.07540540319866,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.683865208209411,
+      "lon": 121.07545973774711,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.685739837934833,
+      "lon": 121.07556840684538,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.681780320758548,
+      "lon": 121.07723466633206,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.682971687449808,
+      "lon": 121.07774178878424,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.683935288114142,
+      "lon": 121.07886470278692,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.684671125761838,
+      "lon": 121.07986083617618,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.68524928217657,
+      "lon": 121.08096563866218,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.686090234231685,
+      "lon": 121.07911826401374,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.685161682818048,
+      "lon": 121.07783234636588,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.693907513281616,
+      "lon": 121.10986562070764,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.695844589511296,
+      "lon": 121.10988787159403,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.695371083574798,
+      "lon": 121.10790754275382,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.697308146827552,
+      "lon": 121.10772953566612,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.697846216904608,
+      "lon": 121.10959861007791,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.698470376533948,
+      "lon": 121.10608297011305,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.699374328697203,
+      "lon": 121.10799654629585,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.699029966409583,
+      "lon": 121.11131192828844,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.700945474745112,
+      "lon": 121.11204620752204,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.702279863880904,
+      "lon": 121.11295849384146,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.701311356448258,
+      "lon": 121.10755152858019,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.700170664407878,
+      "lon": 121.10621647542791,
+      "label": null,
+      "category": "residential",
+      "weight": 2
+    },
+    {
+      "lat": 14.680516967195942,
+      "lon": 121.06399233463145,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.680516967195942,
+      "lon": 121.05785034019925,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.680678860400278,
+      "lon": 121.05416849067535,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.68127786421374,
+      "lon": 121.05552408072725,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.676680063182985,
+      "lon": 121.05462035402508,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.678768512954619,
+      "lon": 121.05425216907298,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.676388650001527,
+      "lon": 121.06379150647462,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.676145805387023,
+      "lon": 121.06564916691661,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.67442969576308,
+      "lon": 121.06591693779103,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.672745952483766,
+      "lon": 121.06603408754881,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.67506109614655,
+      "lon": 121.06799238983263,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.67282690197058,
+      "lon": 121.06792544711374,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.680322695187257,
+      "lon": 121.06730622696597,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.681164539288403,
+      "lon": 121.06884590949471,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.682945352669094,
+      "lon": 121.06698824905266,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.684693773515377,
+      "lon": 121.06574980875848,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.67758667948074,
+      "lon": 121.0693479798847,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.683096286878566,
+      "lon": 121.06934901692108,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.685052131864325,
+      "lon": 121.06970935254594,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.68506159836609,
+      "lon": 121.06781566517185,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.681973202684318,
+      "lon": 121.06523951408849,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.681781507721027,
+      "lon": 121.07109640458776,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.686260427392412,
+      "lon": 121.06256957458157,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.683899861409941,
+      "lon": 121.05965698150874,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.689534718652268,
+      "lon": 121.06201854346017,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.741175759981985,
+      "lon": 121.05476815670835,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.740243757610585,
+      "lon": 121.05788171726095,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.743111444468596,
+      "lon": 121.06006862288797,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.737662807151978,
+      "lon": 121.05417509755557,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.734759201329382,
+      "lon": 121.05102447080645,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.740351296549107,
+      "lon": 121.06270032287881,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.740387142850395,
+      "lon": 121.06629574399176,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.743538843047077,
+      "lon": 121.06463060998897,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.727313921201898,
+      "lon": 121.0636403617209,
+      "label": null,
+      "category": "residential",
+      "weight": 3
+    },
+    {
+      "lat": 14.597781272496874,
+      "lon": 121.0104325945278,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.609976419192947,
+      "lon": 120.98934889780128,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.603842981529212,
+      "lon": 120.98652411822496,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.600268155461166,
+      "lon": 120.99284257408459,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.600427431113403,
+      "lon": 120.98929473067375,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.602108667077957,
+      "lon": 120.98903870073633,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.599843419824026,
+      "lon": 120.99650014461253,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.587860314252623,
+      "lon": 120.98286065850277,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.587096956623824,
+      "lon": 120.98438892887481,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.586106795512848,
+      "lon": 120.98648752002345,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.564736852015642,
+      "lon": 120.9933022816482,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.564310255197412,
+      "lon": 120.9965013507499,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.655110059871419,
+      "lon": 121.07030932062833,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.64721168014421,
+      "lon": 121.07589958353293,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.643984189388362,
+      "lon": 121.07595968946754,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.604351282772782,
+      "lon": 120.99382150454875,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.604183491599173,
+      "lon": 120.99396337191536,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.597819802681059,
+      "lon": 120.99465575021202,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.530588459179427,
+      "lon": 120.98078897637004,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    }
+  ],
+  "savedAt": "2026-09-15T03:30:22.060Z"
+}

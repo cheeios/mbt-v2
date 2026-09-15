@@ -274,6 +274,34 @@ export default function Nav() {
               Routes
             </Link>
           </li>
+          <li>
+            <Link
+              href="/network"
+              style={{
+                fontSize: 12,
+                fontWeight: pathname === '/network' ? 500 : 400,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                color: pathname === '/network' ? 'var(--ink)' : 'var(--ink2)',
+                padding: '6px 12px',
+                borderRadius: 2,
+                background: pathname === '/network' ? 'var(--bg2)' : 'transparent',
+                transition: 'background 0.15s, color 0.15s',
+                display: 'inline-block',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'var(--bg2)';
+                e.currentTarget.style.color = 'var(--ink)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = pathname === '/network' ? 'var(--bg2)' : 'transparent';
+                e.currentTarget.style.color = pathname === '/network' ? 'var(--ink)' : 'var(--ink2)';
+              }}
+            >
+              Network Map
+            </Link>
+          </li>
 
           {/* CTA */}
           <li>
@@ -463,6 +491,22 @@ export default function Nav() {
               }}
             >
               Routes
+            </Link>
+            <Link
+              href="/network"
+              onClick={() => setMobileOpen(false)}
+              style={{
+                display: 'block',
+                padding: '10px 0',
+                fontSize: 13,
+                fontWeight: pathname === '/network' ? 500 : 400,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                color: pathname === '/network' ? 'var(--ink)' : 'var(--ink2)',
+                textDecoration: 'none',
+              }}
+            >
+              Network Map
             </Link>
           </div>
 

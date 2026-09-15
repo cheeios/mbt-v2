@@ -72,7 +72,7 @@ export const LINES: Line[] = [
     km: '34.87',
     stops: 28,
     feederCount: 9,
-    tertiaryCount: 2,
+    tertiaryCount: 3,
     stations: [
       { n: 'Navotas Terminal', type: 't', tags: [{ l: 'L5', cls: 'mbt' }] },
       { n: 'Dagat-Dagatan Stop', d: '1.65 km' },
@@ -115,6 +115,7 @@ export const LINES: Line[] = [
       { c: '18', n: 'Antonio Arnaiz Avenue Line' },
       { c: '100', n: 'Del Monte Avenue Line', tertiary: true },
       { c: '101', n: 'Aurora Boulevard, Pasay Line', tertiary: true },
+      { c: '102', n: 'Maysan – Paso de Blas Line', tertiary: true },
     ],
     gps: [
       [14.65122876168289, 120.94781866283915],
@@ -305,7 +306,7 @@ export const LINES: Line[] = [
     to: 'SM Center Muntinlupa',
     km: '24.11',
     stops: 12,
-    feederCount: 5,
+    feederCount: 6,
     tertiaryCount: 3,
     stations: [
       { n: 'Quirino Avenue Terminal', type: 't' },
@@ -328,6 +329,7 @@ export const LINES: Line[] = [
       { c: '42', n: 'Doña Soledad Ave. – General Santos Ave. Line' },
       { c: '43', n: 'Dr. Arcadio Santos Ave. – NAIA Road Line' },
       { c: '44', n: 'Alabang – Zapote Road Line' },
+      { c: '45', n: 'Festival Mall – Muntinlupa GC Line' },
       { c: '400', n: 'Daang-Hari Road Line', tertiary: true },
       { c: '401', n: 'Commerce Avenue Line', tertiary: true },
       { c: '402', n: 'Marcos Alvarez Avenue Line', tertiary: true },
@@ -461,7 +463,7 @@ export const LINES: Line[] = [
     routes: [
       { c: '60', n: 'E. Rodriguez Avenue Sr. Line' },
       { c: '61', n: 'A. Bonifacio Ave. – Sumulong Memorial Circle' },
-      { c: '62', n: 'FVR Road – Col. Bonny Serrano Ave. Line' },
+      { c: '62', n: 'FVR Road – Pinaglabanan Line' },
       { c: '63', n: 'Eulogio Amang Rodriguez Ave. Line' },
       { c: '64', n: 'Felix Avenue Line' },
       { c: '600', n: 'J.P. Rizal Street Line', tertiary: true },

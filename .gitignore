@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# superseded map exports, kept locally for reference only
+public/transit-map-old.svg
+public/visual-map-old.svg

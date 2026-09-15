@@ -63,7 +63,7 @@ export default function RoutesClient() {
             { num: '7', label: 'Main lines' },
             { num: '139', label: 'Total km' },
             { num: '118', label: 'Total stops' },
-            { num: '46', label: 'Feeder routes' },
+            { num: '64', label: 'Feeder routes' },
           ].map((s) => (
             <div key={s.label} style={{ padding: '11px 18px', background: 'var(--white)', border: '1px solid var(--border)', fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' as const, color: 'var(--ink3)' }}>
               <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 20, display: 'block', lineHeight: 1, marginBottom: 3, color: 'var(--ink)', letterSpacing: '-0.01em' }}>{s.num}</strong>

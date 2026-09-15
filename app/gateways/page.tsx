@@ -8,7 +8,7 @@ import { h2Style, bodyTextStyle } from '@/lib/page-styles';
 export const metadata: Metadata = {
   title: 'Gateways — Provincial Integration',
   description:
-    'Provincial buses stop at the gate. MBT takes it from there. Seven gateways cover every major provincial approach — northwest, north, north-northeast, northeast, southeast, southwest, and south.',
+    'Provincial buses stop at the gate. MBT takes it from there. Eight gateways cover every major provincial approach — northwest, north, north-northeast, northeast, southeast, south-southeast, southwest, and south.',
 };
 
 export default function GatewaysPage() {
@@ -37,9 +37,9 @@ export default function GatewaysPage() {
                 <p>
                   If MBT&apos;s internal network is strong enough, provincial buses no longer need to
                   fight Manila traffic to drop passengers at Cubao or Pasay. They stop at a gateway
-                  terminal. MBT handles the rest. Seven gateways intercept buses at the Metro Manila
+                  terminal. MBT handles the rest. Eight gateways intercept buses at the Metro Manila
                   boundary — covering every major provincial approach road from the northwest, north,
-                  north-northeast, northeast, southeast, southwest, and south.
+                  north-northeast, northeast, southeast, south-southeast, southwest, and south.
                 </p>
               </div>
             </FadeIn>
@@ -123,11 +123,11 @@ export default function GatewaysPage() {
             </div>
           </FadeIn>
 
-          {/* ── Southern gateways: 3-column ── */}
+          {/* ── Southern gateways: 4-column ── */}
           <FadeIn>
             <div
-              className="three-col-grid"
-              style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 2, marginTop: 2 }}
+              className="four-col-grid"
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2, marginTop: 2 }}
             >
               <GatewayCard
                 letter="SW"
@@ -160,6 +160,28 @@ export default function GatewaysPage() {
                   {
                     color: 'rgba(255,255,255,0.9)',
                     label: 'L4 Brown — Main Line',
+                  },
+                ]}
+              />
+              <GatewayCard
+                letter="SSE"
+                label="South-Southeastern gateway"
+                name="Muntinlupa Gateway Complex*"
+                sub="MGC · SLEX Entrance, Alabang, Muntinlupa City"
+                body="A second Muntinlupa gateway, distinct from the Pan-Philippine Highway terminal — this one intercepts buses arriving via SLEX from Cavite, Batangas, and Laguna before they cross into the city proper, sitting right where SLEX traffic funnels into Metro Manila near Festival Mall."
+                bg="var(--l4)"
+                textAlpha={0.75}
+                labelAlpha={0.45}
+                subAlpha={0.5}
+                connections={[
+                  {
+                    color: 'rgba(255,255,255,0.9)',
+                    label: 'L4 Brown — Main Line',
+                  },
+                  {
+                    color: 'rgba(255,255,255,0.5)',
+                    label: 'Line 45 — Festival Mall – Muntinlupa GC',
+                    dim: true,
                   },
                 ]}
               />
@@ -251,7 +273,7 @@ export default function GatewaysPage() {
                 But the conversation continues, are these two, the final list? Should we even push for more?
               </p>
               <p style={{ marginTop: 14 }}>
-                In an alternate option, I humbly suggest we should build not just 2 but seven integrated terminals that sit on the border of Metro Manila. <strong>The North-Western Gateway Terminal, The North Gateway Terminal (Valenzuela Gateway Complex), North-Northeast Gateway Terminal, North-Eastern Gateway Terminal, South-Eastern Gateway Terminal, Southern Gateway Terminal, and South-Western Gateway Terminal (Parañaque Integrated Terminal Exchange).</strong>
+                In an alternate option, I humbly suggest we should build not just 2 but eight integrated terminals that sit on the border of Metro Manila. <strong>The North-Western Gateway Terminal, The North Gateway Terminal (Valenzuela Gateway Complex), North-Northeast Gateway Terminal, North-Eastern Gateway Terminal, South-Eastern Gateway Terminal, South-Southeastern Gateway Terminal (Muntinlupa Gateway Complex), Southern Gateway Terminal, and South-Western Gateway Terminal (Parañaque Integrated Terminal Exchange).</strong>
               </p>
               <p style={{ marginTop: 14 }}>
                 The same idea follows, capturing all commuters from these gateway terminals and start moving them within Metro Manila through a network of mass public transportation systems, that includes the railway system, and also bus system. This is where feeder lines, tertiary lines play a crucial role in moving people to their destination.

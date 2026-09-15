@@ -50,7 +50,28 @@ export const DRAW_ORDER: [number, string, number][] = [
   [7, '#7B3FA0', 2.5],
 ];
 
-export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
+// Provincial bus gateway terminals — see /gateways. Several coincide with
+// existing line termini (VGC, PITX, SM Muntinlupa, Taytay); the rest are
+// unbuilt/proposed terminals placed approximately at the Metro Manila
+// boundary (location "subject to planning" per the /gateways footnote).
+const GATEWAY_NODES: [number, number, string][] = [
+  [14.735, 120.936, 'NW'],
+  [14.686, 120.983, 'N'],
+  [14.73, 121.02, 'NNE'],
+  [14.632, 121.145, 'NE'],
+  [14.57762020027059, 121.14316923204228, 'SE'],
+  [14.415, 121.043, 'SSE'],
+  [14.37780415225894, 121.04639748203935, 'S'],
+  [14.507776378831869, 120.99148984885977, 'SW'],
+];
+
+export default function RouteMap({
+  activeId = 0,
+  showGateways = false,
+}: {
+  activeId?: number;
+  showGateways?: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 270 415"
@@ -148,6 +169,37 @@ export default function RouteMap({ activeId = 0 }: { activeId?: number }) {
           {txt as string}
         </text>
       ))}
+
+      {/* Gateway terminals */}
+      {showGateways &&
+        GATEWAY_NODES.map(([lat, lon, letter], i) => {
+          const x = toSvgX(lon), y = toSvgY(lat), s = 5;
+          return (
+            <g key={`gw-${i}`}>
+              <rect
+                x={(x - s).toFixed(1)}
+                y={(y - s).toFixed(1)}
+                width={s * 2}
+                height={s * 2}
+                transform={`rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})`}
+                style={{ fill: 'var(--bg)' }}
+                stroke="var(--ink)"
+                strokeWidth={1.5}
+              />
+              <text
+                x={x.toFixed(1)}
+                y={(y - s - 3).toFixed(1)}
+                fontSize="6"
+                fontFamily="DM Sans, sans-serif"
+                fontWeight={600}
+                textAnchor="middle"
+                style={{ fill: 'var(--ink2)' }}
+              >
+                {letter}
+              </text>
+            </g>
+          );
+        })}
     </svg>
   );
 }
