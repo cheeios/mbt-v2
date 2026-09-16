@@ -5,14 +5,17 @@ export interface RailLine {
   name: string;
   fullName: string;
   color: string;
+  built: boolean; // false = under construction/not yet operational (drawn lighter/dashed, same * convention as data/gateways.ts)
 }
 
 export const RAIL_LINES: RailLine[] = [
-  { id: 'lrt1', name: 'LRT-1', fullName: 'LRT Line 1', color: '#2D9E5F' },
-  { id: 'lrt2', name: 'LRT-2', fullName: 'LRT Line 2', color: '#7B3FA0' },
-  { id: 'mrt3', name: 'MRT-3', fullName: 'MRT Line 3', color: '#1E5FA8' },
-  { id: 'mmsp', name: 'MMSP', fullName: 'Metro Manila Subway', color: '#C2185B' },
-  { id: 'nscr', name: 'NSCR', fullName: 'North-South Commuter Railway', color: '#F07020' },
+  { id: 'lrt1', name: 'LRT-1', fullName: 'LRT Line 1', color: '#2D9E5F', built: true },
+  { id: 'lrt2', name: 'LRT-2', fullName: 'LRT Line 2', color: '#7B3FA0', built: true },
+  { id: 'mrt3', name: 'MRT-3', fullName: 'MRT Line 3', color: '#1E5FA8', built: true },
+  { id: 'mmsp', name: 'MMSP', fullName: 'Metro Manila Subway', color: '#C2185B', built: false },
+  { id: 'nscr', name: 'NSCR', fullName: 'North-South Commuter Railway', color: '#F07020', built: false },
+  // Placeholder color, not verified against official branding — swap freely.
+  { id: 'mrt7', name: 'MRT-7', fullName: 'MRT Line 7', color: '#4A6670', built: false },
 ];
 
 export const RAIL_IDS: string[] = RAIL_LINES.map((r) => r.id);

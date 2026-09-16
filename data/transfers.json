@@ -1,0 +1,3274 @@
+{
+  "transfers": [
+    {
+      "label": "Navotas Terminal",
+      "lat": 14.651256910380539,
+      "lon": 120.94774683719646,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "main",
+          "lineId": 5
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.644781956700712,
+      "lon": 120.9520731670932,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "50"
+        },
+        {
+          "kind": "main",
+          "lineId": 5
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.645047445924547,
+      "lon": 120.96777787561132,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "50"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "51"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.639325773771617,
+      "lon": 120.95592595316367,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "51"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.644749633168772,
+      "lon": 120.97670616742977,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "51"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.620396089922252,
+      "lon": 120.95975163406194,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.564311027699873,
+      "lon": 120.98496373706672,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.609548211305267,
+      "lon": 120.96092385777365,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.657972279390407,
+      "lon": 120.97131564264566,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.637899325003886,
+      "lon": 120.9755630890769,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "50"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.61808214212688,
+      "lon": 120.97076081513262,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.599716612036744,
+      "lon": 120.96457264888642,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        },
+        {
+          "kind": "main",
+          "lineId": 5
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.622889525145567,
+      "lon": 120.98291246514776,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.622868918293676,
+      "lon": 120.9829209838212,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.616826232634438,
+      "lon": 120.98269862143798,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.609731784972652,
+      "lon": 120.99274281131915,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.601183931221684,
+      "lon": 120.99928449489295,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.578736720397657,
+      "lon": 120.9982841602316,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "56"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.573067329682814,
+      "lon": 120.98095102135323,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "56"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.577095917984607,
+      "lon": 120.99695639678049,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.580003245247411,
+      "lon": 120.99916428168956,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "55"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.576069371037192,
+      "lon": 120.98825590492282,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "56"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.582359594214566,
+      "lon": 120.98465120089679,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "55"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.586051588563876,
+      "lon": 120.98256894693071,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "54"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.606101074286727,
+      "lon": 120.9748680801406,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "500"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.616754107613616,
+      "lon": 120.97726708802566,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "500"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.632534020512892,
+      "lon": 120.98063474134432,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "500"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.582805342541718,
+      "lon": 120.97540683669422,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "54"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.578849515523444,
+      "lon": 120.97793155686213,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "55"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.644812839634014,
+      "lon": 120.97458617645452,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "51"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.643793195778429,
+      "lon": 120.9936519641472,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.657213654215624,
+      "lon": 121.00015125418213,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "12"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.657179006417564,
+      "lon": 121.00031241388331,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "12"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.63715074403099,
+      "lon": 120.99331453264602,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "100"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.642702946837105,
+      "lon": 121.02707181621486,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "15"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "100"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.63913398942384,
+      "lon": 121.0067402578187,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "100"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.617585822745497,
+      "lon": 121.00158389602404,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "60"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.64435602618478,
+      "lon": 120.98351036180975,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.600412453161525,
+      "lon": 120.99100437684461,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "54"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.57030003417745,
+      "lon": 120.99150144620381,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "52"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.553922247881275,
+      "lon": 120.99716116910656,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.552186726484805,
+      "lon": 120.98949979256253,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.551377886267318,
+      "lon": 120.98599578256852,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "58"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55050547657946,
+      "lon": 120.98316690270104,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "502"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.54538724110796,
+      "lon": 120.9911993921607,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.545368935218889,
+      "lon": 120.99124667225556,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.53691852435567,
+      "lon": 120.99243737249168,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.535157651922688,
+      "lon": 120.9836832237612,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "502"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.517241884685745,
+      "lon": 120.98090303209318,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "502"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "57"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.51733615715007,
+      "lon": 120.99058653632818,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "58"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "57"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.517582965432553,
+      "lon": 120.99316843706964,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 5
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "57"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.516946563169881,
+      "lon": 121.00099696577723,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "57"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.51535391731332,
+      "lon": 121.00435541605856,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "41"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "57"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.500434874298577,
+      "lon": 121.00810454157948,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "42"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "41"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.511612394100652,
+      "lon": 121.03230213589245,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "41"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.692865078004289,
+      "lon": 120.96619672647086,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "102"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "11"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.593977185510624,
+      "lon": 120.97906514947556,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 2
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.660778519921948,
+      "lon": 121.00015577851724,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "20"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "12"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.708813535865758,
+      "lon": 120.99327841265728,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "102"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "12"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.719538393017714,
+      "lon": 121.01228809043374,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "102"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.72180488695929,
+      "lon": 121.03954117416151,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "102"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "20"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.690521747179318,
+      "lon": 121.02773521285201,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "20"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.680083168899742,
+      "lon": 121.0189225260757,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "25"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "20"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.677134311119403,
+      "lon": 121.03203028727285,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "25"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.731101947688487,
+      "lon": 121.04739222352066,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "20"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.721247319235076,
+      "lon": 121.0520993204434,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "21"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.699589477292648,
+      "lon": 121.08722299758324,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "22"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.687219954187157,
+      "lon": 121.08704780902417,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "22"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.665506222650123,
+      "lon": 121.07002964340415,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "23"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.66542906793839,
+      "lon": 121.07092260357956,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "24"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.66402567295279,
+      "lon": 121.0680958590711,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "25"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.648560541072769,
+      "lon": 121.04928908543707,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "27"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.65202098333981,
+      "lon": 121.04651065960553,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "26"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.65450155630829,
+      "lon": 121.03504601512265,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "26"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.650595392368928,
+      "lon": 121.03356949887927,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.644344103243398,
+      "lon": 121.0376459100583,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.632725886988666,
+      "lon": 121.01860151285979,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 2
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "14"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.628350352345677,
+      "lon": 121.01325833425608,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 2
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.633143717462005,
+      "lon": 121.04486099780706,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "27"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.636880601261836,
+      "lon": 121.02567250572486,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 2
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "27"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "15"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.673312082780114,
+      "lon": 121.04910240672058,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "25"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "23"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.66781276205812,
+      "lon": 121.03392312409443,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "16"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "23"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.6030163344154,
+      "lon": 121.0159099083159,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.600142126102327,
+      "lon": 121.01680709222222,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.593756089237033,
+      "lon": 121.02702707919912,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "700"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.581765779803305,
+      "lon": 121.01328186278636,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "56"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "700"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.580136396486438,
+      "lon": 121.00743483883889,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "56"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.691433242365079,
+      "lon": 121.09600658004337,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "22"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "200"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.677904588612876,
+      "lon": 121.11179954747553,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "600"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "200"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.632008881158725,
+      "lon": 121.0780033847472,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "61"
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.625340933065928,
+      "lon": 121.12447862417429,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "61"
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.620580953825012,
+      "lon": 121.10172098003034,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "64"
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.6243033924559,
+      "lon": 121.08438417634625,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "62"
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.61613664741293,
+      "lon": 121.07449856951035,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "62"
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.607710860656056,
+      "lon": 121.0392006044712,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "62"
+        },
+        {
+          "kind": "main",
+          "lineId": 7
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.607731598983506,
+      "lon": 121.02688354828297,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "62"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.613835329552217,
+      "lon": 121.03468799019606,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.619961800268712,
+      "lon": 121.04599007943824,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.611815421734349,
+      "lon": 121.03591647134738,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.604797798886779,
+      "lon": 121.02255608276317,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "700"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.603464039671195,
+      "lon": 121.02157375289556,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "70"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.589696797638922,
+      "lon": 121.02319169382719,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "700"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "300"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.572431828045595,
+      "lon": 121.04741465572101,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "300"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.568003713738136,
+      "lon": 121.04593777497081,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.555346565398438,
+      "lon": 121.03536344682124,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.557859642165269,
+      "lon": 121.03823857537566,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55607750182726,
+      "lon": 121.06284981374495,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "34"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.546703416776623,
+      "lon": 121.05549655962812,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "35"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.54901048937181,
+      "lon": 121.04682006419966,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "35"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.535696847789936,
+      "lon": 121.04643006500942,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "36"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.540676589147466,
+      "lon": 121.05526491995465,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "36"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.530595721038239,
+      "lon": 121.0574373077718,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "37"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.51820034727703,
+      "lon": 121.05070537350616,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "38"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.534849037959702,
+      "lon": 121.04084974416094,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "38"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.524275501868019,
+      "lon": 121.02558732163033,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        },
+        {
+          "kind": "main",
+          "lineId": 4
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.52793603797491,
+      "lon": 121.00485164329808,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "101"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "40"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.53765714007244,
+      "lon": 121.00326381482358,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "101"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.566175979836842,
+      "lon": 121.0703996928197,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "31"
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.563152260653709,
+      "lon": 121.06867076487589,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.582794582745535,
+      "lon": 121.07683357266626,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "30"
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.58979239606137,
+      "lon": 121.07991335288239,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "main",
+          "lineId": 3
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.590530075018478,
+      "lon": 121.08481777141287,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "73"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.590713061957572,
+      "lon": 121.0860659510173,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "63"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.58665301826278,
+      "lon": 121.1148063808364,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "64"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.588774864645458,
+      "lon": 121.06379873112246,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "72"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.590718899684646,
+      "lon": 121.0611844881933,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "71"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.593209123834185,
+      "lon": 121.05852015054768,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 7
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.584461812613554,
+      "lon": 121.05989191351426,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "30"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "71"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.57827539669421,
+      "lon": 121.05719373924376,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "71"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.584440907720364,
+      "lon": 121.06375309189013,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "30"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "72"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.584643907082182,
+      "lon": 121.05582624858499,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "30"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.576320151824788,
+      "lon": 121.05933594867741,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "300"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.56611531815659,
+      "lon": 121.07613482573294,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "31"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "73"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.57424692857326,
+      "lon": 121.06191893568104,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        },
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "72"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.547687228756274,
+      "lon": 120.99857305713022,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55126217359772,
+      "lon": 121.01093242014264,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.540285071668578,
+      "lon": 121.01648875858206,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.557700661371257,
+      "lon": 121.00741727457194,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.605721369167085,
+      "lon": 121.01853411246196,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.61877166837192,
+      "lon": 121.01473534674943,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "60"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.599569478111576,
+      "lon": 121.05984740733328,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "24"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.581256663942739,
+      "lon": 121.0537485288549,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "32"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.54760772733853,
+      "lon": 121.02598212138844,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.631714829261654,
+      "lon": 121.0741833655303,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "24"
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.64048602483281,
+      "lon": 121.01646884730013,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "14"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "100"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.559667894822184,
+      "lon": 121.06538414611396,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 3
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.657682226900576,
+      "lon": 121.01966907224153,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "14"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "23"
+        },
+        {
+          "kind": "rail",
+          "railId": "lrt1"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.555161821043114,
+      "lon": 121.06457691954313,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "34"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55056726521751,
+      "lon": 121.02237357775391,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "103"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.561377686239169,
+      "lon": 121.02786070200472,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "103"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.567700378681351,
+      "lon": 121.030730201383,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "103"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.576708985886441,
+      "lon": 121.0332281890245,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "103"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "300"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.559655726388058,
+      "lon": 121.03067643558165,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "301"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.550987471361765,
+      "lon": 121.01918226189355,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "301"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.558279159328507,
+      "lon": 121.02633810598343,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "301"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "103"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55156820862112,
+      "lon": 121.01363078992682,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "18"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "104"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.55990511436255,
+      "lon": 121.01186532383929,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "33"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "104"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.571353826739482,
+      "lon": 121.01537792832772,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "501"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "104"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.62358057983458,
+      "lon": 121.00793956863379,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 2
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "29"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.644117685954555,
+      "lon": 121.00012289322024,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "29"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.638341511958487,
+      "lon": 121.00090353412241,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "100"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "29"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.603229269143668,
+      "lon": 120.98501444936699,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        },
+        {
+          "kind": "main",
+          "lineId": 2
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.536171596258853,
+      "lon": 120.9887221891426,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "58"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        }
+      ]
+    },
+    {
+      "label": "Cubo Interchange",
+      "lat": 14.621610985365521,
+      "lon": 121.05018079446177,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "17"
+        },
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "main",
+          "lineId": 6
+        },
+        {
+          "kind": "rail",
+          "railId": "lrt2"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "60"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.500339412573041,
+      "lon": 120.99739327014328,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "41"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "44"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.416173373499888,
+      "lon": 121.04535002666466,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "46"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.635886428299983,
+      "lon": 121.0087049308118,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "201"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "28"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.62520222531927,
+      "lon": 120.98740344815934,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "201"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "13"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.6327239897945,
+      "lon": 121.00173971548224,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "201"
+        },
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "29"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.627765895066986,
+      "lon": 121.06326143068594,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 6
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "61"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.637996204996355,
+      "lon": 121.04622885012986,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "27"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "61"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.651575017994489,
+      "lon": 120.98373119964572,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "105"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.650827227162381,
+      "lon": 120.9726262979263,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "105"
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "10"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.496081439935594,
+      "lon": 121.00021121652031,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "41"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "403"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.48494422770267,
+      "lon": 120.99328501427198,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "44"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "403"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.465823544416097,
+      "lon": 120.96810736156402,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "45"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "403"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.634510180872624,
+      "lon": 121.0588510216997,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "61"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "601"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.630797215536788,
+      "lon": 121.0459764714048,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "601"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.532058734553317,
+      "lon": 121.07092143827657,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "37"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "302"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.560755153923765,
+      "lon": 121.0766265884834,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 7,
+          "routeCode": "73"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "303"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.551639636098415,
+      "lon": 121.07450188317176,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "302"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "303"
+        },
+        {
+          "kind": "sub",
+          "lineId": 3,
+          "routeCode": "34"
+        }
+      ]
+    },
+    {
+      "label": "North Triangle Common Station",
+      "lat": 14.655488439199061,
+      "lon": 121.03033029527421,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "15"
+        },
+        {
+          "kind": "rail",
+          "railId": "lrt1"
+        },
+        {
+          "kind": "rail",
+          "railId": "mrt3"
+        },
+        {
+          "kind": "rail",
+          "railId": "mrt7"
+        }
+      ]
+    },
+    {
+      "label": "Monumento Interchange",
+      "lat": 14.657144731523076,
+      "lon": 120.98405794506988,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "11"
+        },
+        {
+          "kind": "sub",
+          "lineId": 5,
+          "routeCode": "53"
+        },
+        {
+          "kind": "rail",
+          "railId": "lrt1"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.537498918279923,
+      "lon": 121.00069596944826,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 1,
+          "routeCode": "19"
+        },
+        {
+          "kind": "rail",
+          "railId": "mrt3"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.610865712929154,
+      "lon": 121.05514745102795,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 1
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "63"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.614545093918295,
+      "lon": 121.07072249999084,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 2,
+          "routeCode": "24"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "63"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.436887875674117,
+      "lon": 121.00683222843747,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "402"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "45"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.453839082232108,
+      "lon": 121.04520808439355,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "44"
+        },
+        {
+          "kind": "main",
+          "lineId": 4
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.486889424506401,
+      "lon": 121.04486792829152,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "43"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "42"
+        },
+        {
+          "kind": "main",
+          "lineId": 4
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.422815890079917,
+      "lon": 121.04520400860753,
+      "refs": [
+        {
+          "kind": "main",
+          "lineId": 4
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "45"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.42284725498807,
+      "lon": 121.03667459045732,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "401"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "45"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.42781632731797,
+      "lon": 121.02230705495555,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "400"
+        },
+        {
+          "kind": "sub",
+          "lineId": 4,
+          "routeCode": "45"
+        }
+      ]
+    },
+    {
+      "label": null,
+      "lat": 14.635968090856139,
+      "lon": 121.09432769319142,
+      "refs": [
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "600"
+        },
+        {
+          "kind": "sub",
+          "lineId": 6,
+          "routeCode": "62"
+        }
+      ]
+    }
+  ],
+  "savedAt": "2026-09-16T11:45:54.042Z"
+}

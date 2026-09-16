@@ -8,6 +8,10 @@ export interface HeatPoint {
   label: string | null;
   category: HeatCategory;
   weight: number;
+  // Real 2024 PSA census count, residential points only — `weight` is derived from
+  // this (log-scaled into the same 1–3 range the heatmap-weight paint expression
+  // already interpolates over), kept alongside it for transparency/future use.
+  population?: number;
 }
 
 export const HEAT_POINTS: HeatPoint[] = (data as { points: HeatPoint[] }).points;
@@ -17,6 +21,6 @@ export const HEAT_POINTS: HeatPoint[] = (data as { points: HeatPoint[] }).points
 // L2, L6/MRT-3, and L7/LRT-2 respectively.
 export const CATEGORY_COLORS: Record<HeatCategory, string> = {
   commercial: '#0E7C86', // teal
-  residential: '#4A4845', // gray — matches the site's own --ink2 token
+  residential: '#E0574A', // warm coral — reads as "population heat," distinct from the two cool hues below
   university: '#3F3B8C', // indigo
 };

@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TbBusFilled } from 'react-icons/tb';
+import { MdDirectionsBusFilled } from 'react-icons/md';
 import {
   Map,
   Marker,
@@ -10,6 +13,7 @@ import {
   setWorkerUrl,
   type LngLat,
   type ExpressionSpecification,
+  type FilterSpecification,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { LINES } from '@/data/lines';
@@ -17,7 +21,44 @@ import { MAIN_ROUTES, SUB_ROUTES, RAIL_ROUTES } from '@/data/routes';
 import { RAIL_LINES } from '@/data/rail-lines';
 import { HEAT_POINTS, CATEGORY_COLORS } from '@/data/heatpoints';
 import { GATEWAYS } from '@/data/gateways';
-import { CENTRAL_HUB } from '@/data/central-hub';
+import { DISTRICTS, lineIntersectsRing } from '@/data/districts';
+import { TRANSFERS, resolveTransferRef } from '@/data/transfers';
+
+// Routes that don't pass through the selected district recede to this neutral grey
+// instead of disappearing — keeps the network's overall shape legible while the
+// district's own coverage stands out in color.
+const OUTSIDE_COLOR = '#C7C4BD';
+const OUTSIDE_OPACITY = 0.35;
+const NO_DISTRICT_FILTER: FilterSpecification = ['==', ['get', 'id'], '__none__'];
+
+// Walking-distance coverage bands around the proposed network (main + feeder + tertiary
+// lines) — 400m (~5 min walk) is the standard bus/BRT stop catchment, 800m the extended
+// rapid-transit-style catchment. Green reads as "served"; darker where bands overlap.
+const COVERAGE_COLOR = '#1E8E5A';
+// Existing rail's own coverage wash — amber, distinct from the MBT green and from every
+// individual rail/BRT line color already in use, so "already served by rail today" reads
+// as its own category rather than blending into the proposed network's coverage.
+const RAIL_COVERAGE_COLOR = '#C98A2B';
+
+// A line drawn with round caps/joins is exactly the Minkowski buffer of its path at
+// radius = width/2 — so a meter-accurate `line-width` doubles as a real distance buffer,
+// no polygon-buffering math needed. Width in screen pixels for a real-world distance
+// scales as metersPerPixel(zoom) = 156543.03392 * cos(latitude) / 2^zoom (Web Mercator),
+// so pixels-for-meters = meters * 2^zoom / metersPerPixel(0). Metro Manila's latitude
+// range (14.3–14.8°) is narrow enough that one reference latitude holds for the whole map.
+const COVERAGE_REF_LAT = 14.6;
+const metersPerPixelAtZoom0 = 156543.03392 * Math.cos((COVERAGE_REF_LAT * Math.PI) / 180);
+const pixelsForMeters = (meters: number, zoom: number) =>
+  (meters / metersPerPixelAtZoom0) * Math.pow(2, zoom);
+const meterWidthExpression = (meters: number): ExpressionSpecification => [
+  'interpolate',
+  ['exponential', 2],
+  ['zoom'],
+  0,
+  pixelsForMeters(meters, 0),
+  22,
+  pixelsForMeters(meters, 22),
+];
 
 // MapLibre derives its worker script URL from import.meta.url at runtime, which
 // resolves to a bundler-hashed chunk path that doesn't exist under Turbopack —
@@ -32,11 +73,65 @@ const STYLE_URL = 'https://basemaps.cartocdn.com/gl/positron-nolabels-gl-style/s
 const CENTER: [number, number] = [120.9842, 14.5995];
 const ZOOM = 10.5;
 
+// Public visitors can't zoom in past this — caps how much street-level detail/accuracy
+// the map exposes.
+const MAX_ZOOM = 13.5;
+
+// Transfers always show for real visitors — hiding it behind a checkbox is dev-only
+// convenience for decluttering the map while working on something else.
+const IS_DEV = process.env.NODE_ENV !== 'production';
+
 interface LayerMeta {
   label: string;
   baseWidth: number;
   badgeNumber?: string;
   badgeColor?: string;
+  busIcon?: string;
+  color: string; // original line-color, restored when the route is inside/no district is selected
+  opacity: number; // original line-opacity, likewise
+  coords: [number, number][]; // [lon, lat] — tested against the district ring for the grey-out
+}
+
+// Front-facing bus (Material) reads as the BRT trunk vehicle; side-profile bus (Tabler)
+// reads as feeder routes — precomputed once, not per hover event.
+const BRT_BUS_ICON = renderToStaticMarkup(<MdDirectionsBusFilled size={14} color="#fff" />);
+const FEEDER_BUS_ICON = renderToStaticMarkup(<TbBusFilled size={14} color="#fff" />);
+
+// No icon set (Tabler, Material, Font Awesome, Phosphor, Game Icons) has an actual jeepney —
+// hand-drawn to match the plan of jeepneys serving tertiary routes: flat nose, roof canopy
+// overhanging the windshield, angled rear window, chunky wheels — the features that read as
+// "jeepney" rather than a generic van at small size.
+const JEEPNEY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h13l3 4h2v4h-2"/><path d="M3 8.5v6.5a1 1 0 0 0 1 1h1"/><path d="M3 8.5 4.5 5h10.5"/><path d="M9 15h4"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>`;
+
+// Nested-circle "bullseye" swatch used by both coverage legend rows — darkest inner
+// circle for 400m, mid ring for 800m, faintest outer ring for 1km, in the layer's color.
+function CoverageIcon({ color }: { color: string }) {
+  return (
+    <span style={{ position: 'relative', width: 16, height: 16, flexShrink: 0 }}>
+      <span style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: color, opacity: 0.15 }} />
+      <span style={{ position: 'absolute', inset: 3, borderRadius: '50%', background: color, opacity: 0.3 }} />
+      <span style={{ position: 'absolute', inset: 6, borderRadius: '50%', background: color, opacity: 0.7 }} />
+    </span>
+  );
+}
+
+function CoverageDistanceLegend({ color }: { color: string }) {
+  return (
+    <div style={{ display: 'flex', gap: 12, margin: '2px 0 0 24px', fontSize: 10, color: 'var(--ink3)' }}>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ width: 8, height: 8, borderRadius: '50%', background: color, opacity: 0.6 }} />
+        400m
+      </span>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ width: 8, height: 8, borderRadius: '50%', background: color, opacity: 0.25 }} />
+        800m
+      </span>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ width: 8, height: 8, borderRadius: '50%', background: color, opacity: 0.12 }} />
+        1km
+      </span>
+    </div>
+  );
 }
 
 export default function TestMap() {
@@ -50,19 +145,24 @@ export default function TestMap() {
   const hoveredLayerId = useRef<string | null>(null);
   const popupRef = useRef<Popup | null>(null);
   const gatewayMarkersRef = useRef<Marker[]>([]);
-  const hubMarkerRef = useRef<Marker | null>(null);
+  const transferMarkersRef = useRef<Marker[]>([]);
+  const fullBoundsRef = useRef<LngLatBounds | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
+  const [activeDistrict, setActiveDistrict] = useState<string | null>(null);
   const [showMain, setShowMain] = useState(true);
   const [showFeeders, setShowFeeders] = useState(true);
   const [showTertiary, setShowTertiary] = useState(true);
   const [showRail, setShowRail] = useState(false);
   const [showGateways, setShowGateways] = useState(false);
-  const [showHub, setShowHub] = useState(false);
+  const [showTransfers, setShowTransfers] = useState(true);
   const [showCommercial, setShowCommercial] = useState(false);
   const [showResidential, setShowResidential] = useState(false);
   const [showUniversity, setShowUniversity] = useState(false);
+  const [showCoverage, setShowCoverage] = useState(false);
+  const [showRailCoverage, setShowRailCoverage] = useState(false);
   const [legendOpen, setLegendOpen] = useState(true);
+  const [showCitationModal, setShowCitationModal] = useState(false);
 
   // The full checklist eats a lot of a phone screen over the map — start collapsed
   // on narrow viewports so the map is visible on load, still one tap away.
@@ -78,6 +178,7 @@ export default function TestMap() {
       style: STYLE_URL,
       center: CENTER,
       zoom: ZOOM,
+      maxZoom: MAX_ZOOM,
       attributionControl: { compact: true },
     });
 
@@ -92,6 +193,12 @@ export default function TestMap() {
       const extend = (coords: [number, number][]) => {
         for (const c of coords) bounds = bounds ? bounds.extend(c) : new LngLatBounds(c, c);
       };
+      // Every main + feeder + tertiary path, collected while those layers are built below —
+      // becomes the single 'coverage' source's MultiLineString once both loops finish.
+      const coverageLines: [number, number][][] = [];
+      // Same idea, for existing rail (LRT/MRT/NSCR/MMSP) — kept as its own source/color so
+      // "already served by rail" reads separately from "served by the proposed MBT network".
+      const railCoverageLines: [number, number][][] = [];
 
       // Commercial/residential density — a soft background field, drawn first (bottom-most)
       // so every line layer stays legible on top of it. See /test-map/editor's Density mode.
@@ -171,6 +278,36 @@ export default function TestMap() {
       });
       for (const p of HEAT_POINTS) extend([[p.lon, p.lat]]);
 
+      // District boundaries (data/districts.ts, real PSGC polygons) — hidden (filtered to
+      // nothing) until a district is picked in the legend; goToDistrict() below flips the
+      // filter to that district's id and greys out routes that don't reach it.
+      map.addSource('districts', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: DISTRICTS.map((d) => ({
+            type: 'Feature',
+            properties: { id: d.id },
+            geometry: { type: 'Polygon', coordinates: [d.ring] },
+          })),
+        },
+      });
+      map.addLayer({
+        id: 'district-fill',
+        type: 'fill',
+        source: 'districts',
+        filter: NO_DISTRICT_FILTER,
+        paint: { 'fill-color': '#1A1917', 'fill-opacity': 0.05 },
+      });
+      map.addLayer({
+        id: 'district-line',
+        type: 'line',
+        source: 'districts',
+        filter: NO_DISTRICT_FILTER,
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': '#1A1917', 'line-width': 2, 'line-dasharray': [3, 2] },
+      });
+
       // Existing rail (LRT/MRT/NSCR/MMSP) — real infrastructure, not part of the MBT proposal.
       // Drawn first (so the BRT proposal renders on top of it) with a dark casing under the
       // line's own color, so it reads as "existing" at a glance even where colors coincide.
@@ -187,26 +324,53 @@ export default function TestMap() {
           type: 'geojson',
           data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } },
         });
+        // Not-yet-operational rail (MMSP, NSCR, MRT-7) reads as "proposed" the same way
+        // gateways.ts's built:false does — lighter casing, sparser dash, dimmer line —
+        // instead of looking identical to track that's actually running today.
+        const casingOpacity = rail.built ? 1 : 0.45;
+        const lineOpacity = rail.built ? 1 : 0.55;
+        const dasharray: [number, number] = rail.built ? [3, 2] : [2, 3];
+
         map.addLayer({
           id: casingId,
           type: 'line',
           source: sourceId,
           layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: { 'line-color': '#1A1917', 'line-width': baseWidth + 2.5 },
+          paint: { 'line-color': '#1A1917', 'line-width': baseWidth + 2.5, 'line-opacity': casingOpacity },
         });
         map.addLayer({
           id: railLineId,
           type: 'line',
           source: sourceId,
           layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: { 'line-color': rail.color, 'line-width': baseWidth, 'line-dasharray': [3, 2] },
+          paint: {
+            'line-color': rail.color,
+            'line-width': baseWidth,
+            'line-dasharray': dasharray,
+            'line-opacity': lineOpacity,
+          },
         });
 
         railLayerIds.current.push(casingId, railLineId);
-        const label = `${rail.name} — ${rail.fullName}`;
-        layerMeta.current[casingId] = { label, baseWidth: baseWidth + 2.5 };
-        layerMeta.current[railLineId] = { label, baseWidth };
+        const label = `${rail.name} — ${rail.fullName}${rail.built ? '' : ' (not yet operational)'}`;
+        layerMeta.current[casingId] = {
+          label,
+          baseWidth: baseWidth + 2.5,
+          color: '#1A1917',
+          opacity: casingOpacity,
+          coords: coordinates,
+        };
+        layerMeta.current[railLineId] = {
+          label,
+          baseWidth,
+          color: rail.color,
+          opacity: lineOpacity,
+          coords: coordinates,
+        };
 
+        // "Existing Rail Coverage" means coverage that exists *today* — track that isn't
+        // running yet shouldn't count toward it.
+        if (rail.built) railCoverageLines.push(coordinates);
         extend(coordinates);
       }
 
@@ -235,8 +399,13 @@ export default function TestMap() {
           baseWidth,
           badgeNumber: String(line.id),
           badgeColor: line.color,
+          busIcon: BRT_BUS_ICON,
+          color: line.color,
+          opacity: 1,
+          coords: coordinates,
         };
 
+        coverageLines.push(coordinates);
         extend(coordinates);
       }
 
@@ -281,12 +450,95 @@ export default function TestMap() {
           baseWidth,
           badgeNumber: route.routeCode ?? undefined,
           badgeColor: line.color,
+          busIcon: route.tertiary ? JEEPNEY_ICON : FEEDER_BUS_ICON,
+          color: line.color,
+          opacity: route.tertiary ? 0.55 : 0.85,
+          coords: coordinates,
         };
 
+        coverageLines.push(coordinates);
         extend(coordinates);
       }
 
-      if (bounds) map.fitBounds(bounds, { padding: 60, duration: 0 });
+      // Walking-distance coverage bands — a real Minkowski buffer of every main/feeder/
+      // tertiary path (see meterWidthExpression above), inserted below the district
+      // boundary so routes and district lines stay crisp on top of the green wash.
+      map.addSource('coverage', {
+        type: 'geojson',
+        data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coverageLines } },
+      });
+      map.addLayer(
+        {
+          id: 'coverage-1000',
+          type: 'line',
+          source: 'coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': COVERAGE_COLOR, 'line-opacity': 0.08, 'line-width': meterWidthExpression(1000) },
+        },
+        'district-fill'
+      );
+      map.addLayer(
+        {
+          id: 'coverage-800',
+          type: 'line',
+          source: 'coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': COVERAGE_COLOR, 'line-opacity': 0.12, 'line-width': meterWidthExpression(800) },
+        },
+        'district-fill'
+      );
+      map.addLayer(
+        {
+          id: 'coverage-400',
+          type: 'line',
+          source: 'coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': COVERAGE_COLOR, 'line-opacity': 0.28, 'line-width': meterWidthExpression(400) },
+        },
+        'district-fill'
+      );
+
+      // Same bands, for existing rail — amber instead of green, own on/off toggle, so
+      // "already served by rail" and "served by the proposed system" can be compared.
+      map.addSource('rail-coverage', {
+        type: 'geojson',
+        data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: railCoverageLines } },
+      });
+      map.addLayer(
+        {
+          id: 'rail-coverage-1000',
+          type: 'line',
+          source: 'rail-coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': RAIL_COVERAGE_COLOR, 'line-opacity': 0.08, 'line-width': meterWidthExpression(1000) },
+        },
+        'district-fill'
+      );
+      map.addLayer(
+        {
+          id: 'rail-coverage-800',
+          type: 'line',
+          source: 'rail-coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': RAIL_COVERAGE_COLOR, 'line-opacity': 0.12, 'line-width': meterWidthExpression(800) },
+        },
+        'district-fill'
+      );
+      map.addLayer(
+        {
+          id: 'rail-coverage-400',
+          type: 'line',
+          source: 'rail-coverage',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+          paint: { 'line-color': RAIL_COVERAGE_COLOR, 'line-opacity': 0.28, 'line-width': meterWidthExpression(400) },
+        },
+        'district-fill'
+      );
+
+      if (bounds) {
+        map.fitBounds(bounds, { padding: 60, duration: 0 });
+        fullBoundsRef.current = bounds;
+      }
 
       // Hover/tap interactivity — highlight the line under the cursor and show its name.
       const allLayerIds = [
@@ -313,10 +565,11 @@ export default function TestMap() {
             popup
               .setLngLat(lngLat)
               .setHTML(
-                `<span style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:${meta.badgeColor};color:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.35);">${meta.badgeNumber}</span>`
+                `<span style="display:inline-flex;align-items:center;gap:4px;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 8px 0 6px;border-radius:12px;background:${meta.badgeColor};color:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.35);">${meta.busIcon ?? ''}<span>${meta.badgeNumber}</span></span>`
               )
               .addTo(map);
             popup.addClassName('badge-popup');
+            popup.removeClassName('transfer-popup');
           } else {
             popup
               .setLngLat(lngLat)
@@ -325,6 +578,7 @@ export default function TestMap() {
               )
               .addTo(map);
             popup.removeClassName('badge-popup');
+            popup.removeClassName('transfer-popup');
           }
         }
         map.getCanvas().style.cursor = 'pointer';
@@ -360,6 +614,35 @@ export default function TestMap() {
       mapRef.current = null;
     };
   }, []);
+
+  // Draws the district's real boundary, greys out every route that never enters it,
+  // and fits the viewport to it. id === null clears all of that back to the full network.
+  const goToDistrict = (id: string | null) => {
+    const map = mapRef.current;
+    if (!map) return;
+    setActiveDistrict(id);
+
+    const district = id ? (DISTRICTS.find((d) => d.id === id) ?? null) : null;
+
+    if (map.getLayer('district-fill') && map.getLayer('district-line')) {
+      const filter: FilterSpecification = district ? ['==', ['get', 'id'], district.id] : NO_DISTRICT_FILTER;
+      map.setFilter('district-fill', filter);
+      map.setFilter('district-line', filter);
+    }
+
+    for (const [layerId, meta] of Object.entries(layerMeta.current)) {
+      if (!map.getLayer(layerId)) continue;
+      const inside = !district || lineIntersectsRing(meta.coords, district.ring);
+      map.setPaintProperty(layerId, 'line-color', inside ? meta.color : OUTSIDE_COLOR);
+      map.setPaintProperty(layerId, 'line-opacity', inside ? meta.opacity : OUTSIDE_OPACITY);
+    }
+
+    if (!district) {
+      if (fullBoundsRef.current) map.fitBounds(fullBoundsRef.current, { padding: 60, duration: 800 });
+      return;
+    }
+    map.fitBounds(district.bounds, { padding: 40, duration: 800 });
+  };
 
   useEffect(() => {
     const map = mapRef.current;
@@ -440,52 +723,91 @@ export default function TestMap() {
     };
   }, [showGateways, mapReady]);
 
-  // The unified hub — same DOM-marker approach as gateways, but a single larger
-  // plain circle (data/central-hub.ts) so it reads as "the one central point."
+
+  // Interchange points (data/transfers.ts, plotted in /test-map/editor's Transfer mode) —
+  // each rendered as a cluster of overlapping colored badges, one per connecting route,
+  // the same NYC-subway-style "combined icon" idea used for the reference image this
+  // feature was built from.
+  const transfersVisible = IS_DEV ? showTransfers : true;
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady || !showHub) return;
+    if (!map || !mapReady || !transfersVisible) return;
 
-    const s = 22;
-    const el = document.createElement('div');
-    el.style.position = 'relative';
-    el.style.width = '0px';
-    el.style.height = '0px';
-    el.title = CENTRAL_HUB.name;
+    const markers = TRANSFERS.map((t) => {
+      const el = document.createElement('div');
+      el.style.display = 'flex';
+      el.style.cursor = 'pointer';
+      const names = t.refs.map((ref) => resolveTransferRef(ref)?.name ?? '?').join(' ↔ ');
+      el.title = t.label ? `${t.label} — ${names}` : names;
 
-    const circle = document.createElement('div');
-    circle.style.position = 'absolute';
-    circle.style.left = `${-s / 2}px`;
-    circle.style.top = `${-s / 2}px`;
-    circle.style.width = `${s}px`;
-    circle.style.height = `${s}px`;
-    circle.style.borderRadius = '50%';
-    circle.style.background = '#1A1917';
-    circle.style.border = '3px solid #fff';
-    circle.style.boxShadow = '0 1px 5px rgba(0,0,0,0.5)';
-    el.appendChild(circle);
+      t.refs.forEach((ref, ri) => {
+        const resolved = resolveTransferRef(ref);
+        const dot = document.createElement('div');
+        dot.style.width = '20px';
+        dot.style.height = '20px';
+        dot.style.borderRadius = '50%';
+        dot.style.display = 'flex';
+        dot.style.alignItems = 'center';
+        dot.style.justifyContent = 'center';
+        dot.style.background = resolved?.color ?? '#8A8884';
+        dot.style.border = '2px solid #fff';
+        dot.style.boxShadow = '0 1px 4px rgba(0,0,0,0.45)';
+        dot.style.marginLeft = ri === 0 ? '0' : '-7px';
+        dot.style.fontFamily = "'DM Sans', sans-serif";
+        dot.style.fontSize = '9px';
+        dot.style.fontWeight = '700';
+        dot.style.color = '#fff';
+        dot.textContent = resolved?.badge ?? '?';
+        el.appendChild(dot);
+      });
 
-    const label = document.createElement('div');
-    label.textContent = 'Grand Central';
-    label.style.position = 'absolute';
-    label.style.left = '50%';
-    label.style.top = `${-s / 2 - 16}px`;
-    label.style.transform = 'translateX(-50%)';
-    label.style.fontFamily = "'DM Sans', sans-serif";
-    label.style.fontSize = '11px';
-    label.style.fontWeight = '700';
-    label.style.color = '#1A1917';
-    label.style.whiteSpace = 'nowrap';
-    el.appendChild(label);
+      const marker = new Marker({ element: el }).setLngLat([t.lon, t.lat]).addTo(map);
 
-    const marker = new Marker({ element: el }).setLngLat([CENTRAL_HUB.lon, CENTRAL_HUB.lat]).addTo(map);
-    hubMarkerRef.current = marker;
+      // A richer hover card (route badge + full name per connecting route) alongside
+      // the plain title tooltip — the title alone only showed on a slow native-tooltip
+      // delay and truncated long route names.
+      el.addEventListener('mouseenter', () => {
+        const popup = popupRef.current;
+        if (!popup) return;
+        const rows = t.refs
+          .map((ref) => {
+            const resolved = resolveTransferRef(ref);
+            return `<div style="display:flex;align-items:flex-start;gap:8px;">
+              <span style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:22px;height:20px;padding:0 5px;border-radius:10px;background:${resolved?.color ?? '#8A8884'};color:#fff;font-size:10px;font-weight:700;line-height:20px;flex-shrink:0;">${resolved?.badge ?? '?'}</span>
+              <span style="font-size:11px;color:var(--ink2);line-height:1.4;min-width:0;">${resolved?.name ?? 'Unknown route'}</span>
+            </div>`;
+          })
+          .join('');
+        const header = t.label
+          ? `<div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;">${t.label}</div>`
+          : '';
+        popup
+          .setLngLat([t.lon, t.lat])
+          .setHTML(
+            `<div style="display:flex;flex-direction:column;gap:6px;font-family:'DM Sans',sans-serif;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.15);width:220px;box-sizing:border-box;">${header}${rows}</div>`
+          )
+          .addTo(map);
+        popup.addClassName('transfer-popup');
+        popup.removeClassName('badge-popup');
+      });
+      el.addEventListener('mouseleave', () => {
+        popupRef.current?.remove();
+      });
+      // Transfer points sit exactly where two routes cross, so the mousemove that
+      // reaches this marker would otherwise also bubble up to MapLibre's own
+      // canvas-container listener and flip the popup back to the line's badge.
+      // Stopping it here keeps the transfer card showing while hovering the marker.
+      el.addEventListener('mousemove', (e) => e.stopPropagation());
+
+      return marker;
+    });
+    transferMarkersRef.current = markers;
 
     return () => {
-      marker.remove();
-      hubMarkerRef.current = null;
+      markers.forEach((m) => m.remove());
+      transferMarkersRef.current = [];
     };
-  }, [showHub, mapReady]);
+  }, [transfersVisible, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -505,11 +827,31 @@ export default function TestMap() {
     map.setLayoutProperty('heat-university', 'visibility', showUniversity ? 'visible' : 'none');
   }, [showUniversity, mapReady]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !map.getLayer('coverage-800')) return;
+    const vis = showCoverage ? 'visible' : 'none';
+    map.setLayoutProperty('coverage-1000', 'visibility', vis);
+    map.setLayoutProperty('coverage-800', 'visibility', vis);
+    map.setLayoutProperty('coverage-400', 'visibility', vis);
+  }, [showCoverage, mapReady]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !map.getLayer('rail-coverage-800')) return;
+    const vis = showRailCoverage ? 'visible' : 'none';
+    map.setLayoutProperty('rail-coverage-1000', 'visibility', vis);
+    map.setLayoutProperty('rail-coverage-800', 'visibility', vis);
+    map.setLayoutProperty('rail-coverage-400', 'visibility', vis);
+  }, [showRailCoverage, mapReady]);
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <style>{`
         .badge-popup .maplibregl-popup-content { background: transparent; box-shadow: none; padding: 0; }
         .badge-popup .maplibregl-popup-tip { display: none; }
+        .transfer-popup .maplibregl-popup-content { background: transparent; box-shadow: none; padding: 0; }
+        .transfer-popup .maplibregl-popup-tip { display: none; }
       `}</style>
       <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
 
@@ -518,6 +860,7 @@ export default function TestMap() {
           position: 'absolute',
           top: 16,
           left: 16,
+          maxWidth: 230,
           background: 'var(--bg)',
           border: '1px solid var(--border)',
           borderRadius: 8,
@@ -554,6 +897,30 @@ export default function TestMap() {
 
         {legendOpen && (
           <>
+        <select
+          value={activeDistrict ?? ''}
+          onChange={(e) => goToDistrict(e.target.value || null)}
+          style={{
+            font: 'inherit',
+            fontSize: 11,
+            fontWeight: 600,
+            padding: '5px 8px',
+            borderRadius: 4,
+            cursor: 'pointer',
+            border: '1px solid var(--border)',
+            background: 'var(--bg)',
+            color: 'var(--ink)',
+            margin: '2px 0 4px',
+          }}
+        >
+          <option value="">All Metro Manila</option>
+          {DISTRICTS.map((d) => (
+            <option key={d.id} value={d.id} title={d.sub}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+        <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input type="checkbox" checked={showMain} onChange={(e) => setShowMain(e.target.checked)} />
           Main lines
@@ -575,10 +942,12 @@ export default function TestMap() {
           <input type="checkbox" checked={showGateways} onChange={(e) => setShowGateways(e.target.checked)} />
           Gateways
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-          <input type="checkbox" checked={showHub} onChange={(e) => setShowHub(e.target.checked)} />
-          Central Hub
-        </label>
+        {IS_DEV && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+            <input type="checkbox" checked={showTransfers} onChange={(e) => setShowTransfers(e.target.checked)} />
+            Transfers
+          </label>
+        )}
         <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input
@@ -587,17 +956,35 @@ export default function TestMap() {
             onChange={(e) => setShowCommercial(e.target.checked)}
             style={{ accentColor: CATEGORY_COLORS.commercial }}
           />
-          Commercial density
+          Commercial Density
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-          <input
-            type="checkbox"
-            checked={showResidential}
-            onChange={(e) => setShowResidential(e.target.checked)}
-            style={{ accentColor: CATEGORY_COLORS.residential }}
-          />
-          Population Dense Area
-        </label>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', flex: 1 }}>
+            <input
+              type="checkbox"
+              checked={showResidential}
+              onChange={(e) => setShowResidential(e.target.checked)}
+              style={{ accentColor: CATEGORY_COLORS.residential }}
+            />
+            Residential Density
+          </label>
+          <button
+            onClick={() => setShowCitationModal(true)}
+            title="Data source and coverage note"
+            style={{
+              fontSize: 9,
+              color: 'var(--ink3)',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              lineHeight: 1,
+              textDecoration: 'underline',
+            }}
+          >
+            [1]
+          </button>
+        </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input
             type="checkbox"
@@ -605,11 +992,105 @@ export default function TestMap() {
             onChange={(e) => setShowUniversity(e.target.checked)}
             style={{ accentColor: CATEGORY_COLORS.university }}
           />
-          University density
+          University Density
         </label>
+        <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input type="checkbox" checked={showCoverage} onChange={(e) => setShowCoverage(e.target.checked)} />
+          <CoverageIcon color={COVERAGE_COLOR} />
+          MBT Walking Coverage
+        </label>
+        {showCoverage && <CoverageDistanceLegend color={COVERAGE_COLOR} />}
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={showRailCoverage}
+            onChange={(e) => setShowRailCoverage(e.target.checked)}
+          />
+          <CoverageIcon color={RAIL_COVERAGE_COLOR} />
+          Existing Rail Coverage
+        </label>
+        {showRailCoverage && <CoverageDistanceLegend color={RAIL_COVERAGE_COLOR} />}
           </>
         )}
       </div>
+
+      {showCitationModal && (
+        <div
+          onClick={() => setShowCitationModal(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(26,25,23,0.45)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: 'var(--bg)',
+              borderRadius: 10,
+              padding: '20px 22px',
+              maxWidth: 380,
+              width: 'calc(100% - 48px)',
+              boxShadow: '0 8px 30px rgba(0,0,0,0.3)',
+              fontFamily: "'DM Sans', sans-serif",
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink)' }}>
+                Residential Density — Data Note
+              </div>
+              <button
+                onClick={() => setShowCitationModal(false)}
+                aria-label="Close"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: 16,
+                  color: 'var(--ink3)',
+                  lineHeight: 1,
+                  padding: 0,
+                  marginLeft: 12,
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 12 }}>
+              <strong style={{ color: 'var(--ink)' }}>[1] Source:</strong>{' '}
+              Philippine Statistics Authority,{' '}
+              <em>Highlights of the National Capital Region (NCR) Population, 2024 Census of Population
+              (2024 POPCEN)</em> — official barangay-level population counts for all 17 NCR cities and
+              municipalities, as of 1 July 2024.
+            </div>
+
+            <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 14 }}>
+              <strong style={{ color: 'var(--ink)' }}>Why Manila looks empty:</strong>{' '}
+              the PSA data covers
+              Manila too, but Manila&rsquo;s 897 individually numbered barangays aren&rsquo;t available as mapped
+              boundaries in either of the two geographic sources checked for this project — so there&rsquo;s
+              no reliable coordinate to plot each one at. Every other NCR city/municipality (99.6% of the
+              matched population) uses real barangay boundaries. Manila will be filled in once a usable
+              boundary source is found.
+            </div>
+
+            <a
+              href="https://psa.gov.ph/content/highlights-national-capital-region-ncr-population-2024-census-population-2024-popcen"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ fontSize: 11, color: 'var(--ink)', textDecoration: 'underline' }}
+            >
+              View the PSA source page →
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
