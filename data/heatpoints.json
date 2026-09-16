@@ -1240,1173 +1240,11 @@
       "weight": 2
     },
     {
-      "lat": 14.700387057818546,
-      "lon": 121.08351532248287,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.696457537070401,
-      "lon": 121.0816248680045,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.69719675924297,
-      "lon": 121.08528510965442,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.69303373859583,
-      "lon": 121.08383710196847,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.698389858718755,
-      "lon": 121.08951071141968,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.702371244402983,
-      "lon": 121.09127825257355,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.7013986061732,
-      "lon": 121.08806045771775,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.703110446559776,
-      "lon": 121.08753756605347,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.705328038016447,
-      "lon": 121.09115758526661,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.696690975921129,
-      "lon": 121.09244470320897,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.69318936696314,
-      "lon": 121.0804986398058,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.695056898724545,
-      "lon": 121.08922690835311,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.533633519244844,
-      "lon": 121.10959049651882,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.535849438511335,
-      "lon": 121.10633405295539,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.537477977583094,
-      "lon": 121.1035128847613,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.540438509868707,
-      "lon": 121.10397330009067,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.543176171082663,
-      "lon": 121.1040719605179,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.546200292278257,
-      "lon": 121.10522299883854,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.538846830774915,
-      "lon": 121.10696599972448,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.541711844886223,
-      "lon": 121.10719620738917,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.540905396460772,
-      "lon": 121.11000964272023,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.536348797533137,
-      "lon": 121.10904238225618,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.538377431948803,
-      "lon": 121.11084793512299,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.54499064876876,
-      "lon": 121.1017698838753,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.542603175031559,
-      "lon": 121.10160544982932,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.543430835516986,
-      "lon": 121.09946780723408,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.545850132995596,
-      "lon": 121.09930337318809,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.541584511715385,
-      "lon": 121.09798790082152,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.547123436813564,
-      "lon": 121.10752507548119,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.544194827057893,
-      "lon": 121.09756037230215,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.548396733287333,
-      "lon": 121.10614382949586,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.539228834803879,
-      "lon": 121.10061884555472,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.539865506715813,
-      "lon": 121.10200009153999,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.544417657425342,
-      "lon": 121.10759084909847,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.555697777593991,
-      "lon": 121.09351618791567,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.554548680852406,
-      "lon": 121.08623470488112,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.553757077393755,
-      "lon": 121.08911036303596,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.55784274216694,
-      "lon": 121.0938855385051,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.556949009462201,
-      "lon": 121.0922762252257,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.557025615264365,
-      "lon": 121.08900483429579,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.555084926742154,
-      "lon": 121.08784401816047,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.554037969268379,
-      "lon": 121.0918541102672,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.554906178257369,
-      "lon": 121.0926455758131,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.55633616208658,
-      "lon": 121.09465062186752,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.55572331300877,
-      "lon": 121.0912737021996,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.55636169742749,
-      "lon": 121.09032394354244,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.6924792367669,
-      "lon": 121.08911465990218,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.693765357932975,
-      "lon": 121.09149096900228,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.69031744158211,
-      "lon": 121.08990676293706,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.69018061838348,
-      "lon": 121.0925376765831,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.688182989914523,
-      "lon": 121.090415972029,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.684926542726757,
-      "lon": 121.08798308414168,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.68500863862991,
-      "lon": 121.090415972029,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.685774865574373,
-      "lon": 121.09259425537033,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.687389406414738,
-      "lon": 121.09434819780188,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.687389406414738,
-      "lon": 121.09683766447864,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.689414406882321,
-      "lon": 121.09593240386937,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.690700546086063,
-      "lon": 121.09794095084675,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.693984271419993,
-      "lon": 121.09757318872403,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.692397143669666,
-      "lon": 121.10085475843346,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.693491715765475,
-      "lon": 121.09941199933519,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.688456638729377,
-      "lon": 121.09980805085263,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.69004379509812,
-      "lon": 121.09997778721663,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.696063938607509,
-      "lon": 121.09089689172839,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.697897312997227,
-      "lon": 121.09143439021511,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.696583852310823,
-      "lon": 121.08900150232779,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.691877220003548,
-      "lon": 121.091773862943,
-      "label": null,
-      "category": "residential",
-      "weight": 1
-    },
-    {
-      "lat": 14.698185042182757,
-      "lon": 121.09471532109671,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.700485015761672,
-      "lon": 121.09579613801708,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.702262251482537,
-      "lon": 121.09659594253657,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.704562182120483,
-      "lon": 121.09700665296572,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.703893113888341,
-      "lon": 121.09413167996138,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.701593176202934,
-      "lon": 121.09417491263741,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.699795026230802,
-      "lon": 121.09315894473394,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.698812310106689,
-      "lon": 121.09676887324451,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.700715011787253,
-      "lon": 121.09817393523826,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.7030358672191,
-      "lon": 121.09888727440551,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.700568650707709,
-      "lon": 121.10063819781521,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.370117485316001,
-      "lon": 121.02223013101099,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.373356243456897,
-      "lon": 121.02435032766942,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.384454558740316,
-      "lon": 121.02349409440365,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.387861158049603,
-      "lon": 121.01885236632194,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.387969568566561,
-      "lon": 121.01497253475941,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.387851085990306,
-      "lon": 121.01158837470825,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.391616952854505,
-      "lon": 121.01145725060212,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.391616952859948,
-      "lon": 121.01529374507771,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.391694391263812,
-      "lon": 121.01917118413127,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.387396519256853,
-      "lon": 121.0220492832218,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.390881286687673,
-      "lon": 121.02216920401702,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.394830624033844,
-      "lon": 121.01977078810745,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.394288562260371,
-      "lon": 121.01717250420683,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.394288562260371,
-      "lon": 121.01385469553156,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.749851790944916,
-      "lon": 121.02335382542338,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.749164926090813,
-      "lon": 121.02149242931182,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.75271772251432,
-      "lon": 121.02205574655568,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.753688790819652,
-      "lon": 121.02124750877164,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.755015121013642,
-      "lon": 121.02129649287906,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.756341443121343,
-      "lon": 121.02112504849998,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.757904598080813,
-      "lon": 121.02362323802049,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.757951966237798,
-      "lon": 121.0250682692116,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.757501968332448,
-      "lon": 121.02205574655568,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.757786177643752,
-      "lon": 121.02599896726741,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
       "lat": 14.751770334625775,
       "lon": 121.02009638222728,
       "label": null,
       "category": "commercial",
       "weight": 1
-    },
-    {
-      "lat": 14.680326143794176,
-      "lon": 121.08216099872993,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.681692720010261,
-      "lon": 121.08295790544071,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.683374648244396,
-      "lon": 121.08375481215154,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.684180567605708,
-      "lon": 121.08236022540689,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.683146887886565,
-      "lon": 121.08165387627628,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.6821482435179,
-      "lon": 121.08082074653362,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.679047160882092,
-      "lon": 121.08025928953157,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.681324796484446,
-      "lon": 121.07522428803685,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.682621286155793,
-      "lon": 121.07540540319866,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.683865208209411,
-      "lon": 121.07545973774711,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.685739837934833,
-      "lon": 121.07556840684538,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.681780320758548,
-      "lon": 121.07723466633206,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.682971687449808,
-      "lon": 121.07774178878424,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.683935288114142,
-      "lon": 121.07886470278692,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.684671125761838,
-      "lon": 121.07986083617618,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.68524928217657,
-      "lon": 121.08096563866218,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.686090234231685,
-      "lon": 121.07911826401374,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.685161682818048,
-      "lon": 121.07783234636588,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.693907513281616,
-      "lon": 121.10986562070764,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.695844589511296,
-      "lon": 121.10988787159403,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.695371083574798,
-      "lon": 121.10790754275382,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.697308146827552,
-      "lon": 121.10772953566612,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.697846216904608,
-      "lon": 121.10959861007791,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.698470376533948,
-      "lon": 121.10608297011305,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.699374328697203,
-      "lon": 121.10799654629585,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.699029966409583,
-      "lon": 121.11131192828844,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.700945474745112,
-      "lon": 121.11204620752204,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.702279863880904,
-      "lon": 121.11295849384146,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.701311356448258,
-      "lon": 121.10755152858019,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.700170664407878,
-      "lon": 121.10621647542791,
-      "label": null,
-      "category": "residential",
-      "weight": 2
-    },
-    {
-      "lat": 14.680516967195942,
-      "lon": 121.06399233463145,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.680516967195942,
-      "lon": 121.05785034019925,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.680678860400278,
-      "lon": 121.05416849067535,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.68127786421374,
-      "lon": 121.05552408072725,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.676680063182985,
-      "lon": 121.05462035402508,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.678768512954619,
-      "lon": 121.05425216907298,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.676388650001527,
-      "lon": 121.06379150647462,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.676145805387023,
-      "lon": 121.06564916691661,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.67442969576308,
-      "lon": 121.06591693779103,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.672745952483766,
-      "lon": 121.06603408754881,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.67506109614655,
-      "lon": 121.06799238983263,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.67282690197058,
-      "lon": 121.06792544711374,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.680322695187257,
-      "lon": 121.06730622696597,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.681164539288403,
-      "lon": 121.06884590949471,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.682945352669094,
-      "lon": 121.06698824905266,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.684693773515377,
-      "lon": 121.06574980875848,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.67758667948074,
-      "lon": 121.0693479798847,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.683096286878566,
-      "lon": 121.06934901692108,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.685052131864325,
-      "lon": 121.06970935254594,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.68506159836609,
-      "lon": 121.06781566517185,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.681973202684318,
-      "lon": 121.06523951408849,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.681781507721027,
-      "lon": 121.07109640458776,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.686260427392412,
-      "lon": 121.06256957458157,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.683899861409941,
-      "lon": 121.05965698150874,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.689534718652268,
-      "lon": 121.06201854346017,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.741175759981985,
-      "lon": 121.05476815670835,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.740243757610585,
-      "lon": 121.05788171726095,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.743111444468596,
-      "lon": 121.06006862288797,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.737662807151978,
-      "lon": 121.05417509755557,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.734759201329382,
-      "lon": 121.05102447080645,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.740351296549107,
-      "lon": 121.06270032287881,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.740387142850395,
-      "lon": 121.06629574399176,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.743538843047077,
-      "lon": 121.06463060998897,
-      "label": null,
-      "category": "residential",
-      "weight": 3
-    },
-    {
-      "lat": 14.727313921201898,
-      "lon": 121.0636403617209,
-      "label": null,
-      "category": "residential",
-      "weight": 3
     },
     {
       "lat": 14.597781272496874,
@@ -2547,7 +1385,6631 @@
       "label": null,
       "category": "university",
       "weight": 3
+    },
+    {
+      "lat": 14.577680168919699,
+      "lon": 120.98630566555443,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.591643742129364,
+      "lon": 120.9778450019449,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.59052054857463,
+      "lon": 120.978270269338,
+      "label": null,
+      "category": "university",
+      "weight": 3
+    },
+    {
+      "lat": 14.58685941224121,
+      "lon": 120.9763654258033,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.593435695562547,
+      "lon": 120.9766666804257,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.599013082249783,
+      "lon": 120.99156812177904,
+      "label": null,
+      "category": "university",
+      "weight": 2
+    },
+    {
+      "lat": 14.582898990289522,
+      "lon": 120.98690795964336,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.603838820277858,
+      "lon": 120.98866702388892,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.56307861076317,
+      "lon": 120.9954569832064,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.57573757156213,
+      "lon": 120.98918453244403,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.574528840598902,
+      "lon": 120.98970491711674,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.597827332512765,
+      "lon": 120.9809115170383,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.59280733663924,
+      "lon": 120.98160781437741,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.585478077652212,
+      "lon": 120.9835757371398,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.597184773022818,
+      "lon": 120.99548495358005,
+      "label": null,
+      "category": "university",
+      "weight": 1
+    },
+    {
+      "lat": 14.758887,
+      "lon": 121.021501,
+      "label": "Barangay 171, Caloocan",
+      "category": "residential",
+      "weight": 2.899,
+      "population": 116013
+    },
+    {
+      "lat": 14.645221,
+      "lon": 120.98624,
+      "label": "Barangay 115, Caloocan",
+      "category": "residential",
+      "weight": 2.154,
+      "population": 1194
+    },
+    {
+      "lat": 14.659953,
+      "lon": 120.981375,
+      "label": "Barangay 79, Caloocan",
+      "category": "residential",
+      "weight": 2.073,
+      "population": 725
+    },
+    {
+      "lat": 14.657417,
+      "lon": 120.967053,
+      "label": "Barangay 8, Caloocan",
+      "category": "residential",
+      "weight": 2.638,
+      "population": 23262
+    },
+    {
+      "lat": 14.644695,
+      "lon": 120.975479,
+      "label": "Barangay 21, Caloocan",
+      "category": "residential",
+      "weight": 2.298,
+      "population": 2896
+    },
+    {
+      "lat": 14.665596,
+      "lon": 120.994228,
+      "label": "Barangay 145, Caloocan",
+      "category": "residential",
+      "weight": 2.384,
+      "population": 4886
+    },
+    {
+      "lat": 14.650467,
+      "lon": 120.97879,
+      "label": "Barangay 60, Caloocan",
+      "category": "residential",
+      "weight": 2.226,
+      "population": 1860
+    },
+    {
+      "lat": 14.649896,
+      "lon": 120.994917,
+      "label": "Barangay 102, Caloocan",
+      "category": "residential",
+      "weight": 2.137,
+      "population": 1074
+    },
+    {
+      "lat": 14.637092,
+      "lon": 120.975858,
+      "label": "Barangay 33, Caloocan",
+      "category": "residential",
+      "weight": 2.408,
+      "population": 5676
+    },
+    {
+      "lat": 14.666391,
+      "lon": 120.997463,
+      "label": "Barangay 150, Caloocan",
+      "category": "residential",
+      "weight": 2.373,
+      "population": 4585
+    },
+    {
+      "lat": 14.76453,
+      "lon": 121.04,
+      "label": "Barangay 175, Caloocan",
+      "category": "residential",
+      "weight": 2.828,
+      "population": 74760
+    },
+    {
+      "lat": 14.757056,
+      "lon": 121.084004,
+      "label": "Barangay 183, Caloocan",
+      "category": "residential",
+      "weight": 2.456,
+      "population": 7634
+    },
+    {
+      "lat": 14.663386,
+      "lon": 120.991095,
+      "label": "Barangay 132, Caloocan",
+      "category": "residential",
+      "weight": 2.467,
+      "population": 8163
+    },
+    {
+      "lat": 14.652422,
+      "lon": 120.978394,
+      "label": "Barangay 66, Caloocan",
+      "category": "residential",
+      "weight": 2.264,
+      "population": 2348
+    },
+    {
+      "lat": 14.652621,
+      "lon": 120.993072,
+      "label": "Barangay 97, Caloocan",
+      "category": "residential",
+      "weight": 2.202,
+      "population": 1597
+    },
+    {
+      "lat": 14.642589,
+      "lon": 120.98263,
+      "label": "Barangay 48, Caloocan",
+      "category": "residential",
+      "weight": 2.099,
+      "population": 848
+    },
+    {
+      "lat": 14.653847,
+      "lon": 120.989278,
+      "label": "Barangay 89, Caloocan",
+      "category": "residential",
+      "weight": 2.137,
+      "population": 1074
+    },
+    {
+      "lat": 14.656347,
+      "lon": 120.996927,
+      "label": "Barangay 95, Caloocan",
+      "category": "residential",
+      "weight": 2.263,
+      "population": 2335
+    },
+    {
+      "lat": 14.645229,
+      "lon": 120.984501,
+      "label": "Barangay 113, Caloocan",
+      "category": "residential",
+      "weight": 1.886,
+      "population": 230
+    },
+    {
+      "lat": 14.648208,
+      "lon": 120.976769,
+      "label": "Barangay 56, Caloocan",
+      "category": "residential",
+      "weight": 2.278,
+      "population": 2560
+    },
+    {
+      "lat": 14.646287,
+      "lon": 120.99254,
+      "label": "Barangay 122, Caloocan",
+      "category": "residential",
+      "weight": 2.26,
+      "population": 2288
+    },
+    {
+      "lat": 14.667533,
+      "lon": 120.996282,
+      "label": "Barangay 149, Caloocan",
+      "category": "residential",
+      "weight": 2.402,
+      "population": 5457
+    },
+    {
+      "lat": 14.659493,
+      "lon": 120.977078,
+      "label": "Barangay 80, Caloocan",
+      "category": "residential",
+      "weight": 2.237,
+      "population": 1988
+    },
+    {
+      "lat": 14.645177,
+      "lon": 120.987396,
+      "label": "Barangay 116, Caloocan",
+      "category": "residential",
+      "weight": 2.134,
+      "population": 1057
+    },
+    {
+      "lat": 14.652225,
+      "lon": 120.975594,
+      "label": "Barangay 64, Caloocan",
+      "category": "residential",
+      "weight": 2.205,
+      "population": 1628
+    },
+    {
+      "lat": 14.638963,
+      "lon": 120.976528,
+      "label": "Barangay 32, Caloocan",
+      "category": "residential",
+      "weight": 2.312,
+      "population": 3143
+    },
+    {
+      "lat": 14.649125,
+      "lon": 120.975147,
+      "label": "Barangay 17, Caloocan",
+      "category": "residential",
+      "weight": 2.332,
+      "population": 3553
+    },
+    {
+      "lat": 14.638943,
+      "lon": 120.970121,
+      "label": "Barangay 35, Caloocan",
+      "category": "residential",
+      "weight": 2.641,
+      "population": 23716
+    },
+    {
+      "lat": 14.652044,
+      "lon": 120.986916,
+      "label": "Barangay 91, Caloocan",
+      "category": "residential",
+      "weight": 2.048,
+      "population": 621
+    },
+    {
+      "lat": 14.645574,
+      "lon": 120.972286,
+      "label": "Barangay 22, Caloocan",
+      "category": "residential",
+      "weight": 2.41,
+      "population": 5747
+    },
+    {
+      "lat": 14.642224,
+      "lon": 120.976222,
+      "label": "Barangay 25, Caloocan",
+      "category": "residential",
+      "weight": 2.207,
+      "population": 1651
+    },
+    {
+      "lat": 14.645246,
+      "lon": 120.985523,
+      "label": "Barangay 114, Caloocan",
+      "category": "residential",
+      "weight": 2.132,
+      "population": 1041
+    },
+    {
+      "lat": 14.639697,
+      "lon": 120.990372,
+      "label": "Barangay 128, Caloocan",
+      "category": "residential",
+      "weight": 2.248,
+      "population": 2129
+    },
+    {
+      "lat": 14.639812,
+      "lon": 120.980649,
+      "label": "Barangay 42, Caloocan",
+      "category": "residential",
+      "weight": 2.077,
+      "population": 743
+    },
+    {
+      "lat": 14.767182,
+      "lon": 121.069735,
+      "label": "Barangay 186, Caloocan",
+      "category": "residential",
+      "weight": 2.658,
+      "population": 26285
+    },
+    {
+      "lat": 14.748717,
+      "lon": 121.056342,
+      "label": "Barangay 177, Caloocan",
+      "category": "residential",
+      "weight": 2.853,
+      "population": 87381
+    },
+    {
+      "lat": 14.655883,
+      "lon": 120.98077,
+      "label": "Barangay 75, Caloocan",
+      "category": "residential",
+      "weight": 2.256,
+      "population": 2237
+    },
+    {
+      "lat": 14.654065,
+      "lon": 120.970637,
+      "label": "Barangay 11, Caloocan",
+      "category": "residential",
+      "weight": 2.229,
+      "population": 1889
+    },
+    {
+      "lat": 14.646536,
+      "lon": 120.985972,
+      "label": "Barangay 111, Caloocan",
+      "category": "residential",
+      "weight": 2.192,
+      "population": 1505
+    },
+    {
+      "lat": 14.681968,
+      "lon": 121.013038,
+      "label": "Barangay 163, Caloocan",
+      "category": "residential",
+      "weight": 2.573,
+      "population": 15645
+    },
+    {
+      "lat": 14.641136,
+      "lon": 120.980294,
+      "label": "Barangay 44, Caloocan",
+      "category": "residential",
+      "weight": 2.03,
+      "population": 556
+    },
+    {
+      "lat": 14.642758,
+      "lon": 120.980113,
+      "label": "Barangay 47, Caloocan",
+      "category": "residential",
+      "weight": 2.034,
+      "population": 570
+    },
+    {
+      "lat": 14.76739,
+      "lon": 121.083015,
+      "label": "Barangay 184, Caloocan",
+      "category": "residential",
+      "weight": 2.312,
+      "population": 3139
+    },
+    {
+      "lat": 14.637881,
+      "lon": 120.990033,
+      "label": "Barangay 130, Caloocan",
+      "category": "residential",
+      "weight": 2.282,
+      "population": 2611
+    },
+    {
+      "lat": 14.66446,
+      "lon": 120.997672,
+      "label": "Barangay 147, Caloocan",
+      "category": "residential",
+      "weight": 2.344,
+      "population": 3828
+    },
+    {
+      "lat": 14.656543,
+      "lon": 120.986619,
+      "label": "Barangay 86, Caloocan",
+      "category": "residential",
+      "weight": 2.143,
+      "population": 1113
+    },
+    {
+      "lat": 14.731311,
+      "lon": 121.016454,
+      "label": "Barangay 167, Caloocan",
+      "category": "residential",
+      "weight": 2.788,
+      "population": 58357
+    },
+    {
+      "lat": 14.648028,
+      "lon": 120.985814,
+      "label": "Barangay 109, Caloocan",
+      "category": "residential",
+      "weight": 2.082,
+      "population": 766
+    },
+    {
+      "lat": 14.659259,
+      "lon": 120.988797,
+      "label": "Barangay 83, Caloocan",
+      "category": "residential",
+      "weight": 2.168,
+      "population": 1302
+    },
+    {
+      "lat": 14.653886,
+      "lon": 120.995828,
+      "label": "Barangay 100, Caloocan",
+      "category": "residential",
+      "weight": 2.143,
+      "population": 1117
+    },
+    {
+      "lat": 14.68256,
+      "lon": 121.006464,
+      "label": "Barangay 162, Caloocan",
+      "category": "residential",
+      "weight": 2.583,
+      "population": 16606
+    },
+    {
+      "lat": 14.641588,
+      "lon": 120.972793,
+      "label": "Barangay 27, Caloocan",
+      "category": "residential",
+      "weight": 2.362,
+      "population": 4280
+    },
+    {
+      "lat": 14.661159,
+      "lon": 120.995174,
+      "label": "Barangay 137, Caloocan",
+      "category": "residential",
+      "weight": 2.12,
+      "population": 970
+    },
+    {
+      "lat": 14.654132,
+      "lon": 120.991614,
+      "label": "Barangay 92, Caloocan",
+      "category": "residential",
+      "weight": 2.052,
+      "population": 636
+    },
+    {
+      "lat": 14.640598,
+      "lon": 120.971687,
+      "label": "Barangay 31, Caloocan",
+      "category": "residential",
+      "weight": 2.343,
+      "population": 3809
+    },
+    {
+      "lat": 14.641582,
+      "lon": 120.974638,
+      "label": "Barangay 26, Caloocan",
+      "category": "residential",
+      "weight": 2.343,
+      "population": 3800
+    },
+    {
+      "lat": 14.650321,
+      "lon": 120.98613,
+      "label": "Barangay 107, Caloocan",
+      "category": "residential",
+      "weight": 2.075,
+      "population": 732
+    },
+    {
+      "lat": 14.768898,
+      "lon": 121.077586,
+      "label": "Barangay 185, Caloocan",
+      "category": "residential",
+      "weight": 2.668,
+      "population": 28005
+    },
+    {
+      "lat": 14.646881,
+      "lon": 120.981225,
+      "label": "Barangay 54, Caloocan",
+      "category": "residential",
+      "weight": 2.041,
+      "population": 595
+    },
+    {
+      "lat": 14.658702,
+      "lon": 120.989743,
+      "label": "Barangay 85, Caloocan",
+      "category": "residential",
+      "weight": 2.13,
+      "population": 1028
+    },
+    {
+      "lat": 14.65435,
+      "lon": 120.979709,
+      "label": "Barangay 70, Caloocan",
+      "category": "residential",
+      "weight": 2.372,
+      "population": 4544
+    },
+    {
+      "lat": 14.660746,
+      "lon": 120.972378,
+      "label": "Barangay 2, Caloocan",
+      "category": "residential",
+      "weight": 2.395,
+      "population": 5226
+    },
+    {
+      "lat": 14.664772,
+      "lon": 120.999492,
+      "label": "Barangay 151, Caloocan",
+      "category": "residential",
+      "weight": 2.399,
+      "population": 5377
+    },
+    {
+      "lat": 14.664135,
+      "lon": 120.994535,
+      "label": "Barangay 144, Caloocan",
+      "category": "residential",
+      "weight": 2.375,
+      "population": 4630
+    },
+    {
+      "lat": 14.750844,
+      "lon": 121.074836,
+      "label": "Barangay 179, Caloocan",
+      "category": "residential",
+      "weight": 2.758,
+      "population": 48602
+    },
+    {
+      "lat": 14.658582,
+      "lon": 120.973342,
+      "label": "Barangay 1, Caloocan",
+      "category": "residential",
+      "weight": 2.265,
+      "population": 2356
+    },
+    {
+      "lat": 14.658042,
+      "lon": 120.994967,
+      "label": "Barangay 136, Caloocan",
+      "category": "residential",
+      "weight": 2.003,
+      "population": 471
+    },
+    {
+      "lat": 14.687925,
+      "lon": 121.017816,
+      "label": "Barangay 164, Caloocan",
+      "category": "residential",
+      "weight": 2.615,
+      "population": 20207
+    },
+    {
+      "lat": 14.652775,
+      "lon": 120.980664,
+      "label": "Barangay 67, Caloocan",
+      "category": "residential",
+      "weight": 2.268,
+      "population": 2409
+    },
+    {
+      "lat": 14.638745,
+      "lon": 120.989959,
+      "label": "Barangay 129, Caloocan",
+      "category": "residential",
+      "weight": 2.203,
+      "population": 1612
+    },
+    {
+      "lat": 14.642862,
+      "lon": 120.987838,
+      "label": "Barangay 118, Caloocan",
+      "category": "residential",
+      "weight": 2.419,
+      "population": 6079
+    },
+    {
+      "lat": 14.653717,
+      "lon": 120.968273,
+      "label": "Barangay 12, Caloocan",
+      "category": "residential",
+      "weight": 2.708,
+      "population": 35887
+    },
+    {
+      "lat": 14.666702,
+      "lon": 121.001178,
+      "label": "Barangay 156, Caloocan",
+      "category": "residential",
+      "weight": 2.427,
+      "population": 6371
+    },
+    {
+      "lat": 14.651112,
+      "lon": 120.981609,
+      "label": "Barangay 62, Caloocan",
+      "category": "residential",
+      "weight": 1.909,
+      "population": 264
+    },
+    {
+      "lat": 14.647001,
+      "lon": 120.974872,
+      "label": "Barangay 19, Caloocan",
+      "category": "residential",
+      "weight": 2.34,
+      "population": 3742
+    },
+    {
+      "lat": 14.644655,
+      "lon": 120.992072,
+      "label": "Barangay 125, Caloocan",
+      "category": "residential",
+      "weight": 2.169,
+      "population": 1306
+    },
+    {
+      "lat": 14.674416,
+      "lon": 121.006758,
+      "label": "Barangay 159, Caloocan",
+      "category": "residential",
+      "weight": 2.407,
+      "population": 5645
+    },
+    {
+      "lat": 14.675276,
+      "lon": 121.001649,
+      "label": "Barangay 161, Caloocan",
+      "category": "residential",
+      "weight": 2.5,
+      "population": 10010
+    },
+    {
+      "lat": 14.763515,
+      "lon": 121.076801,
+      "label": "Barangay 180, Caloocan",
+      "category": "residential",
+      "weight": 2.609,
+      "population": 19513
+    },
+    {
+      "lat": 14.650547,
+      "lon": 120.971348,
+      "label": "Barangay 16, Caloocan",
+      "category": "residential",
+      "weight": 2.339,
+      "population": 3721
+    },
+    {
+      "lat": 14.648902,
+      "lon": 120.968022,
+      "label": "Barangay 14, Caloocan",
+      "category": "residential",
+      "weight": 2.625,
+      "population": 21553
+    },
+    {
+      "lat": 14.662673,
+      "lon": 120.992672,
+      "label": "Barangay 133, Caloocan",
+      "category": "residential",
+      "weight": 2.408,
+      "population": 5690
+    },
+    {
+      "lat": 14.644847,
+      "lon": 120.977389,
+      "label": "Barangay 49, Caloocan",
+      "category": "residential",
+      "weight": 2.361,
+      "population": 4252
+    },
+    {
+      "lat": 14.637074,
+      "lon": 120.973727,
+      "label": "Barangay 34, Caloocan",
+      "category": "residential",
+      "weight": 2.432,
+      "population": 6594
+    },
+    {
+      "lat": 14.655354,
+      "lon": 120.975867,
+      "label": "Barangay 73, Caloocan",
+      "category": "residential",
+      "weight": 2.596,
+      "population": 17965
+    },
+    {
+      "lat": 14.64487,
+      "lon": 120.990316,
+      "label": "Barangay 124, Caloocan",
+      "category": "residential",
+      "weight": 1.997,
+      "population": 453
+    },
+    {
+      "lat": 14.66005,
+      "lon": 120.99878,
+      "label": "Barangay 139, Caloocan",
+      "category": "residential",
+      "weight": 2.333,
+      "population": 3587
+    },
+    {
+      "lat": 14.644054,
+      "lon": 120.97906,
+      "label": "Barangay 50, Caloocan",
+      "category": "residential",
+      "weight": 2.132,
+      "population": 1042
+    },
+    {
+      "lat": 14.732873,
+      "lon": 121.024054,
+      "label": "Barangay 169, Caloocan",
+      "category": "residential",
+      "weight": 2.389,
+      "population": 5057
+    },
+    {
+      "lat": 14.648187,
+      "lon": 120.982531,
+      "label": "Barangay 58, Caloocan",
+      "category": "residential",
+      "weight": 2.016,
+      "population": 512
+    },
+    {
+      "lat": 14.646514,
+      "lon": 120.989446,
+      "label": "Barangay 121, Caloocan",
+      "category": "residential",
+      "weight": 1.92,
+      "population": 283
+    },
+    {
+      "lat": 14.643104,
+      "lon": 120.973293,
+      "label": "Barangay 24, Caloocan",
+      "category": "residential",
+      "weight": 2.281,
+      "population": 2596
+    },
+    {
+      "lat": 14.76295,
+      "lon": 121.092206,
+      "label": "Barangay 182, Caloocan",
+      "category": "residential",
+      "weight": 2.494,
+      "population": 9621
+    },
+    {
+      "lat": 14.652954,
+      "lon": 120.983259,
+      "label": "Barangay 68, Caloocan",
+      "category": "residential",
+      "weight": 2.148,
+      "population": 1149
+    },
+    {
+      "lat": 14.653338,
+      "lon": 120.986498,
+      "label": "Barangay 90, Caloocan",
+      "category": "residential",
+      "weight": 2.202,
+      "population": 1601
+    },
+    {
+      "lat": 14.650967,
+      "lon": 120.993819,
+      "label": "Barangay 101, Caloocan",
+      "category": "residential",
+      "weight": 2.283,
+      "population": 2640
+    },
+    {
+      "lat": 14.663322,
+      "lon": 120.993625,
+      "label": "Barangay 143, Caloocan",
+      "category": "residential",
+      "weight": 2.332,
+      "population": 3556
+    },
+    {
+      "lat": 14.753181,
+      "lon": 121.035718,
+      "label": "Barangay 173, Caloocan",
+      "category": "residential",
+      "weight": 2.574,
+      "population": 15702
+    },
+    {
+      "lat": 14.643365,
+      "lon": 120.974708,
+      "label": "Barangay 23, Caloocan",
+      "category": "residential",
+      "weight": 2.295,
+      "population": 2841
+    },
+    {
+      "lat": 14.654011,
+      "lon": 120.978138,
+      "label": "Barangay 69, Caloocan",
+      "category": "residential",
+      "weight": 2.32,
+      "population": 3297
+    },
+    {
+      "lat": 14.656134,
+      "lon": 120.982464,
+      "label": "Barangay 72, Caloocan",
+      "category": "residential",
+      "weight": 1.793,
+      "population": 129
+    },
+    {
+      "lat": 14.654099,
+      "lon": 120.982102,
+      "label": "Barangay 71, Caloocan",
+      "category": "residential",
+      "weight": 2.115,
+      "population": 939
+    },
+    {
+      "lat": 14.638173,
+      "lon": 120.991201,
+      "label": "Barangay 131, Caloocan",
+      "category": "residential",
+      "weight": 2.259,
+      "population": 2271
+    },
+    {
+      "lat": 14.72139,
+      "lon": 121.003947,
+      "label": "Barangay 165, Caloocan",
+      "category": "residential",
+      "weight": 2.666,
+      "population": 27597
+    },
+    {
+      "lat": 14.652388,
+      "lon": 120.976793,
+      "label": "Barangay 65, Caloocan",
+      "category": "residential",
+      "weight": 2.174,
+      "population": 1346
+    },
+    {
+      "lat": 14.660404,
+      "lon": 120.987483,
+      "label": "Barangay 84, Caloocan",
+      "category": "residential",
+      "weight": 2.164,
+      "population": 1267
+    },
+    {
+      "lat": 14.652007,
+      "lon": 120.990534,
+      "label": "Barangay 93, Caloocan",
+      "category": "residential",
+      "weight": 2.32,
+      "population": 3300
+    },
+    {
+      "lat": 14.646818,
+      "lon": 120.977082,
+      "label": "Barangay 52, Caloocan",
+      "category": "residential",
+      "weight": 2.17,
+      "population": 1314
+    },
+    {
+      "lat": 14.655007,
+      "lon": 120.997668,
+      "label": "Barangay 99, Caloocan",
+      "category": "residential",
+      "weight": 2.074,
+      "population": 731
+    },
+    {
+      "lat": 14.670724,
+      "lon": 121.002785,
+      "label": "Barangay 158, Caloocan",
+      "category": "residential",
+      "weight": 2.244,
+      "population": 2079
+    },
+    {
+      "lat": 14.767248,
+      "lon": 121.089288,
+      "label": "Barangay 181, Caloocan",
+      "category": "residential",
+      "weight": 2.633,
+      "population": 22582
+    },
+    {
+      "lat": 14.66852,
+      "lon": 120.99989,
+      "label": "Barangay 155, Caloocan",
+      "category": "residential",
+      "weight": 2.339,
+      "population": 3712
+    },
+    {
+      "lat": 14.656481,
+      "lon": 120.97886,
+      "label": "Barangay 74, Caloocan",
+      "category": "residential",
+      "weight": 2.349,
+      "population": 3950
+    },
+    {
+      "lat": 14.643375,
+      "lon": 120.991126,
+      "label": "Barangay 126, Caloocan",
+      "category": "residential",
+      "weight": 2.162,
+      "population": 1249
+    },
+    {
+      "lat": 14.741312,
+      "lon": 121.023692,
+      "label": "Barangay 168, Caloocan",
+      "category": "residential",
+      "weight": 2.714,
+      "population": 37107
+    },
+    {
+      "lat": 14.646265,
+      "lon": 120.978654,
+      "label": "Barangay 53, Caloocan",
+      "category": "residential",
+      "weight": 2.11,
+      "population": 911
+    },
+    {
+      "lat": 14.649469,
+      "lon": 120.981801,
+      "label": "Barangay 61, Caloocan",
+      "category": "residential",
+      "weight": 2.128,
+      "population": 1018
+    },
+    {
+      "lat": 14.666416,
+      "lon": 120.995347,
+      "label": "Barangay 148, Caloocan",
+      "category": "residential",
+      "weight": 2.345,
+      "population": 3843
+    },
+    {
+      "lat": 14.662121,
+      "lon": 120.989478,
+      "label": "Barangay 82, Caloocan",
+      "category": "residential",
+      "weight": 2.223,
+      "population": 1827
+    },
+    {
+      "lat": 14.736462,
+      "lon": 121.032883,
+      "label": "Barangay 170, Caloocan",
+      "category": "residential",
+      "weight": 2.548,
+      "population": 13401
+    },
+    {
+      "lat": 14.649752,
+      "lon": 120.988744,
+      "label": "Barangay 104, Caloocan",
+      "category": "residential",
+      "weight": 2.112,
+      "population": 921
+    },
+    {
+      "lat": 14.745958,
+      "lon": 121.041665,
+      "label": "Barangay 172, Caloocan",
+      "category": "residential",
+      "weight": 2.642,
+      "population": 23849
+    },
+    {
+      "lat": 14.641201,
+      "lon": 120.982584,
+      "label": "Barangay 45, Caloocan",
+      "category": "residential",
+      "weight": 1.942,
+      "population": 324
+    },
+    {
+      "lat": 14.649425,
+      "lon": 120.990503,
+      "label": "Barangay 103, Caloocan",
+      "category": "residential",
+      "weight": 1.849,
+      "population": 183
+    },
+    {
+      "lat": 14.655825,
+      "lon": 120.970574,
+      "label": "Barangay 7, Caloocan",
+      "category": "residential",
+      "weight": 2.283,
+      "population": 2642
+    },
+    {
+      "lat": 14.72104,
+      "lon": 121.014534,
+      "label": "Barangay 166, Caloocan",
+      "category": "residential",
+      "weight": 2.622,
+      "population": 21144
+    },
+    {
+      "lat": 14.640497,
+      "lon": 120.984302,
+      "label": "Barangay 120, Caloocan",
+      "category": "residential",
+      "weight": 2.475,
+      "population": 8584
+    },
+    {
+      "lat": 14.659121,
+      "lon": 120.97011,
+      "label": "Barangay 4, Caloocan",
+      "category": "residential",
+      "weight": 2.301,
+      "population": 2934
+    },
+    {
+      "lat": 14.647508,
+      "lon": 120.971709,
+      "label": "Barangay 20, Caloocan",
+      "category": "residential",
+      "weight": 2.465,
+      "population": 8055
+    },
+    {
+      "lat": 14.658573,
+      "lon": 120.98327,
+      "label": "Barangay 78, Caloocan",
+      "category": "residential",
+      "weight": 2.247,
+      "population": 2110
+    },
+    {
+      "lat": 14.76198,
+      "lon": 121.049036,
+      "label": "Barangay 174, Caloocan",
+      "category": "residential",
+      "weight": 2.653,
+      "population": 25538
+    },
+    {
+      "lat": 14.656647,
+      "lon": 120.97252,
+      "label": "Barangay 5, Caloocan",
+      "category": "residential",
+      "weight": 2.298,
+      "population": 2893
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-A 1, Caloocan",
+      "category": "residential",
+      "weight": 2.758,
+      "population": 48719
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-B 1, Caloocan",
+      "category": "residential",
+      "weight": 2.738,
+      "population": 43135
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-C 1, Caloocan",
+      "category": "residential",
+      "weight": 2.725,
+      "population": 39837
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-D 1, Caloocan",
+      "category": "residential",
+      "weight": 2.765,
+      "population": 50940
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-E 1, Caloocan",
+      "category": "residential",
+      "weight": 2.773,
+      "population": 53341
+    },
+    {
+      "lat": 14.77509,
+      "lon": 121.0483,
+      "label": "Barangay 176-F 1, Caloocan",
+      "category": "residential",
+      "weight": 2.684,
+      "population": 30953
+    },
+    {
+      "lat": 14.658743,
+      "lon": 120.984881,
+      "label": "Barangay 81, Caloocan",
+      "category": "residential",
+      "weight": 2.24,
+      "population": 2025
+    },
+    {
+      "lat": 14.662918,
+      "lon": 120.995399,
+      "label": "Barangay 140, Caloocan",
+      "category": "residential",
+      "weight": 2.099,
+      "population": 850
+    },
+    {
+      "lat": 14.64029,
+      "lon": 120.976394,
+      "label": "Barangay 29, Caloocan",
+      "category": "residential",
+      "weight": 2.205,
+      "population": 1628
+    },
+    {
+      "lat": 14.641509,
+      "lon": 120.990966,
+      "label": "Barangay 127, Caloocan",
+      "category": "residential",
+      "weight": 2.271,
+      "population": 2440
+    },
+    {
+      "lat": 14.65774,
+      "lon": 120.981344,
+      "label": "Barangay 77, Caloocan",
+      "category": "residential",
+      "weight": 2.096,
+      "population": 833
+    },
+    {
+      "lat": 14.668196,
+      "lon": 120.997948,
+      "label": "Barangay 152, Caloocan",
+      "category": "residential",
+      "weight": 2.365,
+      "population": 4355
+    },
+    {
+      "lat": 14.637718,
+      "lon": 120.982742,
+      "label": "Barangay 39, Caloocan",
+      "category": "residential",
+      "weight": 2.111,
+      "population": 915
+    },
+    {
+      "lat": 14.642742,
+      "lon": 120.984452,
+      "label": "Barangay 119, Caloocan",
+      "category": "residential",
+      "weight": 2.107,
+      "population": 891
+    },
+    {
+      "lat": 14.638323,
+      "lon": 120.978026,
+      "label": "Barangay 37, Caloocan",
+      "category": "residential",
+      "weight": 2.302,
+      "population": 2955
+    },
+    {
+      "lat": 14.653199,
+      "lon": 120.973693,
+      "label": "Barangay 9, Caloocan",
+      "category": "residential",
+      "weight": 2.225,
+      "population": 1842
+    },
+    {
+      "lat": 14.651106,
+      "lon": 120.976538,
+      "label": "Barangay 63, Caloocan",
+      "category": "residential",
+      "weight": 2.31,
+      "population": 3101
+    },
+    {
+      "lat": 14.646686,
+      "lon": 120.984547,
+      "label": "Barangay 110, Caloocan",
+      "category": "residential",
+      "weight": 1.996,
+      "population": 452
+    },
+    {
+      "lat": 14.652668,
+      "lon": 120.994313,
+      "label": "Barangay 98, Caloocan",
+      "category": "residential",
+      "weight": 2.224,
+      "population": 1828
+    },
+    {
+      "lat": 14.645125,
+      "lon": 120.988831,
+      "label": "Barangay 123, Caloocan",
+      "category": "residential",
+      "weight": 2.076,
+      "population": 738
+    },
+    {
+      "lat": 14.667225,
+      "lon": 120.998966,
+      "label": "Barangay 153, Caloocan",
+      "category": "residential",
+      "weight": 2.344,
+      "population": 3827
+    },
+    {
+      "lat": 14.659235,
+      "lon": 120.997053,
+      "label": "Barangay 138, Caloocan",
+      "category": "residential",
+      "weight": 2.203,
+      "population": 1612
+    },
+    {
+      "lat": 14.64095,
+      "lon": 120.978033,
+      "label": "Barangay 43, Caloocan",
+      "category": "residential",
+      "weight": 2.337,
+      "population": 3659
+    },
+    {
+      "lat": 14.648932,
+      "lon": 120.970935,
+      "label": "Barangay 18, Caloocan",
+      "category": "residential",
+      "weight": 2.52,
+      "population": 11293
+    },
+    {
+      "lat": 14.678494,
+      "lon": 121.004964,
+      "label": "Barangay 160, Caloocan",
+      "category": "residential",
+      "weight": 2.591,
+      "population": 17469
+    },
+    {
+      "lat": 14.758238,
+      "lon": 121.06018,
+      "label": "Barangay 178, Caloocan",
+      "category": "residential",
+      "weight": 2.895,
+      "population": 112582
+    },
+    {
+      "lat": 14.658545,
+      "lon": 120.972059,
+      "label": "Barangay 3, Caloocan",
+      "category": "residential",
+      "weight": 2.277,
+      "population": 2544
+    },
+    {
+      "lat": 14.657521,
+      "lon": 120.970698,
+      "label": "Barangay 6, Caloocan",
+      "category": "residential",
+      "weight": 2.163,
+      "population": 1262
+    },
+    {
+      "lat": 14.639306,
+      "lon": 120.974536,
+      "label": "Barangay 30, Caloocan",
+      "category": "residential",
+      "weight": 2.33,
+      "population": 3525
+    },
+    {
+      "lat": 14.647951,
+      "lon": 120.992939,
+      "label": "Barangay 105, Caloocan",
+      "category": "residential",
+      "weight": 2.261,
+      "population": 2301
+    },
+    {
+      "lat": 14.65513,
+      "lon": 120.985553,
+      "label": "Barangay 88, Caloocan",
+      "category": "residential",
+      "weight": 2.26,
+      "population": 2288
+    },
+    {
+      "lat": 14.643807,
+      "lon": 120.984983,
+      "label": "Barangay 117, Caloocan",
+      "category": "residential",
+      "weight": 2.223,
+      "population": 1819
+    },
+    {
+      "lat": 14.771289,
+      "lon": 121.06279,
+      "label": "Barangay 188, Caloocan",
+      "category": "residential",
+      "weight": 2.699,
+      "population": 33787
+    },
+    {
+      "lat": 14.639852,
+      "lon": 120.979084,
+      "label": "Barangay 38, Caloocan",
+      "category": "residential",
+      "weight": 2.347,
+      "population": 3904
+    },
+    {
+      "lat": 14.64381,
+      "lon": 120.981978,
+      "label": "Barangay 51, Caloocan",
+      "category": "residential",
+      "weight": 2.084,
+      "population": 777
+    },
+    {
+      "lat": 14.646627,
+      "lon": 120.987441,
+      "label": "Barangay 112, Caloocan",
+      "category": "residential",
+      "weight": 2.154,
+      "population": 1192
+    },
+    {
+      "lat": 14.765424,
+      "lon": 121.0598,
+      "label": "Barangay 187, Caloocan",
+      "category": "residential",
+      "weight": 2.653,
+      "population": 25566
+    },
+    {
+      "lat": 14.650274,
+      "lon": 120.987566,
+      "label": "Barangay 108, Caloocan",
+      "category": "residential",
+      "weight": 2.063,
+      "population": 683
+    },
+    {
+      "lat": 14.659391,
+      "lon": 120.990913,
+      "label": "Barangay 134, Caloocan",
+      "category": "residential",
+      "weight": 2.127,
+      "population": 1009
+    },
+    {
+      "lat": 14.659234,
+      "lon": 120.992691,
+      "label": "Barangay 135, Caloocan",
+      "category": "residential",
+      "weight": 2.051,
+      "population": 634
+    },
+    {
+      "lat": 14.656428,
+      "lon": 120.990724,
+      "label": "Barangay 87, Caloocan",
+      "category": "residential",
+      "weight": 2.186,
+      "population": 1454
+    },
+    {
+      "lat": 14.664564,
+      "lon": 120.992754,
+      "label": "Barangay 142, Caloocan",
+      "category": "residential",
+      "weight": 2.353,
+      "population": 4039
+    },
+    {
+      "lat": 14.656475,
+      "lon": 120.993969,
+      "label": "Barangay 94, Caloocan",
+      "category": "residential",
+      "weight": 2.09,
+      "population": 806
+    },
+    {
+      "lat": 14.668129,
+      "lon": 121.001283,
+      "label": "Barangay 157, Caloocan",
+      "category": "residential",
+      "weight": 2.314,
+      "population": 3194
+    },
+    {
+      "lat": 14.664958,
+      "lon": 120.996064,
+      "label": "Barangay 146, Caloocan",
+      "category": "residential",
+      "weight": 2.32,
+      "population": 3302
+    },
+    {
+      "lat": 14.649786,
+      "lon": 120.973822,
+      "label": "Barangay 15, Caloocan",
+      "category": "residential",
+      "weight": 2.186,
+      "population": 1452
+    },
+    {
+      "lat": 14.656538,
+      "lon": 120.983427,
+      "label": "Barangay 76, Caloocan",
+      "category": "residential",
+      "weight": 1.0,
+      "population": 0
+    },
+    {
+      "lat": 14.666147,
+      "lon": 120.999656,
+      "label": "Barangay 154, Caloocan",
+      "category": "residential",
+      "weight": 2.355,
+      "population": 4089
+    },
+    {
+      "lat": 14.639808,
+      "lon": 120.982546,
+      "label": "Barangay 41, Caloocan",
+      "category": "residential",
+      "weight": 2.115,
+      "population": 938
+    },
+    {
+      "lat": 14.642935,
+      "lon": 120.968507,
+      "label": "Barangay 28, Caloocan",
+      "category": "residential",
+      "weight": 2.701,
+      "population": 34247
+    },
+    {
+      "lat": 14.648244,
+      "lon": 120.979335,
+      "label": "Barangay 57, Caloocan",
+      "category": "residential",
+      "weight": 2.083,
+      "population": 772
+    },
+    {
+      "lat": 14.645184,
+      "lon": 120.981536,
+      "label": "Barangay 55, Caloocan",
+      "category": "residential",
+      "weight": 2.191,
+      "population": 1497
+    },
+    {
+      "lat": 14.636771,
+      "lon": 120.978082,
+      "label": "Barangay 36, Caloocan",
+      "category": "residential",
+      "weight": 2.36,
+      "population": 4236
+    },
+    {
+      "lat": 14.651941,
+      "lon": 120.972032,
+      "label": "Barangay 13, Caloocan",
+      "category": "residential",
+      "weight": 2.167,
+      "population": 1290
+    },
+    {
+      "lat": 14.654798,
+      "lon": 120.993806,
+      "label": "Barangay 96, Caloocan",
+      "category": "residential",
+      "weight": 2.182,
+      "population": 1420
+    },
+    {
+      "lat": 14.650324,
+      "lon": 120.984517,
+      "label": "Barangay 106, Caloocan",
+      "category": "residential",
+      "weight": 1.965,
+      "population": 372
+    },
+    {
+      "lat": 14.654521,
+      "lon": 120.971654,
+      "label": "Barangay 10, Caloocan",
+      "category": "residential",
+      "weight": 2.193,
+      "population": 1517
+    },
+    {
+      "lat": 14.662616,
+      "lon": 120.998275,
+      "label": "Barangay 141, Caloocan",
+      "category": "residential",
+      "weight": 2.324,
+      "population": 3383
+    },
+    {
+      "lat": 14.638703,
+      "lon": 120.981931,
+      "label": "Barangay 40, Caloocan",
+      "category": "residential",
+      "weight": 2.125,
+      "population": 1000
+    },
+    {
+      "lat": 14.649686,
+      "lon": 120.976899,
+      "label": "Barangay 59, Caloocan",
+      "category": "residential",
+      "weight": 2.351,
+      "population": 3990
+    },
+    {
+      "lat": 14.642748,
+      "lon": 120.978024,
+      "label": "Barangay 46, Caloocan",
+      "category": "residential",
+      "weight": 2.189,
+      "population": 1479
+    },
+    {
+      "lat": 14.465901,
+      "lon": 120.974787,
+      "label": "Zapote, Las Piñas",
+      "category": "residential",
+      "weight": 2.613,
+      "population": 19994
+    },
+    {
+      "lat": 14.433715,
+      "lon": 121.000646,
+      "label": "Talon Kuatro, Las Piñas",
+      "category": "residential",
+      "weight": 2.593,
+      "population": 17656
+    },
+    {
+      "lat": 14.454954,
+      "lon": 120.984306,
+      "label": "Pamplona Tres, Las Piñas",
+      "category": "residential",
+      "weight": 2.714,
+      "population": 37234
+    },
+    {
+      "lat": 14.437447,
+      "lon": 120.987565,
+      "label": "Talon Dos, Las Piñas",
+      "category": "residential",
+      "weight": 2.743,
+      "population": 44452
+    },
+    {
+      "lat": 14.430512,
+      "lon": 121.001238,
+      "label": "Talon Uno, Las Piñas",
+      "category": "residential",
+      "weight": 2.737,
+      "population": 42677
+    },
+    {
+      "lat": 14.458431,
+      "lon": 120.972526,
+      "label": "Pamplona Uno, Las Piñas",
+      "category": "residential",
+      "weight": 2.61,
+      "population": 19658
+    },
+    {
+      "lat": 14.451298,
+      "lon": 121.005054,
+      "label": "B. F. International Village, Las Piñas",
+      "category": "residential",
+      "weight": 2.84,
+      "population": 80621
+    },
+    {
+      "lat": 14.443503,
+      "lon": 121.004641,
+      "label": "Talon Tres, Las Piñas",
+      "category": "residential",
+      "weight": 2.696,
+      "population": 33192
+    },
+    {
+      "lat": 14.479801,
+      "lon": 120.985417,
+      "label": "Manuyo Uno, Las Piñas",
+      "category": "residential",
+      "weight": 2.554,
+      "population": 13908
+    },
+    {
+      "lat": 14.463515,
+      "lon": 120.986871,
+      "label": "Pulang Lupa Dos, Las Piñas",
+      "category": "residential",
+      "weight": 2.694,
+      "population": 32788
+    },
+    {
+      "lat": 14.42348,
+      "lon": 120.999173,
+      "label": "Talon Singko, Las Piñas",
+      "category": "residential",
+      "weight": 2.734,
+      "population": 42013
+    },
+    {
+      "lat": 14.483453,
+      "lon": 120.977257,
+      "label": "Daniel Fajardo, Las Piñas",
+      "category": "residential",
+      "weight": 2.512,
+      "population": 10719
+    },
+    {
+      "lat": 14.410853,
+      "lon": 121.009008,
+      "label": "Almanza Dos, Las Piñas",
+      "category": "residential",
+      "weight": 2.712,
+      "population": 36679
+    },
+    {
+      "lat": 14.448039,
+      "lon": 120.976327,
+      "label": "Pamplona Dos, Las Piñas",
+      "category": "residential",
+      "weight": 2.522,
+      "population": 11443
+    },
+    {
+      "lat": 14.478281,
+      "lon": 120.980467,
+      "label": "Ilaya, Las Piñas",
+      "category": "residential",
+      "weight": 2.449,
+      "population": 7287
+    },
+    {
+      "lat": 14.42457,
+      "lon": 121.007576,
+      "label": "Almanza Uno, Las Piñas",
+      "category": "residential",
+      "weight": 2.698,
+      "population": 33683
+    },
+    {
+      "lat": 14.477878,
+      "lon": 120.97543,
+      "label": "Elias Aldana, Las Piñas",
+      "category": "residential",
+      "weight": 2.527,
+      "population": 11758
+    },
+    {
+      "lat": 14.470382,
+      "lon": 120.993469,
+      "label": "Manuyo Dos, Las Piñas",
+      "category": "residential",
+      "weight": 2.767,
+      "population": 51459
+    },
+    {
+      "lat": 14.420164,
+      "lon": 121.0071,
+      "label": "Pilar, Las Piñas",
+      "category": "residential",
+      "weight": 2.687,
+      "population": 31420
+    },
+    {
+      "lat": 14.472045,
+      "lon": 120.97813,
+      "label": "Pulang Lupa Uno, Las Piñas",
+      "category": "residential",
+      "weight": 2.713,
+      "population": 36908
+    },
+    {
+      "lat": 14.540238,
+      "lon": 121.029533,
+      "label": "Dasmariñas, Makati",
+      "category": "residential",
+      "weight": 2.364,
+      "population": 4320
+    },
+    {
+      "lat": 14.560764,
+      "lon": 121.044153,
+      "label": "Guadalupe Nuevo, Makati",
+      "category": "residential",
+      "weight": 2.626,
+      "population": 21596
+    },
+    {
+      "lat": 14.565413,
+      "lon": 121.041841,
+      "label": "Guadalupe Viejo, Makati",
+      "category": "residential",
+      "weight": 2.549,
+      "population": 13525
+    },
+    {
+      "lat": 14.571246,
+      "lon": 121.010365,
+      "label": "Singkamas, Makati",
+      "category": "residential",
+      "weight": 2.453,
+      "population": 7485
+    },
+    {
+      "lat": 14.566901,
+      "lon": 121.03282,
+      "label": "Poblacion, Makati",
+      "category": "residential",
+      "weight": 2.588,
+      "population": 17088
+    },
+    {
+      "lat": 14.559634,
+      "lon": 121.003451,
+      "label": "Palanan, Makati",
+      "category": "residential",
+      "weight": 2.529,
+      "population": 11934
+    },
+    {
+      "lat": 14.534339,
+      "lon": 121.019407,
+      "label": "Magallanes, Makati",
+      "category": "residential",
+      "weight": 2.402,
+      "population": 5473
+    },
+    {
+      "lat": 14.568636,
+      "lon": 121.010026,
+      "label": "La Paz, Makati",
+      "category": "residential",
+      "weight": 2.435,
+      "population": 6682
+    },
+    {
+      "lat": 14.555202,
+      "lon": 121.030275,
+      "label": "Urdaneta, Makati",
+      "category": "residential",
+      "weight": 2.378,
+      "population": 4720
+    },
+    {
+      "lat": 14.553239,
+      "lon": 121.011801,
+      "label": "Pio Del Pilar, Makati",
+      "category": "residential",
+      "weight": 2.78,
+      "population": 55572
+    },
+    {
+      "lat": 14.54858,
+      "lon": 121.037498,
+      "label": "Forbes Park, Makati",
+      "category": "residential",
+      "weight": 2.358,
+      "population": 4183
+    },
+    {
+      "lat": 14.570422,
+      "lon": 121.024235,
+      "label": "Valenzuela, Makati",
+      "category": "residential",
+      "weight": 2.406,
+      "population": 5598
+    },
+    {
+      "lat": 14.57271,
+      "lon": 121.020966,
+      "label": "Olympia, Makati",
+      "category": "residential",
+      "weight": 2.605,
+      "population": 19035
+    },
+    {
+      "lat": 14.572415,
+      "lon": 121.014027,
+      "label": "Tejeros, Makati",
+      "category": "residential",
+      "weight": 2.577,
+      "population": 16019
+    },
+    {
+      "lat": 14.575555,
+      "lon": 121.019195,
+      "label": "Carmona, Makati",
+      "category": "residential",
+      "weight": 2.306,
+      "population": 3034
+    },
+    {
+      "lat": 14.544453,
+      "lon": 121.0138,
+      "label": "Bangkal, Makati",
+      "category": "residential",
+      "weight": 2.596,
+      "population": 18013
+    },
+    {
+      "lat": 14.558081,
+      "lon": 121.04079,
+      "label": "Pinagkaisahan, Makati",
+      "category": "residential",
+      "weight": 2.398,
+      "population": 5323
+    },
+    {
+      "lat": 14.577257,
+      "lon": 121.016192,
+      "label": "Kasilawan, Makati",
+      "category": "residential",
+      "weight": 2.388,
+      "population": 5007
+    },
+    {
+      "lat": 14.553128,
+      "lon": 121.006249,
+      "label": "San Isidro, Makati",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6260
+    },
+    {
+      "lat": 14.560977,
+      "lon": 121.030267,
+      "label": "Bel-Air, Makati",
+      "category": "residential",
+      "weight": 2.723,
+      "population": 39354
+    },
+    {
+      "lat": 14.567079,
+      "lon": 121.017736,
+      "label": "Santa Cruz, Makati",
+      "category": "residential",
+      "weight": 2.436,
+      "population": 6744
+    },
+    {
+      "lat": 14.563883,
+      "lon": 121.010887,
+      "label": "San Antonio, Makati",
+      "category": "residential",
+      "weight": 2.596,
+      "population": 18012
+    },
+    {
+      "lat": 14.553934,
+      "lon": 121.019759,
+      "label": "San Lorenzo, Makati",
+      "category": "residential",
+      "weight": 2.564,
+      "population": 14793
+    },
+    {
+      "lat": 14.668286,
+      "lon": 120.971157,
+      "label": "Acacia, Malabon",
+      "category": "residential",
+      "weight": 2.386,
+      "population": 4965
+    },
+    {
+      "lat": 14.662162,
+      "lon": 120.962453,
+      "label": "Tonsuya, Malabon",
+      "category": "residential",
+      "weight": 2.733,
+      "population": 41669
+    },
+    {
+      "lat": 14.66085,
+      "lon": 120.952545,
+      "label": "San Agustin, Malabon",
+      "category": "residential",
+      "weight": 2.516,
+      "population": 10993
+    },
+    {
+      "lat": 14.669546,
+      "lon": 120.959155,
+      "label": "Catmon, Malabon",
+      "category": "residential",
+      "weight": 2.748,
+      "population": 45841
+    },
+    {
+      "lat": 14.669471,
+      "lon": 120.950867,
+      "label": "Concepcion, Malabon",
+      "category": "residential",
+      "weight": 2.544,
+      "population": 13098
+    },
+    {
+      "lat": 14.672358,
+      "lon": 120.947235,
+      "label": "Baritan, Malabon",
+      "category": "residential",
+      "weight": 2.536,
+      "population": 12461
+    },
+    {
+      "lat": 14.684204,
+      "lon": 120.953135,
+      "label": "Panghulo, Malabon",
+      "category": "residential",
+      "weight": 2.616,
+      "population": 20317
+    },
+    {
+      "lat": 14.655995,
+      "lon": 120.959806,
+      "label": "Longos, Malabon",
+      "category": "residential",
+      "weight": 2.776,
+      "population": 54411
+    },
+    {
+      "lat": 14.656596,
+      "lon": 120.954224,
+      "label": "Tañong, Malabon",
+      "category": "residential",
+      "weight": 2.564,
+      "population": 14836
+    },
+    {
+      "lat": 14.665318,
+      "lon": 120.955715,
+      "label": "Niugan, Malabon",
+      "category": "residential",
+      "weight": 2.454,
+      "population": 7529
+    },
+    {
+      "lat": 14.677526,
+      "lon": 120.959718,
+      "label": "Maysilo, Malabon",
+      "category": "residential",
+      "weight": 2.508,
+      "population": 10481
+    },
+    {
+      "lat": 14.674951,
+      "lon": 120.950826,
+      "label": "Muzon, Malabon",
+      "category": "residential",
+      "weight": 2.42,
+      "population": 6127
+    },
+    {
+      "lat": 14.687196,
+      "lon": 120.939121,
+      "label": "Dampalit, Malabon",
+      "category": "residential",
+      "weight": 2.552,
+      "population": 13710
+    },
+    {
+      "lat": 14.664897,
+      "lon": 120.968908,
+      "label": "Tugatog, Malabon",
+      "category": "residential",
+      "weight": 2.659,
+      "population": 26498
+    },
+    {
+      "lat": 14.676059,
+      "lon": 120.945935,
+      "label": "Bayan-bayanan, Malabon",
+      "category": "residential",
+      "weight": 2.435,
+      "population": 6708
+    },
+    {
+      "lat": 14.669266,
+      "lon": 120.981018,
+      "label": "Potrero, Malabon",
+      "category": "residential",
+      "weight": 2.739,
+      "population": 43411
+    },
+    {
+      "lat": 14.673087,
+      "lon": 120.967638,
+      "label": "Tinajeros, Malabon",
+      "category": "residential",
+      "weight": 2.602,
+      "population": 18677
+    },
+    {
+      "lat": 14.688813,
+      "lon": 120.958804,
+      "label": "Santolan, Malabon",
+      "category": "residential",
+      "weight": 2.552,
+      "population": 13736
+    },
+    {
+      "lat": 14.679007,
+      "lon": 120.942792,
+      "label": "Hulong Duhat, Malabon",
+      "category": "residential",
+      "weight": 2.534,
+      "population": 12265
+    },
+    {
+      "lat": 14.674894,
+      "lon": 120.943105,
+      "label": "Flores, Malabon",
+      "category": "residential",
+      "weight": 2.35,
+      "population": 3977
+    },
+    {
+      "lat": 14.664665,
+      "lon": 120.951225,
+      "label": "Ibaba, Malabon",
+      "category": "residential",
+      "weight": 2.468,
+      "population": 8219
+    },
+    {
+      "lat": 14.590952,
+      "lon": 121.027783,
+      "label": "Harapin Ang Bukas, Mandaluyong",
+      "category": "residential",
+      "weight": 2.352,
+      "population": 4021
+    },
+    {
+      "lat": 14.570579,
+      "lon": 121.038986,
+      "label": "Barangka Ibaba, Mandaluyong",
+      "category": "residential",
+      "weight": 2.491,
+      "population": 9473
+    },
+    {
+      "lat": 14.585951,
+      "lon": 121.022907,
+      "label": "Mabini-J. Rizal, Mandaluyong",
+      "category": "residential",
+      "weight": 2.481,
+      "population": 8878
+    },
+    {
+      "lat": 14.572402,
+      "lon": 121.038158,
+      "label": "Barangka Drive, Mandaluyong",
+      "category": "residential",
+      "weight": 2.575,
+      "population": 15782
+    },
+    {
+      "lat": 14.586941,
+      "lon": 121.027072,
+      "label": "Poblacion, Mandaluyong",
+      "category": "residential",
+      "weight": 2.581,
+      "population": 16407
+    },
+    {
+      "lat": 14.571441,
+      "lon": 121.042417,
+      "label": "Barangka Itaas, Mandaluyong",
+      "category": "residential",
+      "weight": 2.521,
+      "population": 11354
+    },
+    {
+      "lat": 14.577801,
+      "lon": 121.0506,
+      "label": "Highway Hills, Mandaluyong",
+      "category": "residential",
+      "weight": 2.761,
+      "population": 49455
+    },
+    {
+      "lat": 14.589732,
+      "lon": 121.025556,
+      "label": "Pag-asa, Mandaluyong",
+      "category": "residential",
+      "weight": 2.37,
+      "population": 4493
+    },
+    {
+      "lat": 14.57504,
+      "lon": 121.043768,
+      "label": "Malamig, Mandaluyong",
+      "category": "residential",
+      "weight": 2.561,
+      "population": 14489
+    },
+    {
+      "lat": 14.577458,
+      "lon": 121.035898,
+      "label": "Plainview, Mandaluyong",
+      "category": "residential",
+      "weight": 2.697,
+      "population": 33472
+    },
+    {
+      "lat": 14.589493,
+      "lon": 121.027758,
+      "label": "Burol, Mandaluyong",
+      "category": "residential",
+      "weight": 2.277,
+      "population": 2543
+    },
+    {
+      "lat": 14.589314,
+      "lon": 121.033417,
+      "label": "Hagdang Bato Libis, Mandaluyong",
+      "category": "residential",
+      "weight": 2.439,
+      "population": 6870
+    },
+    {
+      "lat": 14.584391,
+      "lon": 121.029773,
+      "label": "New Zañiga, Mandaluyong",
+      "category": "residential",
+      "weight": 2.481,
+      "population": 8872
+    },
+    {
+      "lat": 14.582053,
+      "lon": 121.043341,
+      "label": "Mauway, Mandaluyong",
+      "category": "residential",
+      "weight": 2.659,
+      "population": 26570
+    },
+    {
+      "lat": 14.586678,
+      "lon": 121.044691,
+      "label": "Pleasant Hills, Mandaluyong",
+      "category": "residential",
+      "weight": 2.42,
+      "population": 6097
+    },
+    {
+      "lat": 14.572535,
+      "lon": 121.03108,
+      "label": "Hulo, Mandaluyong",
+      "category": "residential",
+      "weight": 2.755,
+      "population": 47757
+    },
+    {
+      "lat": 14.581793,
+      "lon": 121.030055,
+      "label": "San Jose, Mandaluyong",
+      "category": "residential",
+      "weight": 2.462,
+      "population": 7888
+    },
+    {
+      "lat": 14.587225,
+      "lon": 121.04007,
+      "label": "Addition Hills, Mandaluyong",
+      "category": "residential",
+      "weight": 2.892,
+      "population": 110493
+    },
+    {
+      "lat": 14.581771,
+      "lon": 121.025662,
+      "label": "Old Zañiga, Mandaluyong",
+      "category": "residential",
+      "weight": 2.401,
+      "population": 5435
+    },
+    {
+      "lat": 14.572179,
+      "lon": 121.048057,
+      "label": "Barangka Ilaya, Mandaluyong",
+      "category": "residential",
+      "weight": 2.646,
+      "population": 24467
+    },
+    {
+      "lat": 14.577004,
+      "lon": 121.02577,
+      "label": "Vergara, Mandaluyong",
+      "category": "residential",
+      "weight": 2.379,
+      "population": 4740
+    },
+    {
+      "lat": 14.590011,
+      "lon": 121.054394,
+      "label": "Wack-wack Greenhills, Mandaluyong",
+      "category": "residential",
+      "weight": 2.552,
+      "population": 13775
+    },
+    {
+      "lat": 14.592435,
+      "lon": 121.029326,
+      "label": "Daang Bakal, Mandaluyong",
+      "category": "residential",
+      "weight": 2.375,
+      "population": 4648
+    },
+    {
+      "lat": 14.591597,
+      "lon": 121.031819,
+      "label": "Bagong Silang, Mandaluyong",
+      "category": "residential",
+      "weight": 2.365,
+      "population": 4349
+    },
+    {
+      "lat": 14.570168,
+      "lon": 121.051235,
+      "label": "Buayang Bato, Mandaluyong",
+      "category": "residential",
+      "weight": 2.39,
+      "population": 5086
+    },
+    {
+      "lat": 14.580717,
+      "lon": 121.021761,
+      "label": "Namayan, Mandaluyong",
+      "category": "residential",
+      "weight": 2.468,
+      "population": 8185
+    },
+    {
+      "lat": 14.588899,
+      "lon": 121.030257,
+      "label": "Hagdang Bato Itaas, Mandaluyong",
+      "category": "residential",
+      "weight": 2.505,
+      "population": 10303
+    },
+    {
+      "lat": 14.660348,
+      "lon": 121.096637,
+      "label": "Tumana, Marikina",
+      "category": "residential",
+      "weight": 2.762,
+      "population": 49950
+    },
+    {
+      "lat": 14.648563,
+      "lon": 121.093262,
+      "label": "Malanday, Marikina",
+      "category": "residential",
+      "weight": 2.775,
+      "population": 54134
+    },
+    {
+      "lat": 14.6261,
+      "lon": 121.078906,
+      "label": "Industrial Valley, Marikina",
+      "category": "residential",
+      "weight": 2.584,
+      "population": 16678
+    },
+    {
+      "lat": 14.637213,
+      "lon": 121.085189,
+      "label": "Barangka, Marikina",
+      "category": "residential",
+      "weight": 2.578,
+      "population": 16144
+    },
+    {
+      "lat": 14.668588,
+      "lon": 121.109701,
+      "label": "Nangka, Marikina",
+      "category": "residential",
+      "weight": 2.74,
+      "population": 43661
+    },
+    {
+      "lat": 14.631853,
+      "lon": 121.101168,
+      "label": "Santa Elena, Marikina",
+      "category": "residential",
+      "weight": 2.456,
+      "population": 7599
+    },
+    {
+      "lat": 14.625625,
+      "lon": 121.087759,
+      "label": "Calumpang, Marikina",
+      "category": "residential",
+      "weight": 2.576,
+      "population": 15914
+    },
+    {
+      "lat": 14.66311,
+      "lon": 121.114913,
+      "label": "Parang, Marikina",
+      "category": "residential",
+      "weight": 2.731,
+      "population": 41259
+    },
+    {
+      "lat": 14.654355,
+      "lon": 121.105656,
+      "label": "Concepcion Uno, Marikina",
+      "category": "residential",
+      "weight": 2.751,
+      "population": 46629
+    },
+    {
+      "lat": 14.63015,
+      "lon": 121.087169,
+      "label": "Tañong, Marikina",
+      "category": "residential",
+      "weight": 2.49,
+      "population": 9415
+    },
+    {
+      "lat": 14.634893,
+      "lon": 121.091144,
+      "label": "Jesus De La Peña, Marikina",
+      "category": "residential",
+      "weight": 2.504,
+      "population": 10224
+    },
+    {
+      "lat": 14.626685,
+      "lon": 121.100361,
+      "label": "San Roque, Marikina",
+      "category": "residential",
+      "weight": 2.589,
+      "population": 17268
+    },
+    {
+      "lat": 14.638602,
+      "lon": 121.102872,
+      "label": "Santo Niño, Marikina",
+      "category": "residential",
+      "weight": 2.681,
+      "population": 30271
+    },
+    {
+      "lat": 14.659505,
+      "lon": 121.127026,
+      "label": "Fortune, Marikina",
+      "category": "residential",
+      "weight": 2.73,
+      "population": 40941
+    },
+    {
+      "lat": 14.640524,
+      "lon": 121.119205,
+      "label": "Concepcion Dos, Marikina",
+      "category": "residential",
+      "weight": 2.651,
+      "population": 25268
+    },
+    {
+      "lat": 14.650499,
+      "lon": 121.122445,
+      "label": "Marikina Heights, Marikina",
+      "category": "residential",
+      "weight": 2.749,
+      "population": 45968
+    },
+    {
+      "lat": 14.409503,
+      "lon": 121.024551,
+      "label": "New Alabang Village, Muntinlupa",
+      "category": "residential",
+      "weight": 2.635,
+      "population": 22850
+    },
+    {
+      "lat": 14.434531,
+      "lon": 121.040791,
+      "label": "Cupang, Muntinlupa",
+      "category": "residential",
+      "weight": 2.785,
+      "population": 57482
+    },
+    {
+      "lat": 14.417806,
+      "lon": 121.043315,
+      "label": "Alabang, Muntinlupa",
+      "category": "residential",
+      "weight": 2.815,
+      "population": 69215
+    },
+    {
+      "lat": 14.444079,
+      "lon": 121.051292,
+      "label": "Buli, Muntinlupa",
+      "category": "residential",
+      "weight": 2.564,
+      "population": 14802
+    },
+    {
+      "lat": 14.452434,
+      "lon": 121.049327,
+      "label": "Sucat, Muntinlupa",
+      "category": "residential",
+      "weight": 2.791,
+      "population": 59601
+    },
+    {
+      "lat": 14.407859,
+      "lon": 121.045246,
+      "label": "Bayanan, Muntinlupa",
+      "category": "residential",
+      "weight": 2.719,
+      "population": 38358
+    },
+    {
+      "lat": 14.400829,
+      "lon": 121.037129,
+      "label": "Putatan, Muntinlupa",
+      "category": "residential",
+      "weight": 2.879,
+      "population": 102146
+    },
+    {
+      "lat": 14.372085,
+      "lon": 121.035182,
+      "label": "Tunasan, Muntinlupa",
+      "category": "residential",
+      "weight": 2.801,
+      "population": 63217
+    },
+    {
+      "lat": 14.382981,
+      "lon": 121.030363,
+      "label": "Poblacion, Muntinlupa",
+      "category": "residential",
+      "weight": 2.911,
+      "population": 124554
+    },
+    {
+      "lat": 14.648769,
+      "lon": 120.952693,
+      "label": "Bangculasi, Navotas",
+      "category": "residential",
+      "weight": 2.476,
+      "population": 8621
+    },
+    {
+      "lat": 14.638262,
+      "lon": 120.954874,
+      "label": "NBBS Proper, Navotas",
+      "category": "residential",
+      "weight": 2.602,
+      "population": 18689
+    },
+    {
+      "lat": 14.641609,
+      "lon": 120.958316,
+      "label": "NBBS Kaunlaran, Navotas",
+      "category": "residential",
+      "weight": 2.633,
+      "population": 22647
+    },
+    {
+      "lat": 14.662496,
+      "lon": 120.945043,
+      "label": "San Jose, Navotas",
+      "category": "residential",
+      "weight": 2.648,
+      "population": 24722
+    },
+    {
+      "lat": 14.654356,
+      "lon": 120.949876,
+      "label": "Navotas East, Navotas",
+      "category": "residential",
+      "weight": 2.252,
+      "population": 2176
+    },
+    {
+      "lat": 14.648281,
+      "lon": 120.9582,
+      "label": "NBBS Dagat-dagatan, Navotas",
+      "category": "residential",
+      "weight": 2.697,
+      "population": 33389
+    },
+    {
+      "lat": 14.691711,
+      "lon": 120.927013,
+      "label": "Tanza 1, Navotas",
+      "category": "residential",
+      "weight": 2.575,
+      "population": 15795
+    },
+    {
+      "lat": 14.646939,
+      "lon": 120.950486,
+      "label": "North Bay Boulevard North, Navotas",
+      "category": "residential",
+      "weight": 2.564,
+      "population": 14782
+    },
+    {
+      "lat": 14.672071,
+      "lon": 120.934763,
+      "label": "Tangos South, Navotas",
+      "category": "residential",
+      "weight": 2.605,
+      "population": 18971
+    },
+    {
+      "lat": 14.654412,
+      "lon": 120.947792,
+      "label": "Navotas West, Navotas",
+      "category": "residential",
+      "weight": 2.425,
+      "population": 6293
+    },
+    {
+      "lat": 14.677534,
+      "lon": 120.933527,
+      "label": "Tanza 2, Navotas",
+      "category": "residential",
+      "weight": 2.579,
+      "population": 16184
+    },
+    {
+      "lat": 14.670728,
+      "lon": 120.939336,
+      "label": "San Roque, Navotas",
+      "category": "residential",
+      "weight": 2.615,
+      "population": 20173
+    },
+    {
+      "lat": 14.667929,
+      "lon": 120.941689,
+      "label": "Daanghari, Navotas",
+      "category": "residential",
+      "weight": 2.565,
+      "population": 14837
+    },
+    {
+      "lat": 14.651981,
+      "lon": 120.949,
+      "label": "Bagumbayan North, Navotas",
+      "category": "residential",
+      "weight": 2.166,
+      "population": 1283
+    },
+    {
+      "lat": 14.637985,
+      "lon": 120.964533,
+      "label": "San Rafael Village, Navotas",
+      "category": "residential",
+      "weight": 2.322,
+      "population": 3346
+    },
+    {
+      "lat": 14.651502,
+      "lon": 120.950872,
+      "label": "Bagumbayan South, Navotas",
+      "category": "residential",
+      "weight": 2.37,
+      "population": 4489
+    },
+    {
+      "lat": 14.673991,
+      "lon": 120.935135,
+      "label": "Tangos North, Navotas",
+      "category": "residential",
+      "weight": 2.59,
+      "population": 17384
+    },
+    {
+      "lat": 14.656907,
+      "lon": 120.947709,
+      "label": "Sipac-Almacen, Navotas",
+      "category": "residential",
+      "weight": 2.485,
+      "population": 9097
+    },
+    {
+      "lat": 14.469336,
+      "lon": 121.011193,
+      "label": "San Isidro, Parañaque",
+      "category": "residential",
+      "weight": 2.836,
+      "population": 78765
+    },
+    {
+      "lat": 14.500839,
+      "lon": 120.992065,
+      "label": "La Huerta, Parañaque",
+      "category": "residential",
+      "weight": 2.528,
+      "population": 11850
+    },
+    {
+      "lat": 14.515475,
+      "lon": 120.991485,
+      "label": "Tambo, Parañaque",
+      "category": "residential",
+      "weight": 2.706,
+      "population": 35356
+    },
+    {
+      "lat": 14.489584,
+      "lon": 121.011168,
+      "label": "Moonwalk, Parañaque",
+      "category": "residential",
+      "weight": 2.821,
+      "population": 71860
+    },
+    {
+      "lat": 14.508768,
+      "lon": 121.006908,
+      "label": "Vitalez, Parañaque",
+      "category": "residential",
+      "weight": 2.402,
+      "population": 5477
+    },
+    {
+      "lat": 14.451398,
+      "lon": 121.023628,
+      "label": "B. F. Homes, Parañaque",
+      "category": "residential",
+      "weight": 2.87,
+      "population": 96523
+    },
+    {
+      "lat": 14.484462,
+      "lon": 121.044123,
+      "label": "San Martin De Porres, Parañaque",
+      "category": "residential",
+      "weight": 2.57,
+      "population": 15377
+    },
+    {
+      "lat": 14.491374,
+      "lon": 121.033908,
+      "label": "Sun Valley, Parañaque",
+      "category": "residential",
+      "weight": 2.722,
+      "population": 39136
+    },
+    {
+      "lat": 14.468145,
+      "lon": 121.039645,
+      "label": "Marcelo Green Village, Parañaque",
+      "category": "residential",
+      "weight": 2.701,
+      "population": 34237
+    },
+    {
+      "lat": 14.527062,
+      "lon": 120.991686,
+      "label": "Baclaran, Parañaque",
+      "category": "residential",
+      "weight": 2.706,
+      "population": 35290
+    },
+    {
+      "lat": 14.488295,
+      "lon": 120.989465,
+      "label": "San Dionisio, Parañaque",
+      "category": "residential",
+      "weight": 2.816,
+      "population": 69550
+    },
+    {
+      "lat": 14.504717,
+      "lon": 121.001588,
+      "label": "Santo Niño, Parañaque",
+      "category": "residential",
+      "weight": 2.696,
+      "population": 33329
+    },
+    {
+      "lat": 14.465796,
+      "lon": 121.031088,
+      "label": "San Antonio, Parañaque",
+      "category": "residential",
+      "weight": 2.826,
+      "population": 73832
+    },
+    {
+      "lat": 14.483769,
+      "lon": 121.026874,
+      "label": "Don Bosco, Parañaque",
+      "category": "residential",
+      "weight": 2.781,
+      "population": 56113
+    },
+    {
+      "lat": 14.499025,
+      "lon": 121.027565,
+      "label": "Merville, Parañaque",
+      "category": "residential",
+      "weight": 2.7,
+      "population": 34153
+    },
+    {
+      "lat": 14.505371,
+      "lon": 120.984495,
+      "label": "Don Galo, Parañaque",
+      "category": "residential",
+      "weight": 2.535,
+      "population": 12397
+    },
+    {
+      "lat": 14.536201,
+      "lon": 121.012032,
+      "label": "Barangay 171, Pasay City",
+      "category": "residential",
+      "weight": 2.329,
+      "population": 3492
+    },
+    {
+      "lat": 14.541538,
+      "lon": 121.005334,
+      "label": "Barangay 115, Pasay City",
+      "category": "residential",
+      "weight": 2.165,
+      "population": 1279
+    },
+    {
+      "lat": 14.53659,
+      "lon": 120.999181,
+      "label": "Barangay 79, Pasay City",
+      "category": "residential",
+      "weight": 1.934,
+      "population": 309
+    },
+    {
+      "lat": 14.553461,
+      "lon": 120.9908,
+      "label": "Barangay 8, Pasay City",
+      "category": "residential",
+      "weight": 2.148,
+      "population": 1147
+    },
+    {
+      "lat": 14.554898,
+      "lon": 120.993295,
+      "label": "Barangay 21, Pasay City",
+      "category": "residential",
+      "weight": 2.085,
+      "population": 782
+    },
+    {
+      "lat": 14.534256,
+      "lon": 120.999926,
+      "label": "Barangay 145, Pasay City",
+      "category": "residential",
+      "weight": 2.505,
+      "population": 10288
+    },
+    {
+      "lat": 14.549529,
+      "lon": 121.001124,
+      "label": "Barangay 60, Pasay City",
+      "category": "residential",
+      "weight": 2.141,
+      "population": 1101
+    },
+    {
+      "lat": 14.544056,
+      "lon": 121.002135,
+      "label": "Barangay 102, Pasay City",
+      "category": "residential",
+      "weight": 2.089,
+      "population": 801
+    },
+    {
+      "lat": 14.55905,
+      "lon": 120.994791,
+      "label": "Barangay 33, Pasay City",
+      "category": "residential",
+      "weight": 2.128,
+      "population": 1018
+    },
+    {
+      "lat": 14.536939,
+      "lon": 121.003846,
+      "label": "Barangay 150, Pasay City",
+      "category": "residential",
+      "weight": 2.075,
+      "population": 736
+    },
+    {
+      "lat": 14.533101,
+      "lon": 121.01032,
+      "label": "Barangay 175, Pasay City",
+      "category": "residential",
+      "weight": 2.235,
+      "population": 1959
+    },
+    {
+      "lat": 14.518781,
+      "lon": 121.019489,
+      "label": "Barangay 183, Pasay City",
+      "category": "residential",
+      "weight": 2.731,
+      "population": 41113
+    },
+    {
+      "lat": 14.512757,
+      "lon": 121.005287,
+      "label": "Barangay 195, Pasay City",
+      "category": "residential",
+      "weight": 2.275,
+      "population": 2512
+    },
+    {
+      "lat": 14.546314,
+      "lon": 121.008249,
+      "label": "Barangay 132, Pasay City",
+      "category": "residential",
+      "weight": 2.35,
+      "population": 3967
+    },
+    {
+      "lat": 14.548848,
+      "lon": 121.003268,
+      "label": "Barangay 66, Pasay City",
+      "category": "residential",
+      "weight": 2.293,
+      "population": 2809
+    },
+    {
+      "lat": 14.541098,
+      "lon": 121.000777,
+      "label": "Barangay 97, Pasay City",
+      "category": "residential",
+      "weight": 2.167,
+      "population": 1291
+    },
+    {
+      "lat": 14.555728,
+      "lon": 120.999159,
+      "label": "Barangay 48, Pasay City",
+      "category": "residential",
+      "weight": 2.023,
+      "population": 532
+    },
+    {
+      "lat": 14.544029,
+      "lon": 120.998994,
+      "label": "Barangay 89, Pasay City",
+      "category": "residential",
+      "weight": 2.184,
+      "population": 1432
+    },
+    {
+      "lat": 14.506585,
+      "lon": 121.028614,
+      "label": "Barangay 201, Pasay City",
+      "category": "residential",
+      "weight": 2.619,
+      "population": 20673
+    },
+    {
+      "lat": 14.54676,
+      "lon": 121.000561,
+      "label": "Barangay 95, Pasay City",
+      "category": "residential",
+      "weight": 2.148,
+      "population": 1151
+    },
+    {
+      "lat": 14.541647,
+      "lon": 121.003425,
+      "label": "Barangay 113, Pasay City",
+      "category": "residential",
+      "weight": 2.209,
+      "population": 1677
+    },
+    {
+      "lat": 14.551575,
+      "lon": 121.000419,
+      "label": "Barangay 56, Pasay City",
+      "category": "residential",
+      "weight": 2.138,
+      "population": 1083
+    },
+    {
+      "lat": 14.546264,
+      "lon": 121.00481,
+      "label": "Barangay 122, Pasay City",
+      "category": "residential",
+      "weight": 2.156,
+      "population": 1205
+    },
+    {
+      "lat": 14.515641,
+      "lon": 121.00211,
+      "label": "Barangay 192, Pasay City",
+      "category": "residential",
+      "weight": 2.362,
+      "population": 4274
+    },
+    {
+      "lat": 14.535312,
+      "lon": 121.003743,
+      "label": "Barangay 149, Pasay City",
+      "category": "residential",
+      "weight": 1.961,
+      "population": 365
+    },
+    {
+      "lat": 14.538247,
+      "lon": 120.998998,
+      "label": "Barangay 80, Pasay City",
+      "category": "residential",
+      "weight": 2.163,
+      "population": 1261
+    },
+    {
+      "lat": 14.540492,
+      "lon": 121.004456,
+      "label": "Barangay 116, Pasay City",
+      "category": "residential",
+      "weight": 2.174,
+      "population": 1348
+    },
+    {
+      "lat": 14.549377,
+      "lon": 121.002352,
+      "label": "Barangay 64, Pasay City",
+      "category": "residential",
+      "weight": 2.206,
+      "population": 1646
+    },
+    {
+      "lat": 14.513032,
+      "lon": 121.003065,
+      "label": "Barangay 194, Pasay City",
+      "category": "residential",
+      "weight": 2.377,
+      "population": 4693
+    },
+    {
+      "lat": 14.509368,
+      "lon": 121.001172,
+      "label": "Barangay 199, Pasay City",
+      "category": "residential",
+      "weight": 2.262,
+      "population": 2316
+    },
+    {
+      "lat": 14.546965,
+      "lon": 120.995113,
+      "label": "Barangay 32, Pasay City",
+      "category": "residential",
+      "weight": 2.231,
+      "population": 1919
+    },
+    {
+      "lat": 14.511118,
+      "lon": 121.004472,
+      "label": "Barangay 196, Pasay City",
+      "category": "residential",
+      "weight": 2.199,
+      "population": 1570
+    },
+    {
+      "lat": 14.558521,
+      "lon": 120.992989,
+      "label": "Barangay 17, Pasay City",
+      "category": "residential",
+      "weight": 2.142,
+      "population": 1109
+    },
+    {
+      "lat": 14.556043,
+      "lon": 120.994739,
+      "label": "Barangay 35, Pasay City",
+      "category": "residential",
+      "weight": 2.138,
+      "population": 1083
+    },
+    {
+      "lat": 14.546047,
+      "lon": 120.997821,
+      "label": "Barangay 91, Pasay City",
+      "category": "residential",
+      "weight": 2.223,
+      "population": 1825
+    },
+    {
+      "lat": 14.555853,
+      "lon": 120.993792,
+      "label": "Barangay 22, Pasay City",
+      "category": "residential",
+      "weight": 2.158,
+      "population": 1224
+    },
+    {
+      "lat": 14.551116,
+      "lon": 120.993249,
+      "label": "Barangay 25, Pasay City",
+      "category": "residential",
+      "weight": 2.012,
+      "population": 498
+    },
+    {
+      "lat": 14.542881,
+      "lon": 121.00504,
+      "label": "Barangay 114, Pasay City",
+      "category": "residential",
+      "weight": 2.138,
+      "population": 1078
+    },
+    {
+      "lat": 14.549027,
+      "lon": 121.007238,
+      "label": "Barangay 128, Pasay City",
+      "category": "residential",
+      "weight": 2.185,
+      "population": 1444
+    },
+    {
+      "lat": 14.56069,
+      "lon": 120.99798,
+      "label": "Barangay 42, Pasay City",
+      "category": "residential",
+      "weight": 2.209,
+      "population": 1675
+    },
+    {
+      "lat": 14.531534,
+      "lon": 121.005068,
+      "label": "Barangay 186, Pasay City",
+      "category": "residential",
+      "weight": 2.255,
+      "population": 2213
+    },
+    {
+      "lat": 14.531741,
+      "lon": 121.010722,
+      "label": "Barangay 177, Pasay City",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6250
+    },
+    {
+      "lat": 14.538673,
+      "lon": 120.997474,
+      "label": "Barangay 75, Pasay City",
+      "category": "residential",
+      "weight": 2.212,
+      "population": 1707
+    },
+    {
+      "lat": 14.551345,
+      "lon": 120.991433,
+      "label": "Barangay 11, Pasay City",
+      "category": "residential",
+      "weight": 1.993,
+      "population": 444
+    },
+    {
+      "lat": 14.54409,
+      "lon": 121.003636,
+      "label": "Barangay 111, Pasay City",
+      "category": "residential",
+      "weight": 2.17,
+      "population": 1316
+    },
+    {
+      "lat": 14.533928,
+      "lon": 121.007887,
+      "label": "Barangay 163, Pasay City",
+      "category": "residential",
+      "weight": 2.19,
+      "population": 1487
+    },
+    {
+      "lat": 14.557576,
+      "lon": 120.997452,
+      "label": "Barangay 44, Pasay City",
+      "category": "residential",
+      "weight": 2.192,
+      "population": 1506
+    },
+    {
+      "lat": 14.555181,
+      "lon": 120.998047,
+      "label": "Barangay 47, Pasay City",
+      "category": "residential",
+      "weight": 2.165,
+      "population": 1277
+    },
+    {
+      "lat": 14.529082,
+      "lon": 121.008546,
+      "label": "Barangay 184, Pasay City",
+      "category": "residential",
+      "weight": 2.558,
+      "population": 14217
+    },
+    {
+      "lat": 14.54782,
+      "lon": 121.008229,
+      "label": "Barangay 130, Pasay City",
+      "category": "residential",
+      "weight": 2.347,
+      "population": 3894
+    },
+    {
+      "lat": 14.536476,
+      "lon": 121.002748,
+      "label": "Barangay 147, Pasay City",
+      "category": "residential",
+      "weight": 2.171,
+      "population": 1321
+    },
+    {
+      "lat": 14.542644,
+      "lon": 120.998819,
+      "label": "Barangay 86, Pasay City",
+      "category": "residential",
+      "weight": 2.186,
+      "population": 1448
+    },
+    {
+      "lat": 14.533481,
+      "lon": 121.00912,
+      "label": "Barangay 167, Pasay City",
+      "category": "residential",
+      "weight": 2.049,
+      "population": 626
+    },
+    {
+      "lat": 14.546723,
+      "lon": 121.003705,
+      "label": "Barangay 109, Pasay City",
+      "category": "residential",
+      "weight": 2.168,
+      "population": 1299
+    },
+    {
+      "lat": 14.538491,
+      "lon": 121.000049,
+      "label": "Barangay 83, Pasay City",
+      "category": "residential",
+      "weight": 2.093,
+      "population": 821
+    },
+    {
+      "lat": 14.541847,
+      "lon": 121.002312,
+      "label": "Barangay 100, Pasay City",
+      "category": "residential",
+      "weight": 2.161,
+      "population": 1243
+    },
+    {
+      "lat": 14.520861,
+      "lon": 121.004755,
+      "label": "Barangay 191, Pasay City",
+      "category": "residential",
+      "weight": 2.316,
+      "population": 3226
+    },
+    {
+      "lat": 14.535138,
+      "lon": 121.007548,
+      "label": "Barangay 162, Pasay City",
+      "category": "residential",
+      "weight": 2.243,
+      "population": 2062
+    },
+    {
+      "lat": 14.547932,
+      "lon": 120.994014,
+      "label": "Barangay 27, Pasay City",
+      "category": "residential",
+      "weight": 1.991,
+      "population": 439
+    },
+    {
+      "lat": 14.542114,
+      "lon": 121.008892,
+      "label": "Barangay 137, Pasay City",
+      "category": "residential",
+      "weight": 2.264,
+      "population": 2349
+    },
+    {
+      "lat": 14.546839,
+      "lon": 120.997884,
+      "label": "Barangay 92, Pasay City",
+      "category": "residential",
+      "weight": 1.93,
+      "population": 300
+    },
+    {
+      "lat": 14.508439,
+      "lon": 121.014013,
+      "label": "Barangay 197, Pasay City",
+      "category": "residential",
+      "weight": 2.346,
+      "population": 3870
+    },
+    {
+      "lat": 14.548537,
+      "lon": 120.995334,
+      "label": "Barangay 31, Pasay City",
+      "category": "residential",
+      "weight": 2.236,
+      "population": 1970
+    },
+    {
+      "lat": 14.54968,
+      "lon": 120.993599,
+      "label": "Barangay 26, Pasay City",
+      "category": "residential",
+      "weight": 2.116,
+      "population": 944
+    },
+    {
+      "lat": 14.547166,
+      "lon": 121.001701,
+      "label": "Barangay 107, Pasay City",
+      "category": "residential",
+      "weight": 2.19,
+      "population": 1489
+    },
+    {
+      "lat": 14.527071,
+      "lon": 121.011329,
+      "label": "Barangay 185, Pasay City",
+      "category": "residential",
+      "weight": 2.379,
+      "population": 4738
+    },
+    {
+      "lat": 14.55244,
+      "lon": 121.001084,
+      "label": "Barangay 54, Pasay City",
+      "category": "residential",
+      "weight": 2.191,
+      "population": 1499
+    },
+    {
+      "lat": 14.541283,
+      "lon": 120.999222,
+      "label": "Barangay 85, Pasay City",
+      "category": "residential",
+      "weight": 2.171,
+      "population": 1326
+    },
+    {
+      "lat": 14.544234,
+      "lon": 120.995555,
+      "label": "Barangay 70, Pasay City",
+      "category": "residential",
+      "weight": 2.245,
+      "population": 2081
+    },
+    {
+      "lat": 14.557727,
+      "lon": 120.989428,
+      "label": "Barangay 2, Pasay City",
+      "category": "residential",
+      "weight": 2.172,
+      "population": 1332
+    },
+    {
+      "lat": 14.537318,
+      "lon": 121.004847,
+      "label": "Barangay 151, Pasay City",
+      "category": "residential",
+      "weight": 2.144,
+      "population": 1123
+    },
+    {
+      "lat": 14.538948,
+      "lon": 121.009437,
+      "label": "Barangay 144, Pasay City",
+      "category": "residential",
+      "weight": 2.241,
+      "population": 2033
+    },
+    {
+      "lat": 14.530747,
+      "lon": 121.007963,
+      "label": "Barangay 179, Pasay City",
+      "category": "residential",
+      "weight": 2.457,
+      "population": 7649
+    },
+    {
+      "lat": 14.558623,
+      "lon": 120.989057,
+      "label": "Barangay 1, Pasay City",
+      "category": "residential",
+      "weight": 2.348,
+      "population": 3935
+    },
+    {
+      "lat": 14.542553,
+      "lon": 121.007033,
+      "label": "Barangay 136, Pasay City",
+      "category": "residential",
+      "weight": 2.252,
+      "population": 2178
+    },
+    {
+      "lat": 14.533238,
+      "lon": 121.008028,
+      "label": "Barangay 164, Pasay City",
+      "category": "residential",
+      "weight": 2.221,
+      "population": 1799
+    },
+    {
+      "lat": 14.54994,
+      "lon": 121.005424,
+      "label": "Barangay 67, Pasay City",
+      "category": "residential",
+      "weight": 2.133,
+      "population": 1046
+    },
+    {
+      "lat": 14.547646,
+      "lon": 121.006706,
+      "label": "Barangay 129, Pasay City",
+      "category": "residential",
+      "weight": 2.138,
+      "population": 1081
+    },
+    {
+      "lat": 14.538939,
+      "lon": 121.00374,
+      "label": "Barangay 118, Pasay City",
+      "category": "residential",
+      "weight": 2.193,
+      "population": 1513
+    },
+    {
+      "lat": 14.550711,
+      "lon": 120.991607,
+      "label": "Barangay 12, Pasay City",
+      "category": "residential",
+      "weight": 2.039,
+      "population": 587
+    },
+    {
+      "lat": 14.533314,
+      "lon": 121.004448,
+      "label": "Barangay 156, Pasay City",
+      "category": "residential",
+      "weight": 2.344,
+      "population": 3831
+    },
+    {
+      "lat": 14.55115,
+      "lon": 121.003224,
+      "label": "Barangay 62, Pasay City",
+      "category": "residential",
+      "weight": 2.164,
+      "population": 1268
+    },
+    {
+      "lat": 14.557126,
+      "lon": 120.993414,
+      "label": "Barangay 19, Pasay City",
+      "category": "residential",
+      "weight": 1.981,
+      "population": 411
+    },
+    {
+      "lat": 14.544448,
+      "lon": 121.005562,
+      "label": "Barangay 125, Pasay City",
+      "category": "residential",
+      "weight": 2.197,
+      "population": 1554
+    },
+    {
+      "lat": 14.537995,
+      "lon": 121.009969,
+      "label": "Barangay 159, Pasay City",
+      "category": "residential",
+      "weight": 2.162,
+      "population": 1249
+    },
+    {
+      "lat": 14.5357,
+      "lon": 121.009099,
+      "label": "Barangay 161, Pasay City",
+      "category": "residential",
+      "weight": 2.298,
+      "population": 2893
+    },
+    {
+      "lat": 14.530506,
+      "lon": 121.012058,
+      "label": "Barangay 180, Pasay City",
+      "category": "residential",
+      "weight": 2.203,
+      "population": 1608
+    },
+    {
+      "lat": 14.557739,
+      "lon": 120.991836,
+      "label": "Barangay 16, Pasay City",
+      "category": "residential",
+      "weight": 2.005,
+      "population": 478
+    },
+    {
+      "lat": 14.558528,
+      "lon": 120.991609,
+      "label": "Barangay 14, Pasay City",
+      "category": "residential",
+      "weight": 2.381,
+      "population": 4807
+    },
+    {
+      "lat": 14.543697,
+      "lon": 121.006844,
+      "label": "Barangay 133, Pasay City",
+      "category": "residential",
+      "weight": 2.249,
+      "population": 2140
+    },
+    {
+      "lat": 14.553228,
+      "lon": 120.997794,
+      "label": "Barangay 49, Pasay City",
+      "category": "residential",
+      "weight": 1.982,
+      "population": 415
+    },
+    {
+      "lat": 14.557738,
+      "lon": 120.994241,
+      "label": "Barangay 34, Pasay City",
+      "category": "residential",
+      "weight": 2.16,
+      "population": 1241
+    },
+    {
+      "lat": 14.540885,
+      "lon": 120.996199,
+      "label": "Barangay 73, Pasay City",
+      "category": "residential",
+      "weight": 2.072,
+      "population": 722
+    },
+    {
+      "lat": 14.545345,
+      "lon": 121.005547,
+      "label": "Barangay 124, Pasay City",
+      "category": "residential",
+      "weight": 2.214,
+      "population": 1722
+    },
+    {
+      "lat": 14.540705,
+      "lon": 121.006806,
+      "label": "Barangay 139, Pasay City",
+      "category": "residential",
+      "weight": 2.118,
+      "population": 956
+    },
+    {
+      "lat": 14.55411,
+      "lon": 120.999668,
+      "label": "Barangay 50, Pasay City",
+      "category": "residential",
+      "weight": 2.009,
+      "population": 490
+    },
+    {
+      "lat": 14.537653,
+      "lon": 121.012053,
+      "label": "Barangay 169, Pasay City",
+      "category": "residential",
+      "weight": 2.3,
+      "population": 2919
+    },
+    {
+      "lat": 14.550268,
+      "lon": 120.999334,
+      "label": "Barangay 58, Pasay City",
+      "category": "residential",
+      "weight": 2.194,
+      "population": 1527
+    },
+    {
+      "lat": 14.547211,
+      "lon": 121.005256,
+      "label": "Barangay 121, Pasay City",
+      "category": "residential",
+      "weight": 2.112,
+      "population": 921
+    },
+    {
+      "lat": 14.552545,
+      "lon": 120.993166,
+      "label": "Barangay 24, Pasay City",
+      "category": "residential",
+      "weight": 2.082,
+      "population": 767
+    },
+    {
+      "lat": 14.530606,
+      "lon": 121.010043,
+      "label": "Barangay 182, Pasay City",
+      "category": "residential",
+      "weight": 2.301,
+      "population": 2938
+    },
+    {
+      "lat": 14.545831,
+      "lon": 120.99495,
+      "label": "Barangay 68, Pasay City",
+      "category": "residential",
+      "weight": 2.122,
+      "population": 981
+    },
+    {
+      "lat": 14.545073,
+      "lon": 120.998745,
+      "label": "Barangay 90, Pasay City",
+      "category": "residential",
+      "weight": 2.192,
+      "population": 1506
+    },
+    {
+      "lat": 14.543555,
+      "lon": 121.002284,
+      "label": "Barangay 101, Pasay City",
+      "category": "residential",
+      "weight": 2.03,
+      "population": 558
+    },
+    {
+      "lat": 14.540051,
+      "lon": 121.007769,
+      "label": "Barangay 143, Pasay City",
+      "category": "residential",
+      "weight": 2.092,
+      "population": 817
+    },
+    {
+      "lat": 14.534125,
+      "lon": 121.011807,
+      "label": "Barangay 173, Pasay City",
+      "category": "residential",
+      "weight": 2.212,
+      "population": 1708
+    },
+    {
+      "lat": 14.553703,
+      "lon": 120.993323,
+      "label": "Barangay 23, Pasay City",
+      "category": "residential",
+      "weight": 2.201,
+      "population": 1591
+    },
+    {
+      "lat": 14.511043,
+      "lon": 121.003589,
+      "label": "Barangay 198, Pasay City",
+      "category": "residential",
+      "weight": 2.206,
+      "population": 1645
+    },
+    {
+      "lat": 14.546371,
+      "lon": 120.996172,
+      "label": "Barangay 69, Pasay City",
+      "category": "residential",
+      "weight": 2.154,
+      "population": 1193
+    },
+    {
+      "lat": 14.54368,
+      "lon": 120.996899,
+      "label": "Barangay 72, Pasay City",
+      "category": "residential",
+      "weight": 2.188,
+      "population": 1470
+    },
+    {
+      "lat": 14.545442,
+      "lon": 120.99633,
+      "label": "Barangay 71, Pasay City",
+      "category": "residential",
+      "weight": 2.063,
+      "population": 680
+    },
+    {
+      "lat": 14.545622,
+      "lon": 121.006914,
+      "label": "Barangay 131, Pasay City",
+      "category": "residential",
+      "weight": 2.202,
+      "population": 1605
+    },
+    {
+      "lat": 14.533737,
+      "lon": 121.006357,
+      "label": "Barangay 165, Pasay City",
+      "category": "residential",
+      "weight": 2.414,
+      "population": 5892
+    },
+    {
+      "lat": 14.550404,
+      "lon": 121.00364,
+      "label": "Barangay 65, Pasay City",
+      "category": "residential",
+      "weight": 2.297,
+      "population": 2869
+    },
+    {
+      "lat": 14.540116,
+      "lon": 121.000069,
+      "label": "Barangay 84, Pasay City",
+      "category": "residential",
+      "weight": 2.091,
+      "population": 810
+    },
+    {
+      "lat": 14.545017,
+      "lon": 120.999458,
+      "label": "Barangay 93, Pasay City",
+      "category": "residential",
+      "weight": 2.015,
+      "population": 506
+    },
+    {
+      "lat": 14.553161,
+      "lon": 120.998859,
+      "label": "Barangay 52, Pasay City",
+      "category": "residential",
+      "weight": 2.272,
+      "population": 2461
+    },
+    {
+      "lat": 14.540388,
+      "lon": 121.00242,
+      "label": "Barangay 99, Pasay City",
+      "category": "residential",
+      "weight": 2.136,
+      "population": 1067
+    },
+    {
+      "lat": 14.537345,
+      "lon": 121.008001,
+      "label": "Barangay 158, Pasay City",
+      "category": "residential",
+      "weight": 2.147,
+      "population": 1141
+    },
+    {
+      "lat": 14.529861,
+      "lon": 121.011634,
+      "label": "Barangay 181, Pasay City",
+      "category": "residential",
+      "weight": 2.231,
+      "population": 1918
+    },
+    {
+      "lat": 14.535006,
+      "lon": 121.005124,
+      "label": "Barangay 155, Pasay City",
+      "category": "residential",
+      "weight": 1.983,
+      "population": 418
+    },
+    {
+      "lat": 14.54153,
+      "lon": 120.997511,
+      "label": "Barangay 74, Pasay City",
+      "category": "residential",
+      "weight": 1.988,
+      "population": 429
+    },
+    {
+      "lat": 14.543554,
+      "lon": 121.005522,
+      "label": "Barangay 126, Pasay City",
+      "category": "residential",
+      "weight": 2.09,
+      "population": 805
+    },
+    {
+      "lat": 14.532017,
+      "lon": 121.008569,
+      "label": "Barangay 168, Pasay City",
+      "category": "residential",
+      "weight": 2.025,
+      "population": 539
+    },
+    {
+      "lat": 14.552851,
+      "lon": 121.000079,
+      "label": "Barangay 53, Pasay City",
+      "category": "residential",
+      "weight": 2.097,
+      "population": 840
+    },
+    {
+      "lat": 14.550704,
+      "lon": 121.002092,
+      "label": "Barangay 61, Pasay City",
+      "category": "residential",
+      "weight": 2.312,
+      "population": 3154
+    },
+    {
+      "lat": 14.533817,
+      "lon": 121.00271,
+      "label": "Barangay 148, Pasay City",
+      "category": "residential",
+      "weight": 2.244,
+      "population": 2077
+    },
+    {
+      "lat": 14.539922,
+      "lon": 120.999447,
+      "label": "Barangay 82, Pasay City",
+      "category": "residential",
+      "weight": 2.043,
+      "population": 601
+    },
+    {
+      "lat": 14.537044,
+      "lon": 121.012153,
+      "label": "Barangay 170, Pasay City",
+      "category": "residential",
+      "weight": 2.105,
+      "population": 880
+    },
+    {
+      "lat": 14.544827,
+      "lon": 121.002049,
+      "label": "Barangay 104, Pasay City",
+      "category": "residential",
+      "weight": 2.169,
+      "population": 1306
+    },
+    {
+      "lat": 14.535018,
+      "lon": 121.011904,
+      "label": "Barangay 172, Pasay City",
+      "category": "residential",
+      "weight": 2.403,
+      "population": 5502
+    },
+    {
+      "lat": 14.557975,
+      "lon": 120.998662,
+      "label": "Barangay 45, Pasay City",
+      "category": "residential",
+      "weight": 2.149,
+      "population": 1157
+    },
+    {
+      "lat": 14.545026,
+      "lon": 121.003863,
+      "label": "Barangay 103, Pasay City",
+      "category": "residential",
+      "weight": 2.121,
+      "population": 973
+    },
+    {
+      "lat": 14.554377,
+      "lon": 120.990717,
+      "label": "Barangay 7, Pasay City",
+      "category": "residential",
+      "weight": 2.204,
+      "population": 1617
+    },
+    {
+      "lat": 14.536394,
+      "lon": 121.010403,
+      "label": "Barangay 166, Pasay City",
+      "category": "residential",
+      "weight": 2.159,
+      "population": 1228
+    },
+    {
+      "lat": 14.548413,
+      "lon": 121.00491,
+      "label": "Barangay 120, Pasay City",
+      "category": "residential",
+      "weight": 1.959,
+      "population": 359
+    },
+    {
+      "lat": 14.556125,
+      "lon": 120.989984,
+      "label": "Barangay 4, Pasay City",
+      "category": "residential",
+      "weight": 2.253,
+      "population": 2195
+    },
+    {
+      "lat": 14.555426,
+      "lon": 120.992207,
+      "label": "Barangay 20, Pasay City",
+      "category": "residential",
+      "weight": 2.105,
+      "population": 880
+    },
+    {
+      "lat": 14.534502,
+      "lon": 120.997715,
+      "label": "Barangay 78, Pasay City",
+      "category": "residential",
+      "weight": 1.801,
+      "population": 136
+    },
+    {
+      "lat": 14.533517,
+      "lon": 121.011431,
+      "label": "Barangay 174, Pasay City",
+      "category": "residential",
+      "weight": 2.213,
+      "population": 1710
+    },
+    {
+      "lat": 14.55555,
+      "lon": 120.990343,
+      "label": "Barangay 5, Pasay City",
+      "category": "residential",
+      "weight": 2.295,
+      "population": 2837
+    },
+    {
+      "lat": 14.53256,
+      "lon": 121.012155,
+      "label": "Barangay 176, Pasay City",
+      "category": "residential",
+      "weight": 2.192,
+      "population": 1503
+    },
+    {
+      "lat": 14.539854,
+      "lon": 120.998675,
+      "label": "Barangay 81, Pasay City",
+      "category": "residential",
+      "weight": 2.273,
+      "population": 2479
+    },
+    {
+      "lat": 14.532427,
+      "lon": 121.000798,
+      "label": "Barangay 189, Pasay City",
+      "category": "residential",
+      "weight": 2.326,
+      "population": 3437
+    },
+    {
+      "lat": 14.540053,
+      "lon": 121.006504,
+      "label": "Barangay 140, Pasay City",
+      "category": "residential",
+      "weight": 2.025,
+      "population": 539
+    },
+    {
+      "lat": 14.550564,
+      "lon": 120.994727,
+      "label": "Barangay 29, Pasay City",
+      "category": "residential",
+      "weight": 2.205,
+      "population": 1634
+    },
+    {
+      "lat": 14.548863,
+      "lon": 121.00628,
+      "label": "Barangay 127, Pasay City",
+      "category": "residential",
+      "weight": 2.218,
+      "population": 1770
+    },
+    {
+      "lat": 14.536148,
+      "lon": 120.997517,
+      "label": "Barangay 77, Pasay City",
+      "category": "residential",
+      "weight": 2.216,
+      "population": 1750
+    },
+    {
+      "lat": 14.537416,
+      "lon": 121.006112,
+      "label": "Barangay 152, Pasay City",
+      "category": "residential",
+      "weight": 2.194,
+      "population": 1521
+    },
+    {
+      "lat": 14.55018,
+      "lon": 120.996771,
+      "label": "Barangay 39, Pasay City",
+      "category": "residential",
+      "weight": 2.158,
+      "population": 1224
+    },
+    {
+      "lat": 14.539094,
+      "lon": 121.004729,
+      "label": "Barangay 119, Pasay City",
+      "category": "residential",
+      "weight": 2.211,
+      "population": 1695
+    },
+    {
+      "lat": 14.554646,
+      "lon": 120.99607,
+      "label": "Barangay 37, Pasay City",
+      "category": "residential",
+      "weight": 2.199,
+      "population": 1568
+    },
+    {
+      "lat": 14.552851,
+      "lon": 120.990976,
+      "label": "Barangay 9, Pasay City",
+      "category": "residential",
+      "weight": 1.908,
+      "population": 263
+    },
+    {
+      "lat": 14.550167,
+      "lon": 121.0023,
+      "label": "Barangay 63, Pasay City",
+      "category": "residential",
+      "weight": 2.055,
+      "population": 648
+    },
+    {
+      "lat": 14.54596,
+      "lon": 121.003493,
+      "label": "Barangay 110, Pasay City",
+      "category": "residential",
+      "weight": 2.258,
+      "population": 2260
+    },
+    {
+      "lat": 14.538598,
+      "lon": 121.002495,
+      "label": "Barangay 98, Pasay City",
+      "category": "residential",
+      "weight": 2.181,
+      "population": 1411
+    },
+    {
+      "lat": 14.546558,
+      "lon": 121.005975,
+      "label": "Barangay 123, Pasay City",
+      "category": "residential",
+      "weight": 2.157,
+      "population": 1217
+    },
+    {
+      "lat": 14.536366,
+      "lon": 121.005055,
+      "label": "Barangay 153, Pasay City",
+      "category": "residential",
+      "weight": 2.091,
+      "population": 809
+    },
+    {
+      "lat": 14.541391,
+      "lon": 121.00706,
+      "label": "Barangay 138, Pasay City",
+      "category": "residential",
+      "weight": 2.142,
+      "population": 1110
+    },
+    {
+      "lat": 14.560186,
+      "lon": 120.998703,
+      "label": "Barangay 43, Pasay City",
+      "category": "residential",
+      "weight": 2.289,
+      "population": 2734
+    },
+    {
+      "lat": 14.556683,
+      "lon": 120.991809,
+      "label": "Barangay 18, Pasay City",
+      "category": "residential",
+      "weight": 2.124,
+      "population": 991
+    },
+    {
+      "lat": 14.537111,
+      "lon": 121.009607,
+      "label": "Barangay 160, Pasay City",
+      "category": "residential",
+      "weight": 2.141,
+      "population": 1101
+    },
+    {
+      "lat": 14.53083,
+      "lon": 121.00601,
+      "label": "Barangay 178, Pasay City",
+      "category": "residential",
+      "weight": 2.37,
+      "population": 4496
+    },
+    {
+      "lat": 14.557031,
+      "lon": 120.989866,
+      "label": "Barangay 3, Pasay City",
+      "category": "residential",
+      "weight": 2.093,
+      "population": 822
+    },
+    {
+      "lat": 14.554952,
+      "lon": 120.990367,
+      "label": "Barangay 6, Pasay City",
+      "category": "residential",
+      "weight": 2.041,
+      "population": 595
+    },
+    {
+      "lat": 14.549502,
+      "lon": 120.994971,
+      "label": "Barangay 30, Pasay City",
+      "category": "residential",
+      "weight": 2.124,
+      "population": 993
+    },
+    {
+      "lat": 14.545651,
+      "lon": 121.001975,
+      "label": "Barangay 105, Pasay City",
+      "category": "residential",
+      "weight": 2.035,
+      "population": 574
+    },
+    {
+      "lat": 14.544359,
+      "lon": 120.99776,
+      "label": "Barangay 88, Pasay City",
+      "category": "residential",
+      "weight": 2.116,
+      "population": 942
+    },
+    {
+      "lat": 14.540301,
+      "lon": 121.005419,
+      "label": "Barangay 117, Pasay City",
+      "category": "residential",
+      "weight": 2.111,
+      "population": 916
+    },
+    {
+      "lat": 14.531882,
+      "lon": 121.001968,
+      "label": "Barangay 188, Pasay City",
+      "category": "residential",
+      "weight": 2.236,
+      "population": 1975
+    },
+    {
+      "lat": 14.5521,
+      "lon": 120.996684,
+      "label": "Barangay 38, Pasay City",
+      "category": "residential",
+      "weight": 2.236,
+      "population": 1979
+    },
+    {
+      "lat": 14.553652,
+      "lon": 121.00052,
+      "label": "Barangay 51, Pasay City",
+      "category": "residential",
+      "weight": 2.251,
+      "population": 2168
+    },
+    {
+      "lat": 14.543379,
+      "lon": 121.003833,
+      "label": "Barangay 112, Pasay City",
+      "category": "residential",
+      "weight": 2.057,
+      "population": 659
+    },
+    {
+      "lat": 14.533302,
+      "lon": 121.000909,
+      "label": "Barangay 187, Pasay City",
+      "category": "residential",
+      "weight": 2.397,
+      "population": 5321
+    },
+    {
+      "lat": 14.547528,
+      "lon": 121.003488,
+      "label": "Barangay 108, Pasay City",
+      "category": "residential",
+      "weight": 2.246,
+      "population": 2094
+    },
+    {
+      "lat": 14.545119,
+      "lon": 121.008239,
+      "label": "Barangay 134, Pasay City",
+      "category": "residential",
+      "weight": 2.227,
+      "population": 1867
+    },
+    {
+      "lat": 14.543582,
+      "lon": 121.00854,
+      "label": "Barangay 135, Pasay City",
+      "category": "residential",
+      "weight": 2.267,
+      "population": 2391
+    },
+    {
+      "lat": 14.543229,
+      "lon": 120.999163,
+      "label": "Barangay 87, Pasay City",
+      "category": "residential",
+      "weight": 2.076,
+      "population": 740
+    },
+    {
+      "lat": 14.538422,
+      "lon": 121.005809,
+      "label": "Barangay 142, Pasay City",
+      "category": "residential",
+      "weight": 1.967,
+      "population": 377
+    },
+    {
+      "lat": 14.545542,
+      "lon": 121.00009,
+      "label": "Barangay 94, Pasay City",
+      "category": "residential",
+      "weight": 2.269,
+      "population": 2418
+    },
+    {
+      "lat": 14.535965,
+      "lon": 121.006313,
+      "label": "Barangay 157, Pasay City",
+      "category": "residential",
+      "weight": 2.276,
+      "population": 2519
+    },
+    {
+      "lat": 14.536286,
+      "lon": 121.00112,
+      "label": "Barangay 146, Pasay City",
+      "category": "residential",
+      "weight": 2.124,
+      "population": 992
+    },
+    {
+      "lat": 14.559194,
+      "lon": 120.991944,
+      "label": "Barangay 15, Pasay City",
+      "category": "residential",
+      "weight": 2.267,
+      "population": 2393
+    },
+    {
+      "lat": 14.546942,
+      "lon": 120.988857,
+      "label": "Barangay 76, Pasay City",
+      "category": "residential",
+      "weight": 2.654,
+      "population": 25631
+    },
+    {
+      "lat": 14.535598,
+      "lon": 121.004528,
+      "label": "Barangay 154, Pasay City",
+      "category": "residential",
+      "weight": 2.136,
+      "population": 1065
+    },
+    {
+      "lat": 14.548273,
+      "lon": 120.997236,
+      "label": "Barangay 40, Pasay City",
+      "category": "residential",
+      "weight": 2.26,
+      "population": 2291
+    },
+    {
+      "lat": 14.560247,
+      "lon": 120.996712,
+      "label": "Barangay 41, Pasay City",
+      "category": "residential",
+      "weight": 2.192,
+      "population": 1502
+    },
+    {
+      "lat": 14.552118,
+      "lon": 120.994489,
+      "label": "Barangay 28, Pasay City",
+      "category": "residential",
+      "weight": 2.137,
+      "population": 1077
+    },
+    {
+      "lat": 14.551746,
+      "lon": 121.001986,
+      "label": "Barangay 57, Pasay City",
+      "category": "residential",
+      "weight": 2.115,
+      "population": 938
+    },
+    {
+      "lat": 14.551292,
+      "lon": 120.998946,
+      "label": "Barangay 55, Pasay City",
+      "category": "residential",
+      "weight": 2.107,
+      "population": 896
+    },
+    {
+      "lat": 14.556723,
+      "lon": 120.996064,
+      "label": "Barangay 36, Pasay City",
+      "category": "residential",
+      "weight": 2.405,
+      "population": 5575
+    },
+    {
+      "lat": 14.548626,
+      "lon": 120.992535,
+      "label": "Barangay 13, Pasay City",
+      "category": "residential",
+      "weight": 2.301,
+      "population": 2949
+    },
+    {
+      "lat": 14.544764,
+      "lon": 121.000976,
+      "label": "Barangay 96, Pasay City",
+      "category": "residential",
+      "weight": 2.115,
+      "population": 941
+    },
+    {
+      "lat": 14.546223,
+      "lon": 121.001858,
+      "label": "Barangay 106, Pasay City",
+      "category": "residential",
+      "weight": 2.155,
+      "population": 1199
+    },
+    {
+      "lat": 14.552089,
+      "lon": 120.991219,
+      "label": "Barangay 10, Pasay City",
+      "category": "residential",
+      "weight": 2.183,
+      "population": 1427
+    },
+    {
+      "lat": 14.539366,
+      "lon": 121.00606,
+      "label": "Barangay 141, Pasay City",
+      "category": "residential",
+      "weight": 2.004,
+      "population": 473
+    },
+    {
+      "lat": 14.513507,
+      "lon": 121.002304,
+      "label": "Barangay 193, Pasay City",
+      "category": "residential",
+      "weight": 2.457,
+      "population": 7654
+    },
+    {
+      "lat": 14.548351,
+      "lon": 120.999677,
+      "label": "Barangay 59, Pasay City",
+      "category": "residential",
+      "weight": 2.193,
+      "population": 1514
+    },
+    {
+      "lat": 14.530746,
+      "lon": 121.001518,
+      "label": "Barangay 190, Pasay City",
+      "category": "residential",
+      "weight": 2.368,
+      "population": 4445
+    },
+    {
+      "lat": 14.556934,
+      "lon": 120.999584,
+      "label": "Barangay 46, Pasay City",
+      "category": "residential",
+      "weight": 2.413,
+      "population": 5864
+    },
+    {
+      "lat": 14.613595,
+      "lon": 121.098971,
+      "label": "Dela Paz, Pasig",
+      "category": "residential",
+      "weight": 2.617,
+      "population": 20484
+    },
+    {
+      "lat": 14.558513,
+      "lon": 121.070743,
+      "label": "Santa Rosa, Pasig",
+      "category": "residential",
+      "weight": 2.132,
+      "population": 1044
+    },
+    {
+      "lat": 14.566716,
+      "lon": 121.089204,
+      "label": "San Miguel, Pasig",
+      "category": "residential",
+      "weight": 2.744,
+      "population": 44629
+    },
+    {
+      "lat": 14.555552,
+      "lon": 121.070337,
+      "label": "Buting, Pasig",
+      "category": "residential",
+      "weight": 2.511,
+      "population": 10698
+    },
+    {
+      "lat": 14.583088,
+      "lon": 121.074343,
+      "label": "Ugong, Pasig",
+      "category": "residential",
+      "weight": 2.688,
+      "population": 31627
+    },
+    {
+      "lat": 14.563381,
+      "lon": 121.075533,
+      "label": "Kapasigan, Pasig",
+      "category": "residential",
+      "weight": 2.386,
+      "population": 4952
+    },
+    {
+      "lat": 14.558458,
+      "lon": 121.079372,
+      "label": "Malinao, Pasig",
+      "category": "residential",
+      "weight": 2.399,
+      "population": 5370
+    },
+    {
+      "lat": 14.553244,
+      "lon": 121.07493,
+      "label": "San Joaquin, Pasig",
+      "category": "residential",
+      "weight": 2.557,
+      "population": 14211
+    },
+    {
+      "lat": 14.571876,
+      "lon": 121.060099,
+      "label": "Kapitolyo, Pasig",
+      "category": "residential",
+      "weight": 2.504,
+      "population": 10211
+    },
+    {
+      "lat": 14.565877,
+      "lon": 121.069988,
+      "label": "Bagong Ilog, Pasig",
+      "category": "residential",
+      "weight": 2.628,
+      "population": 21909
+    },
+    {
+      "lat": 14.557352,
+      "lon": 121.073322,
+      "label": "Sumilang, Pasig",
+      "category": "residential",
+      "weight": 2.37,
+      "population": 4499
+    },
+    {
+      "lat": 14.555873,
+      "lon": 121.080084,
+      "label": "Bambang, Pasig",
+      "category": "residential",
+      "weight": 2.62,
+      "population": 20908
+    },
+    {
+      "lat": 14.560395,
+      "lon": 121.074725,
+      "label": "San Jose, Pasig",
+      "category": "residential",
+      "weight": 2.227,
+      "population": 1870
+    },
+    {
+      "lat": 14.60179,
+      "lon": 121.095992,
+      "label": "Manggahan, Pasig",
+      "category": "residential",
+      "weight": 2.86,
+      "population": 90884
+    },
+    {
+      "lat": 14.550932,
+      "lon": 121.087277,
+      "label": "Kalawaan, Pasig",
+      "category": "residential",
+      "weight": 2.698,
+      "population": 33677
+    },
+    {
+      "lat": 14.574762,
+      "lon": 121.065528,
+      "label": "Oranbo, Pasig",
+      "category": "residential",
+      "weight": 2.323,
+      "population": 3374
+    },
+    {
+      "lat": 14.561881,
+      "lon": 121.086388,
+      "label": "Palatiw, Pasig",
+      "category": "residential",
+      "weight": 2.669,
+      "population": 28185
+    },
+    {
+      "lat": 14.563085,
+      "lon": 121.081149,
+      "label": "Santo Tomas, Pasig",
+      "category": "residential",
+      "weight": 2.555,
+      "population": 13989
+    },
+    {
+      "lat": 14.584749,
+      "lon": 121.102034,
+      "label": "Santa Lucia, Pasig",
+      "category": "residential",
+      "weight": 2.746,
+      "population": 45116
+    },
+    {
+      "lat": 14.616073,
+      "lon": 121.086623,
+      "label": "Santolan, Pasig",
+      "category": "residential",
+      "weight": 2.796,
+      "population": 61308
+    },
+    {
+      "lat": 14.591218,
+      "lon": 121.097384,
+      "label": "Rosario, Pasig",
+      "category": "residential",
+      "weight": 2.839,
+      "population": 80002
+    },
+    {
+      "lat": 14.551301,
+      "lon": 121.095667,
+      "label": "Pinagbuhatan, Pasig",
+      "category": "residential",
+      "weight": 2.965,
+      "population": 173576
+    },
+    {
+      "lat": 14.565349,
+      "lon": 121.079011,
+      "label": "Sagad, Pasig",
+      "category": "residential",
+      "weight": 2.426,
+      "population": 6357
+    },
+    {
+      "lat": 14.558474,
+      "lon": 121.075119,
+      "label": "Bagong Katipunan, Pasig",
+      "category": "residential",
+      "weight": 2.116,
+      "population": 945
+    },
+    {
+      "lat": 14.566876,
+      "lon": 121.059546,
+      "label": "Pineda, Pasig",
+      "category": "residential",
+      "weight": 2.621,
+      "population": 20986
+    },
+    {
+      "lat": 14.561698,
+      "lon": 121.079963,
+      "label": "San Nicolas, Pasig",
+      "category": "residential",
+      "weight": 2.297,
+      "population": 2869
+    },
+    {
+      "lat": 14.582568,
+      "lon": 121.060875,
+      "label": "San Antonio, Pasig",
+      "category": "residential",
+      "weight": 2.565,
+      "population": 14904
+    },
+    {
+      "lat": 14.569743,
+      "lon": 121.079797,
+      "label": "Caniogan, Pasig",
+      "category": "residential",
+      "weight": 2.671,
+      "population": 28576
+    },
+    {
+      "lat": 14.576962,
+      "lon": 121.091212,
+      "label": "Maybunga, Pasig",
+      "category": "residential",
+      "weight": 2.763,
+      "population": 50069
+    },
+    {
+      "lat": 14.648423,
+      "lon": 121.031294,
+      "label": "Phil-Am, Quezon City",
+      "category": "residential",
+      "weight": 2.281,
+      "population": 2596
+    },
+    {
+      "lat": 14.655051,
+      "lon": 121.009687,
+      "label": "Apolonio Samson, Quezon City",
+      "category": "residential",
+      "weight": 2.7,
+      "population": 34163
+    },
+    {
+      "lat": 14.718709,
+      "lon": 121.04611,
+      "label": "Santa Monica, Quezon City",
+      "category": "residential",
+      "weight": 2.769,
+      "population": 52203
+    },
+    {
+      "lat": 14.711349,
+      "lon": 121.101172,
+      "label": "Payatas, Quezon City",
+      "category": "residential",
+      "weight": 2.932,
+      "population": 141998
+    },
+    {
+      "lat": 14.626641,
+      "lon": 121.073679,
+      "label": "Escopa III, Quezon City",
+      "category": "residential",
+      "weight": 2.471,
+      "population": 8359
+    },
+    {
+      "lat": 14.646181,
+      "lon": 121.002126,
+      "label": "Damar, Quezon City",
+      "category": "residential",
+      "weight": 2.216,
+      "population": 1750
+    },
+    {
+      "lat": 14.637549,
+      "lon": 121.048412,
+      "label": "Pinyahan, Quezon City",
+      "category": "residential",
+      "weight": 2.631,
+      "population": 22335
+    },
+    {
+      "lat": 14.634931,
+      "lon": 121.016505,
+      "label": "Mariblo, Quezon City",
+      "category": "residential",
+      "weight": 2.335,
+      "population": 3630
+    },
+    {
+      "lat": 14.620167,
+      "lon": 121.069335,
+      "label": "Milagrosa, Quezon City",
+      "category": "residential",
+      "weight": 2.44,
+      "population": 6923
+    },
+    {
+      "lat": 14.671101,
+      "lon": 121.080225,
+      "label": "Matandang Balara, Quezon City",
+      "category": "residential",
+      "weight": 2.816,
+      "population": 69667
+    },
+    {
+      "lat": 14.625414,
+      "lon": 121.074615,
+      "label": "Escopa IV, Quezon City",
+      "category": "residential",
+      "weight": 2.231,
+      "population": 1911
+    },
+    {
+      "lat": 14.638296,
+      "lon": 121.059914,
+      "label": "Sikatuna Village, Quezon City",
+      "category": "residential",
+      "weight": 2.426,
+      "population": 6322
+    },
+    {
+      "lat": 14.711472,
+      "lon": 121.061408,
+      "label": "North Fairview, Quezon City",
+      "category": "residential",
+      "weight": 2.752,
+      "population": 47019
+    },
+    {
+      "lat": 14.627,
+      "lon": 121.052215,
+      "label": "E. Rodriguez, Quezon City",
+      "category": "residential",
+      "weight": 2.607,
+      "population": 19291
+    },
+    {
+      "lat": 14.633151,
+      "lon": 121.02512,
+      "label": "Paligsahan, Quezon City",
+      "category": "residential",
+      "weight": 2.407,
+      "population": 5627
+    },
+    {
+      "lat": 14.624252,
+      "lon": 121.074428,
+      "label": "Escopa II, Quezon City",
+      "category": "residential",
+      "weight": 2.215,
+      "population": 1736
+    },
+    {
+      "lat": 14.656143,
+      "lon": 121.017766,
+      "label": "Katipunan, Quezon City",
+      "category": "residential",
+      "weight": 2.513,
+      "population": 10837
+    },
+    {
+      "lat": 14.709662,
+      "lon": 121.114455,
+      "label": "Bagong Silangan, Quezon City",
+      "category": "residential",
+      "weight": 2.896,
+      "population": 113572
+    },
+    {
+      "lat": 14.635773,
+      "lon": 121.073301,
+      "label": "Loyola Heights, Quezon City",
+      "category": "residential",
+      "weight": 2.627,
+      "population": 21768
+    },
+    {
+      "lat": 14.681617,
+      "lon": 121.056335,
+      "label": "Pasong Tamo, Quezon City",
+      "category": "residential",
+      "weight": 2.896,
+      "population": 113319
+    },
+    {
+      "lat": 14.624642,
+      "lon": 121.073533,
+      "label": "Escopa I, Quezon City",
+      "category": "residential",
+      "weight": 2.259,
+      "population": 2268
+    },
+    {
+      "lat": 14.635961,
+      "lon": 121.056033,
+      "label": "Malaya, Quezon City",
+      "category": "residential",
+      "weight": 2.308,
+      "population": 3067
+    },
+    {
+      "lat": 14.619641,
+      "lon": 121.000845,
+      "label": "Santa Teresita, Quezon City",
+      "category": "residential",
+      "weight": 2.595,
+      "population": 17838
+    },
+    {
+      "lat": 14.718169,
+      "lon": 121.024926,
+      "label": "Nagkaisang Nayon, Quezon City",
+      "category": "residential",
+      "weight": 2.776,
+      "population": 54477
+    },
+    {
+      "lat": 14.597744,
+      "lon": 121.07355,
+      "label": "Ugong Norte, Quezon City",
+      "category": "residential",
+      "weight": 2.432,
+      "population": 6580
+    },
+    {
+      "lat": 14.62609,
+      "lon": 121.044438,
+      "label": "Pinagkaisahan, Quezon City",
+      "category": "residential",
+      "weight": 2.414,
+      "population": 5903
+    },
+    {
+      "lat": 14.611461,
+      "lon": 121.050629,
+      "label": "Bagong Lipunan Ng Crame, Quezon City",
+      "category": "residential",
+      "weight": 2.566,
+      "population": 14944
+    },
+    {
+      "lat": 14.611732,
+      "lon": 121.037297,
+      "label": "Valencia, Quezon City",
+      "category": "residential",
+      "weight": 2.561,
+      "population": 14525
+    },
+    {
+      "lat": 14.685077,
+      "lon": 121.024588,
+      "label": "Talipapa, Quezon City",
+      "category": "residential",
+      "weight": 2.723,
+      "population": 39244
+    },
+    {
+      "lat": 14.643261,
+      "lon": 121.01574,
+      "label": "Del Monte, Quezon City",
+      "category": "residential",
+      "weight": 2.513,
+      "population": 10819
+    },
+    {
+      "lat": 14.620238,
+      "lon": 121.064823,
+      "label": "Dioquino Zobel, Quezon City",
+      "category": "residential",
+      "weight": 2.227,
+      "population": 1868
+    },
+    {
+      "lat": 14.74097,
+      "lon": 121.092858,
+      "label": "Pasong Putik Proper, Quezon City",
+      "category": "residential",
+      "weight": 2.73,
+      "population": 40919
+    },
+    {
+      "lat": 14.656265,
+      "lon": 121.041784,
+      "label": "Project 6, Quezon City",
+      "category": "residential",
+      "weight": 2.538,
+      "population": 12595
+    },
+    {
+      "lat": 14.627545,
+      "lon": 120.994826,
+      "label": "Salvacion, Quezon City",
+      "category": "residential",
+      "weight": 2.439,
+      "population": 6861
+    },
+    {
+      "lat": 14.675113,
+      "lon": 121.020416,
+      "label": "Sangandaan, Quezon City",
+      "category": "residential",
+      "weight": 2.635,
+      "population": 22847
+    },
+    {
+      "lat": 14.609169,
+      "lon": 121.015553,
+      "label": "Santol, Quezon City",
+      "category": "residential",
+      "weight": 2.432,
+      "population": 6590
+    },
+    {
+      "lat": 14.652062,
+      "lon": 121.026613,
+      "label": "Bungad, Quezon City",
+      "category": "residential",
+      "weight": 2.46,
+      "population": 7791
+    },
+    {
+      "lat": 14.632984,
+      "lon": 121.031873,
+      "label": "Laging Handa, Quezon City",
+      "category": "residential",
+      "weight": 2.386,
+      "population": 4963
+    },
+    {
+      "lat": 14.63207,
+      "lon": 121.064754,
+      "label": "Claro, Quezon City",
+      "category": "residential",
+      "weight": 2.351,
+      "population": 3996
+    },
+    {
+      "lat": 14.605771,
+      "lon": 121.073107,
+      "label": "White Plains, Quezon City",
+      "category": "residential",
+      "weight": 2.36,
+      "population": 4219
+    },
+    {
+      "lat": 14.611265,
+      "lon": 121.01145,
+      "label": "Santo Niño, Quezon City",
+      "category": "residential",
+      "weight": 2.457,
+      "population": 7646
+    },
+    {
+      "lat": 14.652491,
+      "lon": 121.056507,
+      "label": "San Vicente, Quezon City",
+      "category": "residential",
+      "weight": 2.45,
+      "population": 7362
+    },
+    {
+      "lat": 14.638881,
+      "lon": 121.064313,
+      "label": "Botocan, Quezon City",
+      "category": "residential",
+      "weight": 2.451,
+      "population": 7406
+    },
+    {
+      "lat": 14.623679,
+      "lon": 120.996771,
+      "label": "San Isidro Labrador, Quezon City",
+      "category": "residential",
+      "weight": 2.428,
+      "population": 6419
+    },
+    {
+      "lat": 14.643145,
+      "lon": 121.031064,
+      "label": "West Triangle, Quezon City",
+      "category": "residential",
+      "weight": 2.274,
+      "population": 2486
+    },
+    {
+      "lat": 14.697179,
+      "lon": 121.032163,
+      "label": "Bagbag, Quezon City",
+      "category": "residential",
+      "weight": 2.808,
+      "population": 66268
+    },
+    {
+      "lat": 14.652718,
+      "lon": 121.064225,
+      "label": "U.P. Campus, Quezon City",
+      "category": "residential",
+      "weight": 2.759,
+      "population": 48951
+    },
+    {
+      "lat": 14.622874,
+      "lon": 121.014229,
+      "label": "Tatalon, Quezon City",
+      "category": "residential",
+      "weight": 2.787,
+      "population": 58286
+    },
+    {
+      "lat": 14.631926,
+      "lon": 121.068418,
+      "label": "Amihan, Quezon City",
+      "category": "residential",
+      "weight": 2.358,
+      "population": 4174
+    },
+    {
+      "lat": 14.619291,
+      "lon": 121.006802,
+      "label": "Doña Josefa, Quezon City",
+      "category": "residential",
+      "weight": 2.254,
+      "population": 2198
+    },
+    {
+      "lat": 14.639783,
+      "lon": 120.99394,
+      "label": "San Jose, Quezon City",
+      "category": "residential",
+      "weight": 2.417,
+      "population": 6004
+    },
+    {
+      "lat": 14.711897,
+      "lon": 121.041711,
+      "label": "Gulod, Quezon City",
+      "category": "residential",
+      "weight": 2.802,
+      "population": 63651
+    },
+    {
+      "lat": 14.615933,
+      "lon": 121.005284,
+      "label": "Don Manuel, Quezon City",
+      "category": "residential",
+      "weight": 2.269,
+      "population": 2417
+    },
+    {
+      "lat": 14.633218,
+      "lon": 120.99701,
+      "label": "Maharlika, Quezon City",
+      "category": "residential",
+      "weight": 2.394,
+      "population": 5211
+    },
+    {
+      "lat": 14.663701,
+      "lon": 121.00375,
+      "label": "Balong Bato, Quezon City",
+      "category": "residential",
+      "weight": 2.447,
+      "population": 7205
+    },
+    {
+      "lat": 14.648689,
+      "lon": 121.056601,
+      "label": "U.P. Village, Quezon City",
+      "category": "residential",
+      "weight": 2.318,
+      "population": 3257
+    },
+    {
+      "lat": 14.618278,
+      "lon": 121.03395,
+      "label": "Mariana, Quezon City",
+      "category": "residential",
+      "weight": 2.532,
+      "population": 12144
+    },
+    {
+      "lat": 14.641921,
+      "lon": 121.001328,
+      "label": "Manresa, Quezon City",
+      "category": "residential",
+      "weight": 2.627,
+      "population": 21729
+    },
+    {
+      "lat": 14.647121,
+      "lon": 120.997584,
+      "label": "Pag-ibig Sa Nayon, Quezon City",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6279
+    },
+    {
+      "lat": 14.612659,
+      "lon": 121.043224,
+      "label": "Horseshoe, Quezon City",
+      "category": "residential",
+      "weight": 2.309,
+      "population": 3095
+    },
+    {
+      "lat": 14.633607,
+      "lon": 120.99376,
+      "label": "N.S. Amoranto, Quezon City",
+      "category": "residential",
+      "weight": 2.419,
+      "population": 6061
+    },
+    {
+      "lat": 14.686723,
+      "lon": 121.078818,
+      "label": "Holy Spirit, Quezon City",
+      "category": "residential",
+      "weight": 2.896,
+      "population": 113614
+    },
+    {
+      "lat": 14.628066,
+      "lon": 121.030705,
+      "label": "Obrero, Quezon City",
+      "category": "residential",
+      "weight": 2.494,
+      "population": 9639
+    },
+    {
+      "lat": 14.682771,
+      "lon": 121.040954,
+      "label": "Tandang Sora, Quezon City",
+      "category": "residential",
+      "weight": 2.851,
+      "population": 86005
+    },
+    {
+      "lat": 14.61595,
+      "lon": 121.076853,
+      "label": "Libis, Quezon City",
+      "category": "residential",
+      "weight": 2.366,
+      "population": 4386
+    },
+    {
+      "lat": 14.634846,
+      "lon": 121.019846,
+      "label": "Santa Cruz, Quezon City",
+      "category": "residential",
+      "weight": 2.353,
+      "population": 4061
+    },
+    {
+      "lat": 14.662209,
+      "lon": 121.025564,
+      "label": "Alicia, Quezon City",
+      "category": "residential",
+      "weight": 2.425,
+      "population": 6298
+    },
+    {
+      "lat": 14.651429,
+      "lon": 121.017616,
+      "label": "San Antonio, Quezon City",
+      "category": "residential",
+      "weight": 2.635,
+      "population": 22880
+    },
+    {
+      "lat": 14.643514,
+      "lon": 121.023824,
+      "label": "Paltok, Quezon City",
+      "category": "residential",
+      "weight": 2.602,
+      "population": 18657
+    },
+    {
+      "lat": 14.707867,
+      "lon": 121.030436,
+      "label": "San Bartolome, Quezon City",
+      "category": "residential",
+      "weight": 2.767,
+      "population": 51472
+    },
+    {
+      "lat": 14.629977,
+      "lon": 121.060348,
+      "label": "Quirino 2-A, Quezon City",
+      "category": "residential",
+      "weight": 2.379,
+      "population": 4751
+    },
+    {
+      "lat": 14.632521,
+      "lon": 121.062088,
+      "label": "Quirino 2-B, Quezon City",
+      "category": "residential",
+      "weight": 2.359,
+      "population": 4212
+    },
+    {
+      "lat": 14.634991,
+      "lon": 121.062832,
+      "label": "Quirino 2-C, Quezon City",
+      "category": "residential",
+      "weight": 2.32,
+      "population": 3312
+    },
+    {
+      "lat": 14.622566,
+      "lon": 121.045395,
+      "label": "Immaculate Concepcion, Quezon City",
+      "category": "residential",
+      "weight": 2.476,
+      "population": 8633
+    },
+    {
+      "lat": 14.628683,
+      "lon": 121.041557,
+      "label": "Kamuning, Quezon City",
+      "category": "residential",
+      "weight": 2.537,
+      "population": 12496
+    },
+    {
+      "lat": 14.631253,
+      "lon": 121.039778,
+      "label": "Sacred Heart, Quezon City",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6261
+    },
+    {
+      "lat": 14.641804,
+      "lon": 121.062297,
+      "label": "Krus Na Ligas, Quezon City",
+      "category": "residential",
+      "weight": 2.628,
+      "population": 21898
+    },
+    {
+      "lat": 14.627847,
+      "lon": 121.059304,
+      "label": "Silangan, Quezon City",
+      "category": "residential",
+      "weight": 2.388,
+      "population": 5011
+    },
+    {
+      "lat": 14.625559,
+      "lon": 121.071255,
+      "label": "Marilag, Quezon City",
+      "category": "residential",
+      "weight": 2.595,
+      "population": 17891
+    },
+    {
+      "lat": 14.659412,
+      "lon": 121.023602,
+      "label": "Ramon Magsaysay, Quezon City",
+      "category": "residential",
+      "weight": 2.583,
+      "population": 16641
+    },
+    {
+      "lat": 14.625314,
+      "lon": 121.032928,
+      "label": "Kristong Hari, Quezon City",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6260
+    },
+    {
+      "lat": 14.62206,
+      "lon": 121.064257,
+      "label": "Tagumpay, Quezon City",
+      "category": "residential",
+      "weight": 2.318,
+      "population": 3267
+    },
+    {
+      "lat": 14.65908,
+      "lon": 121.028756,
+      "label": "Santo Cristo, Quezon City",
+      "category": "residential",
+      "weight": 2.684,
+      "population": 30809
+    },
+    {
+      "lat": 14.615963,
+      "lon": 121.043796,
+      "label": "Kaunlaran, Quezon City",
+      "category": "residential",
+      "weight": 2.562,
+      "population": 14602
+    },
+    {
+      "lat": 14.685919,
+      "lon": 121.096158,
+      "label": "Batasan Hills, Quezon City",
+      "category": "residential",
+      "weight": 2.961,
+      "population": 168770
+    },
+    {
+      "lat": 14.699569,
+      "lon": 121.08514,
+      "label": "Commonwealth, Quezon City",
+      "category": "residential",
+      "weight": 3.0,
+      "population": 215035
+    },
+    {
+      "lat": 14.6363,
+      "lon": 121.036339,
+      "label": "South Triangle, Quezon City",
+      "category": "residential",
+      "weight": 2.567,
+      "population": 15070
+    },
+    {
+      "lat": 14.627895,
+      "lon": 121.02202,
+      "label": "Roxas, Quezon City",
+      "category": "residential",
+      "weight": 2.519,
+      "population": 11214
+    },
+    {
+      "lat": 14.615938,
+      "lon": 121.009315,
+      "label": "Aurora, Quezon City",
+      "category": "residential",
+      "weight": 2.364,
+      "population": 4344
+    },
+    {
+      "lat": 14.607673,
+      "lon": 121.080805,
+      "label": "Bagumbayan, Quezon City",
+      "category": "residential",
+      "weight": 2.643,
+      "population": 24092
+    },
+    {
+      "lat": 14.659293,
+      "lon": 121.002218,
+      "label": "Unang Sigaw, Quezon City",
+      "category": "residential",
+      "weight": 2.434,
+      "population": 6672
+    },
+    {
+      "lat": 14.628507,
+      "lon": 120.99293,
+      "label": "Paang Bundok, Quezon City",
+      "category": "residential",
+      "weight": 2.384,
+      "population": 4900
+    },
+    {
+      "lat": 14.695252,
+      "lon": 121.047067,
+      "label": "Sauyo, Quezon City",
+      "category": "residential",
+      "weight": 2.833,
+      "population": 77274
+    },
+    {
+      "lat": 14.615713,
+      "lon": 121.06975,
+      "label": "Bayanihan, Quezon City",
+      "category": "residential",
+      "weight": 2.084,
+      "population": 777
+    },
+    {
+      "lat": 14.61805,
+      "lon": 121.050178,
+      "label": "San Martin De Porres, Quezon City",
+      "category": "residential",
+      "weight": 2.53,
+      "population": 12012
+    },
+    {
+      "lat": 14.6346,
+      "lon": 121.012289,
+      "label": "Talayan, Quezon City",
+      "category": "residential",
+      "weight": 2.382,
+      "population": 4832
+    },
+    {
+      "lat": 14.613458,
+      "lon": 121.016496,
+      "label": "Doña Imelda, Quezon City",
+      "category": "residential",
+      "weight": 2.593,
+      "population": 17695
+    },
+    {
+      "lat": 14.671968,
+      "lon": 121.012945,
+      "label": "Baesa, Quezon City",
+      "category": "residential",
+      "weight": 2.782,
+      "population": 56514
+    },
+    {
+      "lat": 14.647664,
+      "lon": 121.04953,
+      "label": "Central, Quezon City",
+      "category": "residential",
+      "weight": 2.613,
+      "population": 20031
+    },
+    {
+      "lat": 14.618872,
+      "lon": 121.066753,
+      "label": "Masagana, Quezon City",
+      "category": "residential",
+      "weight": 2.362,
+      "population": 4291
+    },
+    {
+      "lat": 14.626003,
+      "lon": 121.001831,
+      "label": "Lourdes, Quezon City",
+      "category": "residential",
+      "weight": 2.394,
+      "population": 5214
+    },
+    {
+      "lat": 14.614218,
+      "lon": 121.073086,
+      "label": "Saint Ignatius, Quezon City",
+      "category": "residential",
+      "weight": 2.247,
+      "population": 2116
+    },
+    {
+      "lat": 14.639408,
+      "lon": 121.025092,
+      "label": "Nayong Kanluran, Quezon City",
+      "category": "residential",
+      "weight": 2.281,
+      "population": 2603
+    },
+    {
+      "lat": 14.642671,
+      "lon": 121.056106,
+      "label": "Teachers Village West, Quezon City",
+      "category": "residential",
+      "weight": 2.319,
+      "population": 3289
+    },
+    {
+      "lat": 14.637787,
+      "lon": 121.014798,
+      "label": "Damayan, Quezon City",
+      "category": "residential",
+      "weight": 2.448,
+      "population": 7254
+    },
+    {
+      "lat": 14.614953,
+      "lon": 121.022862,
+      "label": "Damayang Lagi, Quezon City",
+      "category": "residential",
+      "weight": 2.612,
+      "population": 19920
+    },
+    {
+      "lat": 14.663923,
+      "lon": 121.062784,
+      "label": "New Era, Quezon City",
+      "category": "residential",
+      "weight": 2.566,
+      "population": 14987
+    },
+    {
+      "lat": 14.65521,
+      "lon": 121.035794,
+      "label": "Bagong Pag-asa, Quezon City",
+      "category": "residential",
+      "weight": 2.668,
+      "population": 28022
+    },
+    {
+      "lat": 14.630522,
+      "lon": 121.05007,
+      "label": "West Kamias, Quezon City",
+      "category": "residential",
+      "weight": 2.372,
+      "population": 4546
+    },
+    {
+      "lat": 14.625089,
+      "lon": 121.065311,
+      "label": "Bagumbuhay, Quezon City",
+      "category": "residential",
+      "weight": 2.436,
+      "population": 6739
+    },
+    {
+      "lat": 14.667341,
+      "lon": 121.056975,
+      "label": "Culiat, Quezon City",
+      "category": "residential",
+      "weight": 2.816,
+      "population": 69377
+    },
+    {
+      "lat": 14.728257,
+      "lon": 121.035328,
+      "label": "San Agustin, Quezon City",
+      "category": "residential",
+      "weight": 2.656,
+      "population": 26034
+    },
+    {
+      "lat": 14.657219,
+      "lon": 121.084246,
+      "label": "Pansol, Quezon City",
+      "category": "residential",
+      "weight": 2.707,
+      "population": 35572
+    },
+    {
+      "lat": 14.650127,
+      "lon": 121.002735,
+      "label": "Balingasa, Quezon City",
+      "category": "residential",
+      "weight": 2.629,
+      "population": 22109
+    },
+    {
+      "lat": 14.630003,
+      "lon": 121.067843,
+      "label": "Duyan-duyan, Quezon City",
+      "category": "residential",
+      "weight": 2.324,
+      "population": 3390
+    },
+    {
+      "lat": 14.617195,
+      "lon": 121.069182,
+      "label": "Villa Maria Clara, Quezon City",
+      "category": "residential",
+      "weight": 2.293,
+      "population": 2807
+    },
+    {
+      "lat": 14.625341,
+      "lon": 121.062186,
+      "label": "Mangga, Quezon City",
+      "category": "residential",
+      "weight": 2.111,
+      "population": 916
+    },
+    {
+      "lat": 14.630535,
+      "lon": 121.009666,
+      "label": "Santo Domingo, Quezon City",
+      "category": "residential",
+      "weight": 2.526,
+      "population": 11702
+    },
+    {
+      "lat": 14.619787,
+      "lon": 121.063022,
+      "label": "San Roque, Quezon City",
+      "category": "residential",
+      "weight": 2.61,
+      "population": 19654
+    },
+    {
+      "lat": 14.666526,
+      "lon": 121.031002,
+      "label": "Bahay Toro, Quezon City",
+      "category": "residential",
+      "weight": 2.795,
+      "population": 61106
+    },
+    {
+      "lat": 14.633903,
+      "lon": 121.000641,
+      "label": "Saint Peter, Quezon City",
+      "category": "residential",
+      "weight": 2.355,
+      "population": 4092
+    },
+    {
+      "lat": 14.735584,
+      "lon": 121.047434,
+      "label": "Kaligayahan, Quezon City",
+      "category": "residential",
+      "weight": 2.798,
+      "population": 62132
+    },
+    {
+      "lat": 14.623507,
+      "lon": 121.022453,
+      "label": "Kalusugan, Quezon City",
+      "category": "residential",
+      "weight": 2.398,
+      "population": 5334
+    },
+    {
+      "lat": 14.61651,
+      "lon": 121.056733,
+      "label": "Socorro, Quezon City",
+      "category": "residential",
+      "weight": 2.651,
+      "population": 25177
+    },
+    {
+      "lat": 14.719228,
+      "lon": 121.064954,
+      "label": "Greater Lagro, Quezon City",
+      "category": "residential",
+      "weight": 2.644,
+      "population": 24104
+    },
+    {
+      "lat": 14.628818,
+      "lon": 121.063571,
+      "label": "Quirino 3-A, Quezon City",
+      "category": "residential",
+      "weight": 2.162,
+      "population": 1253
+    },
+    {
+      "lat": 14.706605,
+      "lon": 121.050603,
+      "label": "Santa Lucia, Quezon City",
+      "category": "residential",
+      "weight": 2.674,
+      "population": 28974
+    },
+    {
+      "lat": 14.721636,
+      "lon": 121.037684,
+      "label": "Novaliches Proper, Quezon City",
+      "category": "residential",
+      "weight": 2.578,
+      "population": 16096
+    },
+    {
+      "lat": 14.64301,
+      "lon": 121.008937,
+      "label": "Masambong, Quezon City",
+      "category": "residential",
+      "weight": 2.489,
+      "population": 9355
+    },
+    {
+      "lat": 14.654979,
+      "lon": 121.024039,
+      "label": "Veterans Village, Quezon City",
+      "category": "residential",
+      "weight": 2.544,
+      "population": 13070
+    },
+    {
+      "lat": 14.7036,
+      "lon": 121.070239,
+      "label": "Fairview, Quezon City",
+      "category": "residential",
+      "weight": 2.802,
+      "population": 63913
+    },
+    {
+      "lat": 14.609059,
+      "lon": 121.06462,
+      "label": "Camp Aguinaldo, Quezon City",
+      "category": "residential",
+      "weight": 2.323,
+      "population": 3371
+    },
+    {
+      "lat": 14.613442,
+      "lon": 121.008009,
+      "label": "San Isidro, Quezon City",
+      "category": "residential",
+      "weight": 2.437,
+      "population": 6794
+    },
+    {
+      "lat": 14.632633,
+      "lon": 121.057078,
+      "label": "East Kamias, Quezon City",
+      "category": "residential",
+      "weight": 2.429,
+      "population": 6441
+    },
+    {
+      "lat": 14.636353,
+      "lon": 121.005417,
+      "label": "Sienna, Quezon City",
+      "category": "residential",
+      "weight": 2.3,
+      "population": 2928
+    },
+    {
+      "lat": 14.638183,
+      "lon": 121.018011,
+      "label": "Paraiso, Quezon City",
+      "category": "residential",
+      "weight": 2.333,
+      "population": 3584
+    },
+    {
+      "lat": 14.619447,
+      "lon": 121.073712,
+      "label": "Blue Ridge A, Quezon City",
+      "category": "residential",
+      "weight": 2.2,
+      "population": 1580
+    },
+    {
+      "lat": 14.618044,
+      "lon": 121.075561,
+      "label": "Blue Ridge B, Quezon City",
+      "category": "residential",
+      "weight": 2.157,
+      "population": 1215
+    },
+    {
+      "lat": 14.645081,
+      "lon": 121.059605,
+      "label": "Teachers Village East, Quezon City",
+      "category": "residential",
+      "weight": 2.308,
+      "population": 3067
+    },
+    {
+      "lat": 14.651715,
+      "lon": 121.053468,
+      "label": "Old Capitol Site, Quezon City",
+      "category": "residential",
+      "weight": 2.185,
+      "population": 1442
+    },
+    {
+      "lat": 14.657021,
+      "lon": 121.046973,
+      "label": "Vasra, Quezon City",
+      "category": "residential",
+      "weight": 2.462,
+      "population": 7883
+    },
+    {
+      "lat": 14.603669,
+      "lon": 121.046869,
+      "label": "Greenhills, San Juan",
+      "category": "residential",
+      "weight": 2.606,
+      "population": 19156
+    },
+    {
+      "lat": 14.607441,
+      "lon": 121.035058,
+      "label": "Pasadeña, San Juan",
+      "category": "residential",
+      "weight": 2.375,
+      "population": 4643
+    },
+    {
+      "lat": 14.601387,
+      "lon": 121.032524,
+      "label": "Onse, San Juan",
+      "category": "residential",
+      "weight": 2.335,
+      "population": 3636
+    },
+    {
+      "lat": 14.610706,
+      "lon": 121.030194,
+      "label": "Ermitaño, San Juan",
+      "category": "residential",
+      "weight": 2.337,
+      "population": 3680
+    },
+    {
+      "lat": 14.606857,
+      "lon": 121.049959,
+      "label": "West Crame, San Juan",
+      "category": "residential",
+      "weight": 2.59,
+      "population": 17359
+    },
+    {
+      "lat": 14.605544,
+      "lon": 121.022399,
+      "label": "Rivera, San Juan",
+      "category": "residential",
+      "weight": 2.27,
+      "population": 2439
+    },
+    {
+      "lat": 14.603443,
+      "lon": 121.023392,
+      "label": "San Perfecto, San Juan",
+      "category": "residential",
+      "weight": 2.376,
+      "population": 4669
+    },
+    {
+      "lat": 14.603213,
+      "lon": 121.032495,
+      "label": "Halo-halo, San Juan",
+      "category": "residential",
+      "weight": 2.219,
+      "population": 1778
+    },
+    {
+      "lat": 14.59429,
+      "lon": 121.038037,
+      "label": "Addition Hills, San Juan",
+      "category": "residential",
+      "weight": 2.401,
+      "population": 5436
+    },
+    {
+      "lat": 14.594705,
+      "lon": 121.033264,
+      "label": "Maytunas, San Juan",
+      "category": "residential",
+      "weight": 2.32,
+      "population": 3308
+    },
+    {
+      "lat": 14.598356,
+      "lon": 121.034724,
+      "label": "Santa Lucia, San Juan",
+      "category": "residential",
+      "weight": 2.485,
+      "population": 9134
+    },
+    {
+      "lat": 14.608596,
+      "lon": 121.025997,
+      "label": "Balong-Bato, San Juan",
+      "category": "residential",
+      "weight": 2.454,
+      "population": 7528
+    },
+    {
+      "lat": 14.603235,
+      "lon": 121.020997,
+      "label": "Progreso, San Juan",
+      "category": "residential",
+      "weight": 2.217,
+      "population": 1752
+    },
+    {
+      "lat": 14.611552,
+      "lon": 121.02592,
+      "label": "Salapan, San Juan",
+      "category": "residential",
+      "weight": 2.484,
+      "population": 9046
+    },
+    {
+      "lat": 14.602753,
+      "lon": 121.030909,
+      "label": "Isabelita, San Juan",
+      "category": "residential",
+      "weight": 2.211,
+      "population": 1694
+    },
+    {
+      "lat": 14.601699,
+      "lon": 121.037013,
+      "label": "Little Baguio, San Juan",
+      "category": "residential",
+      "weight": 2.434,
+      "population": 6643
+    },
+    {
+      "lat": 14.597527,
+      "lon": 121.030361,
+      "label": "Kabayanan, San Juan",
+      "category": "residential",
+      "weight": 2.424,
+      "population": 6258
+    },
+    {
+      "lat": 14.600902,
+      "lon": 121.024653,
+      "label": "Batis, San Juan",
+      "category": "residential",
+      "weight": 2.463,
+      "population": 7938
+    },
+    {
+      "lat": 14.604759,
+      "lon": 121.026126,
+      "label": "Pedro Cruz, San Juan",
+      "category": "residential",
+      "weight": 2.386,
+      "population": 4971
+    },
+    {
+      "lat": 14.602008,
+      "lon": 121.029441,
+      "label": "Tibagan, San Juan",
+      "category": "residential",
+      "weight": 2.352,
+      "population": 4024
+    },
+    {
+      "lat": 14.60603,
+      "lon": 121.031925,
+      "label": "Corazon De Jesus, San Juan",
+      "category": "residential",
+      "weight": 2.487,
+      "population": 9220
+    },
+    {
+      "lat": 14.534233,
+      "lon": 121.036536,
+      "label": "Fort Bonifacio, Taguig",
+      "category": "residential",
+      "weight": 2.532,
+      "population": 12140
+    },
+    {
+      "lat": 14.520572,
+      "lon": 121.061013,
+      "label": "Katuparan, Taguig",
+      "category": "residential",
+      "weight": 2.675,
+      "population": 29321
+    },
+    {
+      "lat": 14.563668,
+      "lon": 121.053265,
+      "label": "Cembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.653,
+      "population": 25468
+    },
+    {
+      "lat": 14.533539,
+      "lon": 121.063655,
+      "label": "Ususan, Taguig",
+      "category": "residential",
+      "weight": 2.777,
+      "population": 54814
+    },
+    {
+      "lat": 14.553762,
+      "lon": 121.06303,
+      "label": "East Rembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.661,
+      "population": 26884
+    },
+    {
+      "lat": 14.51854,
+      "lon": 121.068902,
+      "label": "San Miguel, Taguig",
+      "category": "residential",
+      "weight": 2.528,
+      "population": 11833
+    },
+    {
+      "lat": 14.543016,
+      "lon": 121.086395,
+      "label": "Ibayo-Tipas, Taguig",
+      "category": "residential",
+      "weight": 2.671,
+      "population": 28608
+    },
+    {
+      "lat": 14.484868,
+      "lon": 121.048076,
+      "label": "North Daang Hari, Taguig",
+      "category": "residential",
+      "weight": 2.562,
+      "population": 14614
+    },
+    {
+      "lat": 14.556407,
+      "lon": 121.046312,
+      "label": "Pitogo 1, Taguig",
+      "category": "residential",
+      "weight": 2.579,
+      "population": 16244
+    },
+    {
+      "lat": 14.515168,
+      "lon": 121.081252,
+      "label": "Wawa, Taguig",
+      "category": "residential",
+      "weight": 2.576,
+      "population": 15930
+    },
+    {
+      "lat": 14.4912,
+      "lon": 121.059738,
+      "label": "Lower Bicutan, Taguig",
+      "category": "residential",
+      "weight": 2.807,
+      "population": 65652
+    },
+    {
+      "lat": 14.510986,
+      "lon": 121.074095,
+      "label": "Hagonoy, Taguig",
+      "category": "residential",
+      "weight": 2.652,
+      "population": 25455
+    },
+    {
+      "lat": 14.504628,
+      "lon": 121.056082,
+      "label": "South Signal Village, Taguig",
+      "category": "residential",
+      "weight": 2.741,
+      "population": 43946
+    },
+    {
+      "lat": 14.53498,
+      "lon": 121.083715,
+      "label": "Palingon, Taguig",
+      "category": "residential",
+      "weight": 2.61,
+      "population": 19628
+    },
+    {
+      "lat": 14.512367,
+      "lon": 121.054382,
+      "label": "Central Signal Village, Taguig",
+      "category": "residential",
+      "weight": 2.755,
+      "population": 47664
+    },
+    {
+      "lat": 14.52866,
+      "lon": 121.084683,
+      "label": "Calzada, Taguig",
+      "category": "residential",
+      "weight": 2.691,
+      "population": 32160
+    },
+    {
+      "lat": 14.543004,
+      "lon": 121.079523,
+      "label": "Ligid-Tipas, Taguig",
+      "category": "residential",
+      "weight": 2.514,
+      "population": 10861
+    },
+    {
+      "lat": 14.479,
+      "lon": 121.054207,
+      "label": "Bagumbayan, Taguig",
+      "category": "residential",
+      "weight": 2.778,
+      "population": 55160
+    },
+    {
+      "lat": 14.544444,
+      "lon": 121.058315,
+      "label": "Pembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.752,
+      "population": 47030
+    },
+    {
+      "lat": 14.524563,
+      "lon": 121.068771,
+      "label": "Bambang, Taguig",
+      "category": "residential",
+      "weight": 2.574,
+      "population": 15749
+    },
+    {
+      "lat": 14.532966,
+      "lon": 121.097389,
+      "label": "Napindan, Taguig",
+      "category": "residential",
+      "weight": 2.666,
+      "population": 27635
+    },
+    {
+      "lat": 14.53887,
+      "lon": 121.062122,
+      "label": "Rizal 1, Taguig",
+      "category": "residential",
+      "weight": 2.749,
+      "population": 46061
+    },
+    {
+      "lat": 14.529556,
+      "lon": 121.072529,
+      "label": "Tuktukan, Taguig",
+      "category": "residential",
+      "weight": 2.535,
+      "population": 12414
+    },
+    {
+      "lat": 14.517226,
+      "lon": 121.043597,
+      "label": "Western Bicutan, Taguig",
+      "category": "residential",
+      "weight": 2.858,
+      "population": 89897
+    },
+    {
+      "lat": 14.530061,
+      "lon": 121.053873,
+      "label": "Pinagsama, Taguig",
+      "category": "residential",
+      "weight": 2.791,
+      "population": 59759
+    },
+    {
+      "lat": 14.504832,
+      "lon": 121.063204,
+      "label": "New Lower Bicutan, Taguig",
+      "category": "residential",
+      "weight": 2.79,
+      "population": 59120
+    },
+    {
+      "lat": 14.516038,
+      "lon": 121.058736,
+      "label": "North Signal Village, Taguig",
+      "category": "residential",
+      "weight": 2.711,
+      "population": 36487
+    },
+    {
+      "lat": 14.522447,
+      "lon": 121.080891,
+      "label": "Santa Ana, Taguig",
+      "category": "residential",
+      "weight": 2.644,
+      "population": 24174
+    },
+    {
+      "lat": 14.557097,
+      "lon": 121.053192,
+      "label": "Post Proper Northside 1, Taguig",
+      "category": "residential",
+      "weight": 2.798,
+      "population": 62277
+    },
+    {
+      "lat": 14.559495,
+      "lon": 121.050759,
+      "label": "South Cembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.571,
+      "population": 15458
+    },
+    {
+      "lat": 14.498809,
+      "lon": 121.057178,
+      "label": "Maharlika Village, Taguig",
+      "category": "residential",
+      "weight": 2.657,
+      "population": 26241
+    },
+    {
+      "lat": 14.475626,
+      "lon": 121.048732,
+      "label": "Tanyag, Taguig",
+      "category": "residential",
+      "weight": 2.648,
+      "population": 24705
+    },
+    {
+      "lat": 14.549381,
+      "lon": 121.063005,
+      "label": "Comembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.58,
+      "population": 16299
+    },
+    {
+      "lat": 14.499265,
+      "lon": 121.051038,
+      "label": "Upper Bicutan, Taguig",
+      "category": "residential",
+      "weight": 2.754,
+      "population": 47397
+    },
+    {
+      "lat": 14.559664,
+      "lon": 121.061917,
+      "label": "West Rembo 1, Taguig",
+      "category": "residential",
+      "weight": 2.68,
+      "population": 30157
+    },
+    {
+      "lat": 14.470409,
+      "lon": 121.050227,
+      "label": "South Daang Hari, Taguig",
+      "category": "residential",
+      "weight": 2.65,
+      "population": 25037
+    },
+    {
+      "lat": 14.541281,
+      "lon": 121.050029,
+      "label": "Post Proper Southside 1, Taguig",
+      "category": "residential",
+      "weight": 2.813,
+      "population": 68388
+    },
+    {
+      "lat": 14.491575,
+      "lon": 121.052288,
+      "label": "Central Bicutan, Taguig",
+      "category": "residential",
+      "weight": 2.715,
+      "population": 37418
+    },
+    {
+      "lat": 14.697288,
+      "lon": 120.99167,
+      "label": "Parada, Valenzuela",
+      "category": "residential",
+      "weight": 2.626,
+      "population": 21602
+    },
+    {
+      "lat": 14.730235,
+      "lon": 120.994297,
+      "label": "Lawang Bato, Valenzuela",
+      "category": "residential",
+      "weight": 2.642,
+      "population": 23880
+    },
+    {
+      "lat": 14.723439,
+      "lon": 120.939506,
+      "label": "Tagalag, Valenzuela",
+      "category": "residential",
+      "weight": 2.328,
+      "population": 3468
+    },
+    {
+      "lat": 14.689892,
+      "lon": 120.976239,
+      "label": "Karuhatan, Valenzuela",
+      "category": "residential",
+      "weight": 2.737,
+      "population": 42845
+    },
+    {
+      "lat": 14.678087,
+      "lon": 120.983225,
+      "label": "Marulas, Valenzuela",
+      "category": "residential",
+      "weight": 2.796,
+      "population": 61583
+    },
+    {
+      "lat": 14.713399,
+      "lon": 120.946213,
+      "label": "Bisig, Valenzuela",
+      "category": "residential",
+      "weight": 2.186,
+      "population": 1448
+    },
+    {
+      "lat": 14.703694,
+      "lon": 121.00381,
+      "label": "Mapulang Lupa, Valenzuela",
+      "category": "residential",
+      "weight": 2.683,
+      "population": 30775
+    },
+    {
+      "lat": 14.708082,
+      "lon": 120.947706,
+      "label": "Pulo, Valenzuela",
+      "category": "residential",
+      "weight": 2.148,
+      "population": 1147
+    },
+    {
+      "lat": 14.696426,
+      "lon": 121.012828,
+      "label": "Ugong, Valenzuela",
+      "category": "residential",
+      "weight": 2.781,
+      "population": 56202
+    },
+    {
+      "lat": 14.708727,
+      "lon": 120.946537,
+      "label": "Poblacion, Valenzuela",
+      "category": "residential",
+      "weight": 1.882,
+      "population": 224
+    },
+    {
+      "lat": 14.709892,
+      "lon": 120.952195,
+      "label": "Pasolo, Valenzuela",
+      "category": "residential",
+      "weight": 2.468,
+      "population": 8190
+    },
+    {
+      "lat": 14.719576,
+      "lon": 120.980032,
+      "label": "Lingunan, Valenzuela",
+      "category": "residential",
+      "weight": 2.652,
+      "population": 25423
+    },
+    {
+      "lat": 14.716298,
+      "lon": 120.939521,
+      "label": "Balangkas, Valenzuela",
+      "category": "residential",
+      "weight": 2.563,
+      "population": 14658
+    },
+    {
+      "lat": 14.708269,
+      "lon": 120.994922,
+      "label": "Paso De Blas, Valenzuela",
+      "category": "residential",
+      "weight": 2.541,
+      "population": 12882
+    },
+    {
+      "lat": 14.698035,
+      "lon": 120.953491,
+      "label": "Arkong Bato, Valenzuela",
+      "category": "residential",
+      "weight": 2.512,
+      "population": 10746
+    },
+    {
+      "lat": 14.745664,
+      "lon": 120.996358,
+      "label": "Bignay, Valenzuela",
+      "category": "residential",
+      "weight": 2.774,
+      "population": 53837
+    },
+    {
+      "lat": 14.705101,
+      "lon": 120.947513,
+      "label": "Palasan, Valenzuela",
+      "category": "residential",
+      "weight": 2.437,
+      "population": 6786
+    },
+    {
+      "lat": 14.713601,
+      "lon": 120.968252,
+      "label": "Viente Reales, Valenzuela",
+      "category": "residential",
+      "weight": 2.604,
+      "population": 18874
+    },
+    {
+      "lat": 14.705779,
+      "lon": 120.960192,
+      "label": "Dalandanan, Valenzuela",
+      "category": "residential",
+      "weight": 2.614,
+      "population": 20084
+    },
+    {
+      "lat": 14.68932,
+      "lon": 120.967195,
+      "label": "Malinta, Valenzuela",
+      "category": "residential",
+      "weight": 2.773,
+      "population": 53486
+    },
+    {
+      "lat": 14.70779,
+      "lon": 120.944265,
+      "label": "Pariancillo Villa, Valenzuela",
+      "category": "residential",
+      "weight": 2.237,
+      "population": 1989
+    },
+    {
+      "lat": 14.737511,
+      "lon": 120.990301,
+      "label": "Punturin, Valenzuela",
+      "category": "residential",
+      "weight": 2.651,
+      "population": 25170
+    },
+    {
+      "lat": 14.705073,
+      "lon": 120.951277,
+      "label": "Isla, Valenzuela",
+      "category": "residential",
+      "weight": 2.393,
+      "population": 5161
+    },
+    {
+      "lat": 14.719649,
+      "lon": 120.954554,
+      "label": "Malanday, Valenzuela",
+      "category": "residential",
+      "weight": 2.608,
+      "population": 19344
+    },
+    {
+      "lat": 14.710958,
+      "lon": 120.983907,
+      "label": "Canumay West, Valenzuela",
+      "category": "residential",
+      "weight": 2.659,
+      "population": 26517
+    },
+    {
+      "lat": 14.724204,
+      "lon": 120.945956,
+      "label": "Coloong, Valenzuela",
+      "category": "residential",
+      "weight": 2.543,
+      "population": 13035
+    },
+    {
+      "lat": 14.716715,
+      "lon": 121.00225,
+      "label": "Bagbaguin, Valenzuela",
+      "category": "residential",
+      "weight": 2.572,
+      "population": 15524
+    },
+    {
+      "lat": 14.73154,
+      "lon": 120.930599,
+      "label": "Wawang Pulo, Valenzuela",
+      "category": "residential",
+      "weight": 2.359,
+      "population": 4198
+    },
+    {
+      "lat": 14.697536,
+      "lon": 120.958287,
+      "label": "Rincon, Valenzuela",
+      "category": "residential",
+      "weight": 2.444,
+      "population": 7097
+    },
+    {
+      "lat": 14.68927,
+      "lon": 120.996202,
+      "label": "Gen. T. De Leon, Valenzuela",
+      "category": "residential",
+      "weight": 2.874,
+      "population": 99317
+    },
+    {
+      "lat": 14.702444,
+      "lon": 120.976303,
+      "label": "Maysan, Valenzuela",
+      "category": "residential",
+      "weight": 2.639,
+      "population": 23501
+    },
+    {
+      "lat": 14.719105,
+      "lon": 120.993453,
+      "label": "Canumay East, Valenzuela",
+      "category": "residential",
+      "weight": 2.567,
+      "population": 15058
+    },
+    {
+      "lat": 14.710694,
+      "lon": 120.948195,
+      "label": "Mabolo, Valenzuela",
+      "category": "residential",
+      "weight": 2.144,
+      "population": 1122
+    },
+    {
+      "lat": 14.546832,
+      "lon": 121.067718,
+      "label": "San Pedro, Pateros",
+      "category": "residential",
+      "weight": 2.257,
+      "population": 2252
+    },
+    {
+      "lat": 14.545881,
+      "lon": 121.072883,
+      "label": "Santa Ana, Pateros",
+      "category": "residential",
+      "weight": 2.684,
+      "population": 30950
+    },
+    {
+      "lat": 14.549223,
+      "lon": 121.072403,
+      "label": "Santo Rosario-Silangan, Pateros",
+      "category": "residential",
+      "weight": 2.379,
+      "population": 4744
+    },
+    {
+      "lat": 14.549267,
+      "lon": 121.068578,
+      "label": "Tabacalera, Pateros",
+      "category": "residential",
+      "weight": 2.296,
+      "population": 2853
+    },
+    {
+      "lat": 14.543264,
+      "lon": 121.065317,
+      "label": "Aguho, Pateros",
+      "category": "residential",
+      "weight": 2.452,
+      "population": 7448
+    },
+    {
+      "lat": 14.54364,
+      "lon": 121.069056,
+      "label": "San Roque, Pateros",
+      "category": "residential",
+      "weight": 2.384,
+      "population": 4897
+    },
+    {
+      "lat": 14.547973,
+      "lon": 121.070852,
+      "label": "Magtanggol, Pateros",
+      "category": "residential",
+      "weight": 2.186,
+      "population": 1452
+    },
+    {
+      "lat": 14.544956,
+      "lon": 121.067425,
+      "label": "Poblacion, Pateros",
+      "category": "residential",
+      "weight": 2.245,
+      "population": 2089
+    },
+    {
+      "lat": 14.550905,
+      "lon": 121.070169,
+      "label": "Santo Rosario-Kanluran, Pateros",
+      "category": "residential",
+      "weight": 2.403,
+      "population": 5504
+    },
+    {
+      "lat": 14.539198,
+      "lon": 121.06716,
+      "label": "Martires Del 96, Pateros",
+      "category": "residential",
+      "weight": 2.392,
+      "population": 5130
     }
-  ],
-  "savedAt": "2026-09-15T06:09:16.253Z"
+  ]
 }

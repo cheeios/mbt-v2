@@ -12,9 +12,28 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { LINES } from '@/data/lines';
 import { RAIL_LINES } from '@/data/rail-lines';
+import { MAIN_ROUTES, SUB_ROUTES, RAIL_ROUTES } from '@/data/routes';
 import { GATEWAYS, GATEWAY_LETTERS, type GatewayLetter } from '@/data/gateways';
 import { CENTRAL_HUB } from '@/data/central-hub';
-import { CATEGORY_COLORS } from '@/data/heatpoints';
+import { CATEGORY_COLORS, HEAT_POINTS } from '@/data/heatpoints';
+import { TRANSFERS, resolveTransferRef, transferRefKey, type Transfer, type TransferRef } from '@/data/transfers';
+
+// The actual plotted geometry for a ref, in [lon, lat] pairs, matching what /network draws —
+// so picking routes in Transfer mode shows exactly where they run instead of leaving the
+// user to guess an intersection point on a blank basemap. Null if that route hasn't been
+// plotted yet (no saved GPS).
+function refGeometry(ref: TransferRef): [number, number][] | null {
+  if (ref.kind === 'main') {
+    const saved = ref.lineId !== undefined ? MAIN_ROUTES[ref.lineId] : undefined;
+    return saved ? saved.gps.map(([lat, lon]) => [lon, lat]) : null;
+  }
+  if (ref.kind === 'sub') {
+    const route = SUB_ROUTES.find((r) => r.lineId === ref.lineId && r.routeCode === ref.routeCode);
+    return route ? route.gps.map(([lat, lon]) => [lon, lat]) : null;
+  }
+  const route = RAIL_ROUTES.find((r) => r.railId === ref.railId);
+  return route ? route.gps.map(([lat, lon]) => [lon, lat]) : null;
+}
 
 // See components/TestMap.tsx for why this is required under Turbopack.
 setWorkerUrl('/maplibre-gl-worker.mjs');
@@ -24,10 +43,59 @@ const CENTER: [number, number] = [120.9842, 14.5995];
 const ZOOM = 11;
 
 type Category = 'commercial' | 'residential' | 'university';
-type Anchor = { lat: number; lon: number; label: string; category?: Category; weight?: number };
+type Anchor = {
+  lat: number;
+  lon: number;
+  label: string;
+  category?: Category;
+  weight?: number;
+  population?: number; // heat mode only — real census count backing a computed weight, if any
+};
 type LonLat = [number, number];
-type Network = 'brt' | 'rail' | 'heat' | 'gateway' | 'hub';
+type Network = 'brt' | 'rail' | 'heat' | 'gateway' | 'hub' | 'transfer';
 type GatewayPoints = Record<GatewayLetter, { lat: number; lon: number }>;
+
+// Every route/line a transfer can reference, grouped by line for the <optgroup>s in the
+// picker below — built once from static data, not per render.
+interface RouteOption {
+  key: string;
+  ref: TransferRef;
+  label: string;
+}
+interface RouteOptionGroup {
+  label: string;
+  options: RouteOption[];
+}
+
+function buildRouteOptionGroups(): RouteOptionGroup[] {
+  const groups: RouteOptionGroup[] = LINES.map((l) => ({
+    label: `L${l.id} — ${l.name}`,
+    options: [
+      { key: transferRefKey({ kind: 'main', lineId: l.id }), ref: { kind: 'main', lineId: l.id }, label: `Main Line — ${l.name}` },
+      ...l.routes.map((r) => ({
+        key: transferRefKey({ kind: 'sub', lineId: l.id, routeCode: r.c }),
+        ref: { kind: 'sub', lineId: l.id, routeCode: r.c } as TransferRef,
+        label: `${r.c} — ${r.n}${r.tertiary ? ' (tertiary)' : ''}`,
+      })),
+    ],
+  }));
+  groups.push({
+    label: 'Existing Rail',
+    options: RAIL_LINES.map((r) => ({
+      key: transferRefKey({ kind: 'rail', railId: r.id }),
+      ref: { kind: 'rail', railId: r.id },
+      label: `${r.name} — ${r.fullName}${r.built ? '' : ' (not yet operational)'}`,
+    })),
+  });
+  return groups;
+}
+
+const ROUTE_OPTION_GROUPS = buildRouteOptionGroups();
+// A plain object, not a JS Map — `Map` here would shadow maplibre-gl's own `Map` class,
+// which this file constructs a few lines below (`new Map({ container, ... })`).
+const ROUTE_OPTIONS_BY_KEY: Record<string, RouteOption> = Object.fromEntries(
+  ROUTE_OPTION_GROUPS.flatMap((g) => g.options).map((o) => [o.key, o])
+);
 
 // "residential" is the stored value (unchanged, matches saved data/heatpoints.json)
 // — this only affects the display name, since a blanket "Residential" label reads
@@ -52,6 +120,7 @@ function terminalRole(index: number, count: number): 'Start' | 'End' | null {
 interface LineSession {
   anchors: Anchor[];
   segments: LonLat[][]; // one per consecutive anchor pair, in [lon, lat]
+  useAutoPath?: boolean; // BRT only — false means segments are straight lines, not OSRM-snapped
 }
 
 const STORAGE_PREFIX = 'mbt-route-editor-v1-';
@@ -82,6 +151,36 @@ function saveSession(key: string, session: LineSession) {
   } catch {
     // storage full/unavailable — editing still works, just won't persist
   }
+}
+
+function defaultHeatSession(): LineSession {
+  return {
+    anchors: HEAT_POINTS.map((p) => ({
+      lat: p.lat,
+      lon: p.lon,
+      label: p.label ?? '',
+      category: p.category,
+      weight: p.weight,
+      population: p.population,
+    })),
+    segments: [],
+  };
+}
+
+// Heat mode used to always start from an empty session (unlike gateway/hub/transfer,
+// which all default from their saved data) — a real footgun: opening the editor with
+// a stale cached session and saving would silently overwrite newer server-side data
+// with whatever this browser last had. Defaulting to HEAT_POINTS closes that gap for
+// any *fresh* session; it can't undo a session that was already cached before this fix.
+function loadHeatSession(): LineSession {
+  if (typeof window === 'undefined') return defaultHeatSession();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_PREFIX + 'heat');
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // ignore corrupt storage
+  }
+  return defaultHeatSession();
 }
 
 const GATEWAY_STORAGE_KEY = 'mbt-route-editor-v1-gateway';
@@ -132,6 +231,89 @@ function saveHubSession(point: { lat: number; lon: number }) {
   }
 }
 
+const TRANSFER_STORAGE_KEY = 'mbt-route-editor-v1-transfer';
+
+// Unlike heat points (which start from an empty session every time), transfers default
+// to whatever's already saved in data/transfers.json — a cleared/fresh browser shouldn't
+// silently wipe out previously-plotted interchanges on the next save.
+function loadTransferSession(): Transfer[] {
+  if (typeof window === 'undefined') return TRANSFERS;
+  try {
+    const raw = window.localStorage.getItem(TRANSFER_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // ignore corrupt storage
+  }
+  return TRANSFERS;
+}
+
+function saveTransferSession(transfers: Transfer[]) {
+  try {
+    window.localStorage.setItem(TRANSFER_STORAGE_KEY, JSON.stringify(transfers));
+  } catch {
+    // storage full/unavailable — editing still works, just won't persist
+  }
+}
+
+// Shared by the "next transfer" picker and each saved transfer's inline route editor —
+// a stack of route <select>s (one per connecting route), with add/remove-slot controls.
+function RoutePicker({
+  refs,
+  onChange,
+}: {
+  refs: (TransferRef | null)[];
+  onChange: (refs: (TransferRef | null)[]) => void;
+}) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+      {refs.map((ref, i) => (
+        <div key={i} style={{ display: 'flex', gap: 4 }}>
+          <select
+            value={ref ? transferRefKey(ref) : ''}
+            onChange={(e) => {
+              const opt = ROUTE_OPTIONS_BY_KEY[e.target.value];
+              onChange(refs.map((r, idx) => (idx === i ? (opt ? opt.ref : null) : r)));
+            }}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              fontSize: 11,
+              padding: '4px 6px',
+              borderRadius: 4,
+              border: '1px solid var(--border)',
+              background: 'var(--bg)',
+              color: 'var(--ink)',
+            }}
+          >
+            <option value="">— Select a route —</option>
+            {ROUTE_OPTION_GROUPS.map((g) => (
+              <optgroup key={g.label} label={g.label}>
+                {g.options.map((o) => (
+                  <option key={o.key} value={o.key}>
+                    {o.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          {refs.length > 2 && (
+            <button
+              onClick={() => onChange(refs.filter((_, idx) => idx !== i))}
+              title="Remove this route"
+              style={{ ...smallBtnStyle, flexShrink: 0, padding: '3px 7px' }}
+            >
+              ×
+            </button>
+          )}
+        </div>
+      ))}
+      <button onClick={() => onChange([...refs, null])} style={{ ...smallBtnStyle, alignSelf: 'flex-start' }}>
+        + Add another route
+      </button>
+    </div>
+  );
+}
+
 async function fetchRoadSegment(a: Anchor, b: Anchor): Promise<LonLat[]> {
   const url = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
   const res = await fetch(url);
@@ -151,8 +333,8 @@ function straightSegment(a: Anchor, b: Anchor): LonLat[] {
   ];
 }
 
-function computeSegment(network: Network, a: Anchor, b: Anchor): Promise<LonLat[]> {
-  return network === 'rail' ? Promise.resolve(straightSegment(a, b)) : fetchRoadSegment(a, b);
+function computeSegment(network: Network, a: Anchor, b: Anchor, useAuto: boolean): Promise<LonLat[]> {
+  return network === 'rail' || !useAuto ? Promise.resolve(straightSegment(a, b)) : fetchRoadSegment(a, b);
 }
 
 export default function RouteEditor() {
@@ -168,11 +350,16 @@ export default function RouteEditor() {
   const railIdRef = useRef(RAIL_LINES[0].id);
   const heatCategoryRef = useRef<Category>('commercial');
   const heatWeightRef = useRef(2);
+  const useAutoPathRef = useRef(true);
   const gatewayMarkersRef = useRef<Marker[]>([]);
   const gatewayPointsRef = useRef<GatewayPoints>(defaultGatewayPoints());
   const selectedGatewayRef = useRef<GatewayLetter>(GATEWAY_LETTERS[0]);
   const hubMarkerRef = useRef<Marker | null>(null);
   const hubPointRef = useRef<{ lat: number; lon: number }>({ lat: CENTRAL_HUB.lat, lon: CENTRAL_HUB.lon });
+  const transferMarkersRef = useRef<Marker[]>([]);
+  const transfersRef = useRef<Transfer[]>([]);
+  const pendingRefsRef = useRef<(TransferRef | null)[]>([null, null]);
+  const pendingLabelRef = useRef('');
   const onMapClickRef = useRef<(lngLat: { lat: number; lng: number }) => void>(() => {});
 
   const [network, setNetwork] = useState<Network>('brt');
@@ -181,6 +368,7 @@ export default function RouteEditor() {
   const [railId, setRailId] = useState(RAIL_LINES[0].id);
   const [heatCategory, setHeatCategory] = useState<Category>('commercial');
   const [heatWeight, setHeatWeight] = useState(2);
+  const [useAutoPath, setUseAutoPath] = useState(true);
   const [gatewayPoints, setGatewayPoints] = useState<GatewayPoints>(defaultGatewayPoints());
   const [selectedGateway, setSelectedGateway] = useState<GatewayLetter>(GATEWAY_LETTERS[0]);
   const [hubPoint, setHubPoint] = useState<{ lat: number; lon: number }>({
@@ -188,6 +376,10 @@ export default function RouteEditor() {
     lon: CENTRAL_HUB.lon,
   });
   const [anchors, setAnchors] = useState<Anchor[]>([]);
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [pendingRefs, setPendingRefs] = useState<(TransferRef | null)[]>([null, null]);
+  const [pendingLabel, setPendingLabel] = useState('');
+  const [transferSearch, setTransferSearch] = useState('');
   const [showGhost, setShowGhost] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -208,6 +400,16 @@ export default function RouteEditor() {
       type: 'Feature',
       properties: {},
       geometry: { type: 'LineString', coordinates: coords },
+    });
+  }, []);
+
+  // Every BRT/rail session save goes through here so `useAutoPath` is never forgotten
+  // on one call site while another remembers it.
+  const saveCurrentSession = useCallback((anchors: Anchor[], segments: LonLat[][]) => {
+    saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), {
+      anchors,
+      segments,
+      useAutoPath: useAutoPathRef.current,
     });
   }, []);
 
@@ -272,11 +474,21 @@ export default function RouteEditor() {
         setError(null);
         try {
           if (i > 0)
-            segmentsRef.current[i - 1] = await computeSegment(networkRef.current, updated[i - 1], updated[i]);
+            segmentsRef.current[i - 1] = await computeSegment(
+              networkRef.current,
+              updated[i - 1],
+              updated[i],
+              useAutoPathRef.current
+            );
           if (i < updated.length - 1)
-            segmentsRef.current[i] = await computeSegment(networkRef.current, updated[i], updated[i + 1]);
+            segmentsRef.current[i] = await computeSegment(
+              networkRef.current,
+              updated[i],
+              updated[i + 1],
+              useAutoPathRef.current
+            );
           updatePathSource();
-          saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: updated, segments: segmentsRef.current });
+          saveCurrentSession(updated, segmentsRef.current);
         } catch (err) {
           setError((err as Error).message);
         } finally {
@@ -287,7 +499,7 @@ export default function RouteEditor() {
 
       return marker;
     });
-  }, [activeColor, updatePathSource]);
+  }, [activeColor, updatePathSource, saveCurrentSession]);
 
   // Gateways are a fixed set of 8 named points, not a sequence — clicking the map
   // repositions whichever letter is currently selected, rather than adding a new
@@ -408,6 +620,54 @@ export default function RouteEditor() {
     hubMarkerRef.current = marker;
   }, []);
 
+  // Transfers are a growing list of independent points (like heat points), each rendered
+  // as a cluster of small colored badges — one per connecting route — so the marker itself
+  // previews which lines meet there, the same idea as the NYC-subway reference image.
+  const rebuildTransferMarkers = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    transferMarkersRef.current.forEach((m) => m.remove());
+    transferMarkersRef.current = transfersRef.current.map((t, i) => {
+      const el = document.createElement('div');
+      el.style.display = 'flex';
+      el.style.cursor = 'grab';
+      el.title = t.label || `Transfer ${i + 1}`;
+
+      t.refs.forEach((ref, ri) => {
+        const resolved = resolveTransferRef(ref);
+        const dot = document.createElement('div');
+        dot.style.width = '18px';
+        dot.style.height = '18px';
+        dot.style.borderRadius = '50%';
+        dot.style.display = 'flex';
+        dot.style.alignItems = 'center';
+        dot.style.justifyContent = 'center';
+        dot.style.background = resolved?.color ?? '#8A8884';
+        dot.style.border = '2px solid #fff';
+        dot.style.boxShadow = '0 1px 4px rgba(0,0,0,0.45)';
+        dot.style.marginLeft = ri === 0 ? '0' : '-6px';
+        dot.style.fontFamily = "'DM Sans', sans-serif";
+        dot.style.fontSize = '8px';
+        dot.style.fontWeight = '700';
+        dot.style.color = '#fff';
+        dot.textContent = resolved?.badge ?? '?';
+        el.appendChild(dot);
+      });
+
+      const marker = new Marker({ element: el, draggable: true }).setLngLat([t.lon, t.lat]).addTo(map);
+
+      marker.on('dragend', () => {
+        const { lng, lat } = marker.getLngLat();
+        const updated = transfersRef.current.map((tr, idx) => (idx === i ? { ...tr, lat, lon: lng } : tr));
+        transfersRef.current = updated;
+        setTransfers(updated);
+        saveTransferSession(updated);
+      });
+
+      return marker;
+    });
+  }, []);
+
   const handleMapClick = useCallback(
     async (lngLat: { lat: number; lng: number }) => {
       if (busyRef.current) return;
@@ -428,6 +688,29 @@ export default function RouteEditor() {
         setHubPoint(updated);
         saveHubSession(updated);
         rebuildHubMarker();
+        return;
+      }
+
+      if (networkRef.current === 'transfer') {
+        const refs = pendingRefsRef.current.filter((r): r is TransferRef => r !== null);
+        if (refs.length < 2) {
+          setError('Pick 2 or more routes above before clicking the map to place a transfer.');
+          return;
+        }
+        const newTransfer: Transfer = {
+          label: pendingLabelRef.current || null,
+          lat: lngLat.lat,
+          lon: lngLat.lng,
+          refs,
+        };
+        const updated = [...transfersRef.current, newTransfer];
+        transfersRef.current = updated;
+        setTransfers(updated);
+        setPendingLabel('');
+        setError(null);
+        setSaveMessage(null);
+        rebuildTransferMarkers();
+        saveTransferSession(updated);
         return;
       }
 
@@ -469,10 +752,15 @@ export default function RouteEditor() {
         setBusy(true);
         setError(null);
         try {
-          const seg = await computeSegment(networkRef.current, prevAnchors[prevAnchors.length - 1], newAnchor);
+          const seg = await computeSegment(
+            networkRef.current,
+            prevAnchors[prevAnchors.length - 1],
+            newAnchor,
+            useAutoPathRef.current
+          );
           segmentsRef.current = [...segmentsRef.current, seg];
           updatePathSource();
-          saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: newAnchors, segments: segmentsRef.current });
+          saveCurrentSession(newAnchors, segmentsRef.current);
         } catch (err) {
           setError((err as Error).message);
           // Roll back the anchor we couldn't connect with a road segment.
@@ -484,10 +772,10 @@ export default function RouteEditor() {
           setBusy(false);
         }
       } else {
-        saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: newAnchors, segments: segmentsRef.current });
+        saveCurrentSession(newAnchors, segmentsRef.current);
       }
     },
-    [rebuildMarkers, rebuildGatewayMarkers, rebuildHubMarker, updatePathSource]
+    [rebuildMarkers, rebuildGatewayMarkers, rebuildHubMarker, rebuildTransferMarkers, updatePathSource, saveCurrentSession]
   );
 
   onMapClickRef.current = handleMapClick;
@@ -503,8 +791,8 @@ export default function RouteEditor() {
     rebuildMarkers();
     setError(null);
     setSaveMessage(null);
-    saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: newAnchors, segments: newSegments });
-  }, [rebuildMarkers, updatePathSource]);
+    saveCurrentSession(newAnchors, newSegments);
+  }, [rebuildMarkers, updatePathSource, saveCurrentSession]);
 
   const clearAll = useCallback(() => {
     if (busyRef.current) return;
@@ -515,15 +803,52 @@ export default function RouteEditor() {
     rebuildMarkers();
     setError(null);
     setSaveMessage(null);
-    saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: [], segments: [] });
-  }, [rebuildMarkers, updatePathSource]);
+    saveCurrentSession([], []);
+  }, [rebuildMarkers, updatePathSource, saveCurrentSession]);
 
-  const renameAnchor = useCallback((index: number, label: string) => {
-    const updated = anchorsRef.current.map((a, i) => (i === index ? { ...a, label } : a));
-    anchorsRef.current = updated;
-    setAnchors(updated);
-    saveSession(targetKey(networkRef.current, lineIdRef.current, routeCodeRef.current, railIdRef.current), { anchors: updated, segments: segmentsRef.current });
-  }, []);
+  const renameAnchor = useCallback(
+    (index: number, label: string) => {
+      const updated = anchorsRef.current.map((a, i) => (i === index ? { ...a, label } : a));
+      anchorsRef.current = updated;
+      setAnchors(updated);
+      saveCurrentSession(updated, segmentsRef.current);
+    },
+    [saveCurrentSession]
+  );
+
+  // Toggling this re-lays every existing segment in the new mode immediately (straight
+  // lines <-> OSRM-snapped) rather than just changing what future clicks do — added
+  // after route 18 (Antonio Arnaiz) kept getting rerouted by OSRM's driving directions
+  // to a street the plan didn't intend.
+  const toggleAutoPath = useCallback(
+    async (next: boolean) => {
+      useAutoPathRef.current = next;
+      setUseAutoPath(next);
+      const anchors = anchorsRef.current;
+      if (anchors.length < 2) {
+        saveCurrentSession(anchors, segmentsRef.current);
+        return;
+      }
+      busyRef.current = true;
+      setBusy(true);
+      setError(null);
+      try {
+        const newSegments: LonLat[][] = [];
+        for (let i = 0; i < anchors.length - 1; i++) {
+          newSegments.push(await computeSegment(networkRef.current, anchors[i], anchors[i + 1], next));
+        }
+        segmentsRef.current = newSegments;
+        updatePathSource();
+        saveCurrentSession(anchors, newSegments);
+      } catch (err) {
+        setError((err as Error).message);
+      } finally {
+        busyRef.current = false;
+        setBusy(false);
+      }
+    },
+    [updatePathSource, saveCurrentSession]
+  );
 
   const updateHeatPoint = useCallback(
     (index: number, patch: Partial<Pick<Anchor, 'category' | 'weight' | 'label'>>) => {
@@ -551,6 +876,36 @@ export default function RouteEditor() {
       });
     },
     [rebuildMarkers]
+  );
+
+  const updateTransferLabel = useCallback((index: number, label: string) => {
+    const updated = transfersRef.current.map((t, i) => (i === index ? { ...t, label } : t));
+    transfersRef.current = updated;
+    setTransfers(updated);
+    saveTransferSession(updated);
+  }, []);
+
+  const updateTransferRefs = useCallback(
+    (index: number, refs: (TransferRef | null)[]) => {
+      const cleaned = refs.filter((r): r is TransferRef => r !== null);
+      const updated = transfersRef.current.map((t, i) => (i === index ? { ...t, refs: cleaned } : t));
+      transfersRef.current = updated;
+      setTransfers(updated);
+      rebuildTransferMarkers();
+      saveTransferSession(updated);
+    },
+    [rebuildTransferMarkers]
+  );
+
+  const removeTransfer = useCallback(
+    (index: number) => {
+      const updated = transfersRef.current.filter((_, i) => i !== index);
+      transfersRef.current = updated;
+      setTransfers(updated);
+      rebuildTransferMarkers();
+      saveTransferSession(updated);
+    },
+    [rebuildTransferMarkers]
   );
 
   // Map init — once.
@@ -593,6 +948,28 @@ export default function RouteEditor() {
         paint: { 'line-color': LINES[0].color, 'line-width': 4 },
       });
 
+      // Transfer mode's reference overlay — the actual plotted paths of whichever routes
+      // are picked in the picker, each in its own line color, so the user can see where
+      // they run (and where they cross) instead of guessing a click point blind.
+      map.addSource('transfer-ref-routes', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'transfer-ref-routes-casing',
+        type: 'line',
+        source: 'transfer-ref-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': '#fff', 'line-width': 6, 'line-opacity': 0.9 },
+      });
+      map.addLayer({
+        id: 'transfer-ref-routes-line',
+        type: 'line',
+        source: 'transfer-ref-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 4 },
+      });
+
       mapRef.current = map;
       setMapReady(true);
     });
@@ -627,6 +1004,8 @@ export default function RouteEditor() {
       markersRef.current = [];
       hubMarkerRef.current?.remove();
       hubMarkerRef.current = null;
+      transferMarkersRef.current.forEach((m) => m.remove());
+      transferMarkersRef.current = [];
       map.setLayoutProperty('ghost-path-line', 'visibility', 'none');
       updatePathSource();
 
@@ -654,6 +1033,8 @@ export default function RouteEditor() {
       markersRef.current = [];
       gatewayMarkersRef.current.forEach((m) => m.remove());
       gatewayMarkersRef.current = [];
+      transferMarkersRef.current.forEach((m) => m.remove());
+      transferMarkersRef.current = [];
       map.setLayoutProperty('ghost-path-line', 'visibility', 'none');
       updatePathSource();
 
@@ -666,15 +1047,51 @@ export default function RouteEditor() {
       return;
     }
 
+    // Transfers are a growing list of independent points, same story as heat points but
+    // rendered as multi-route badge clusters instead of a single-category dot.
+    if (network === 'transfer') {
+      anchorsRef.current = [];
+      segmentsRef.current = [];
+      setAnchors([]);
+      if (!map || !mapReady) return;
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
+      gatewayMarkersRef.current.forEach((m) => m.remove());
+      gatewayMarkersRef.current = [];
+      hubMarkerRef.current?.remove();
+      hubMarkerRef.current = null;
+      map.setLayoutProperty('ghost-path-line', 'visibility', 'none');
+      updatePathSource();
+
+      const transferSession = loadTransferSession();
+      transfersRef.current = transferSession;
+      setTransfers(transferSession);
+      rebuildTransferMarkers();
+
+      if (transferSession.length > 0) {
+        const first = transferSession[0];
+        const bounds = transferSession.reduce(
+          (b, t) => b.extend([t.lon, t.lat]),
+          new LngLatBounds([first.lon, first.lat], [first.lon, first.lat])
+        );
+        map.fitBounds(bounds, { padding: 100, duration: 0 });
+      }
+      return;
+    }
+
     gatewayMarkersRef.current.forEach((m) => m.remove());
     gatewayMarkersRef.current = [];
     hubMarkerRef.current?.remove();
     hubMarkerRef.current = null;
+    transferMarkersRef.current.forEach((m) => m.remove());
+    transferMarkersRef.current = [];
 
-    const session = loadSession(targetKey(network, lineId, routeCode, railId));
+    const session = network === 'heat' ? loadHeatSession() : loadSession(targetKey(network, lineId, routeCode, railId));
     anchorsRef.current = session.anchors;
     segmentsRef.current = session.segments;
     setAnchors(session.anchors);
+    useAutoPathRef.current = session.useAutoPath ?? true;
+    setUseAutoPath(session.useAutoPath ?? true);
 
     if (!map || !mapReady) return;
 
@@ -729,6 +1146,77 @@ export default function RouteEditor() {
     heatWeightRef.current = heatWeight;
   }, [heatWeight]);
 
+  useEffect(() => {
+    pendingRefsRef.current = pendingRefs;
+  }, [pendingRefs]);
+
+  useEffect(() => {
+    pendingLabelRef.current = pendingLabel;
+  }, [pendingLabel]);
+
+  // Draws whichever routes are currently picked in the Transfer-mode picker as colored
+  // reference lines, and frames the map to them — the "load the selected routes" view.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !map.getSource('transfer-ref-routes')) return;
+
+    if (network !== 'transfer') {
+      (map.getSource('transfer-ref-routes') as GeoJSONSource).setData({
+        type: 'FeatureCollection',
+        features: [],
+      });
+      return;
+    }
+
+    const features = pendingRefs
+      .filter((r): r is TransferRef => r !== null)
+      .map((ref) => {
+        const coords = refGeometry(ref);
+        if (!coords || coords.length === 0) return null;
+        const resolved = resolveTransferRef(ref);
+        return {
+          type: 'Feature' as const,
+          properties: { color: resolved?.color ?? '#8A8884' },
+          geometry: { type: 'LineString' as const, coordinates: coords },
+        };
+      })
+      .filter((f): f is NonNullable<typeof f> => f !== null);
+
+    (map.getSource('transfer-ref-routes') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features,
+    });
+
+    if (features.length > 0) {
+      const allCoords = features.flatMap((f) => f.geometry.coordinates);
+      const bounds = allCoords.reduce(
+        (b, c) => b.extend(c as [number, number]),
+        new LngLatBounds(allCoords[0] as [number, number], allCoords[0] as [number, number])
+      );
+      map.fitBounds(bounds, { padding: 80, duration: 400 });
+    }
+  }, [pendingRefs, network, mapReady]);
+
+  // Filters by original index (not position in the filtered list) so
+  // updateTransferLabel/updateTransferRefs/removeTransfer keep addressing the right
+  // entry in `transfers` — with 180+ transfers, matching on the actual array index
+  // matters once the visible list is a small subset of the whole thing.
+  const transferSearchQuery = transferSearch.trim().toLowerCase();
+  const filteredTransferIndices = transfers
+    .map((_, i) => i)
+    .filter((i) => {
+      if (!transferSearchQuery) return true;
+      const t = transfers[i];
+      if (t.label?.toLowerCase().includes(transferSearchQuery)) return true;
+      return t.refs.some((ref) => {
+        const resolved = resolveTransferRef(ref);
+        return (
+          resolved?.badge.toLowerCase().includes(transferSearchQuery) ||
+          resolved?.name.toLowerCase().includes(transferSearchQuery)
+        );
+      });
+    });
+
   const gpsExportText = anchors.length
     ? `gps: [\n${segmentsRef.current
         .flat()
@@ -764,7 +1252,9 @@ export default function RouteEditor() {
       ? true
       : network === 'heat'
         ? anchors.length >= 1
-        : anchors.length >= 2) &&
+        : network === 'transfer'
+          ? transfers.length >= 1
+          : anchors.length >= 2) &&
     !busy &&
     !saving;
 
@@ -828,8 +1318,31 @@ export default function RouteEditor() {
               label: a.label || null,
               category: a.category ?? 'commercial',
               weight: a.weight ?? 2,
+              ...(a.population !== undefined ? { population: a.population } : {}),
             })),
           }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
+        setSaveMessage(`Saved to ${data.path}`);
+      } catch (err) {
+        setError((err as Error).message);
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
+
+    if (networkRef.current === 'transfer') {
+      if (transfersRef.current.length < 1) return;
+      setSaving(true);
+      setSaveMessage(null);
+      setError(null);
+      try {
+        const res = await fetch('/api/save-transfers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ transfers: transfersRef.current }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
@@ -921,6 +1434,7 @@ export default function RouteEditor() {
             <option value="heat">Density — Commercial / Population / University</option>
             <option value="gateway">Gateways — Provincial bus terminals</option>
             <option value="hub">Central Hub — Unified Grand Central Station</option>
+            <option value="transfer">Transfers — Interchange points</option>
           </select>
         </div>
 
@@ -1001,6 +1515,23 @@ export default function RouteEditor() {
               <input type="checkbox" checked={showGhost} onChange={(e) => setShowGhost(e.target.checked)} />
               Show existing main-line path as reference
             </label>
+
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--ink2)' }}>
+              <input
+                type="checkbox"
+                checked={useAutoPath}
+                onChange={(e) => toggleAutoPath(e.target.checked)}
+                disabled={busy}
+              />
+              Use auto road-snapping (uncheck for straight lines)
+            </label>
+            {!useAutoPath && (
+              <div style={{ fontSize: 11, color: 'var(--ink3)', lineHeight: 1.5 }}>
+                Segments connect anchors directly instead of following OSRM&rsquo;s driving
+                directions — click closer together along curves for accuracy. Toggling this
+                re-lays every existing segment on this route immediately.
+              </div>
+            )}
           </>
         ) : network === 'rail' ? (
           <>
@@ -1024,6 +1555,7 @@ export default function RouteEditor() {
                 {RAIL_LINES.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name} — {r.fullName}
+                    {!r.built ? ' (not yet operational)' : ''}
                   </option>
                 ))}
               </select>
@@ -1127,14 +1659,49 @@ export default function RouteEditor() {
               gateway above (or click its marker on the map) before placing the next one.
             </div>
           </>
-        ) : (
+        ) : network === 'hub' ? (
           <div style={{ fontSize: 11, color: 'var(--ink3)', lineHeight: 1.5 }}>
             {CENTRAL_HUB.name} — a single unified point, distinct from the gateways. Click anywhere
             on the map to move it there, or drag its marker directly.
           </div>
+        ) : (
+          <>
+            <div>
+              <label style={{ fontSize: 12, color: 'var(--ink2)', display: 'block', marginBottom: 6 }}>
+                Transfer name (optional)
+              </label>
+              <input
+                value={pendingLabel}
+                onChange={(e) => setPendingLabel(e.target.value)}
+                placeholder="e.g. Cubao Interchange"
+                style={{
+                  width: '100%',
+                  padding: '8px 10px',
+                  borderRadius: 6,
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg)',
+                  color: 'var(--ink)',
+                  fontSize: 14,
+                }}
+              />
+            </div>
+
+            <div>
+              <label style={{ fontSize: 12, color: 'var(--ink2)', display: 'block', marginBottom: 6 }}>
+                Routes meeting here
+              </label>
+              <RoutePicker refs={pendingRefs} onChange={setPendingRefs} />
+            </div>
+
+            <div style={{ fontSize: 11, color: 'var(--ink3)', lineHeight: 1.5 }}>
+              Pick 2 or more routes above, then click the map where they physically meet to drop a
+              transfer point. Each point is independent — edit its name/routes from the list below,
+              or drag its marker to reposition it.
+            </div>
+          </>
         )}
 
-        {network !== 'gateway' && network !== 'hub' && (
+        {network !== 'gateway' && network !== 'hub' && network !== 'transfer' && (
           <div style={{ display: 'flex', gap: 8 }}>
             <button onClick={undo} disabled={busy || anchors.length === 0} style={btnStyle}>
               Undo last point
@@ -1155,7 +1722,9 @@ export default function RouteEditor() {
                   ? 'Save gateways to /data'
                   : network === 'hub'
                     ? 'Save hub to /data'
-                    : 'Save route to /data'}
+                    : network === 'transfer'
+                      ? 'Save transfers to /data'
+                      : 'Save route to /data'}
           </button>
           <div style={{ fontSize: 10, color: 'var(--ink3)', marginTop: 4, fontFamily: 'monospace' }}>
             {network === 'heat' ? (
@@ -1164,6 +1733,8 @@ export default function RouteEditor() {
               '→ data/gateways.json (all 8 gateways, overwritten each save)'
             ) : network === 'hub' ? (
               '→ data/central-hub.json (overwritten each save)'
+            ) : network === 'transfer' ? (
+              '→ data/transfers.json (all transfers, overwritten each save)'
             ) : (
               <>
                 → data/routes/
@@ -1259,7 +1830,109 @@ export default function RouteEditor() {
           </div>
         )}
 
-        {network !== 'gateway' && network !== 'hub' && (
+        {network === 'transfer' && (
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--ink2)', marginBottom: 6 }}>
+              Transfers ({transferSearchQuery ? `${filteredTransferIndices.length} of ${transfers.length}` : transfers.length})
+            </div>
+            <input
+              value={transferSearch}
+              onChange={(e) => setTransferSearch(e.target.value)}
+              placeholder="Search by name, route number, or route name…"
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                marginBottom: 8,
+                fontSize: 12,
+                padding: '6px 8px',
+                borderRadius: 4,
+                border: '1px solid var(--border)',
+                background: 'var(--bg)',
+                color: 'var(--ink)',
+              }}
+            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 320, overflowY: 'auto' }}>
+              {filteredTransferIndices.length === 0 && (
+                <div style={{ fontSize: 11, color: 'var(--ink3)' }}>No transfers match &ldquo;{transferSearch}&rdquo;.</div>
+              )}
+              {filteredTransferIndices.map((i) => {
+                const t = transfers[i];
+                return (
+                <div
+                  key={i}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                    padding: 8,
+                    borderRadius: 6,
+                    border: '1px solid var(--border)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div style={{ display: 'flex', flexShrink: 0 }}>
+                      {t.refs.map((ref, ri) => {
+                        const resolved = resolveTransferRef(ref);
+                        return (
+                          <span
+                            key={ri}
+                            title={resolved?.name}
+                            style={{
+                              width: 18,
+                              height: 18,
+                              borderRadius: '50%',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: 8,
+                              fontWeight: 700,
+                              color: '#fff',
+                              background: resolved?.color ?? '#8A8884',
+                              border: '2px solid var(--bg)',
+                              boxShadow: '0 0 0 1px var(--border)',
+                              marginLeft: ri === 0 ? 0 : -6,
+                            }}
+                          >
+                            {resolved?.badge}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <input
+                      value={t.label ?? ''}
+                      placeholder={`Transfer ${i + 1}`}
+                      onChange={(e) => updateTransferLabel(i, e.target.value)}
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        fontSize: 12,
+                        padding: '4px 6px',
+                        borderRadius: 4,
+                        border: '1px solid var(--border)',
+                        background: 'var(--bg)',
+                        color: 'var(--ink)',
+                      }}
+                    />
+                    <button
+                      onClick={() => removeTransfer(i)}
+                      title="Remove transfer"
+                      style={{ ...smallBtnStyle, flexShrink: 0, padding: '3px 7px' }}
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <RoutePicker refs={t.refs} onChange={(refs) => updateTransferRefs(i, refs)} />
+                  <div style={{ fontSize: 10, fontFamily: 'monospace', color: 'var(--ink3)' }}>
+                    {t.lat.toFixed(6)}, {t.lon.toFixed(6)}
+                  </div>
+                </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {network !== 'gateway' && network !== 'hub' && network !== 'transfer' && (
         <div>
           <div style={{ fontSize: 12, color: 'var(--ink2)', marginBottom: 6 }}>
             {network === 'heat' ? `Points (${anchors.length})` : `Waypoints (${anchors.length})`}
