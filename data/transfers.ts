@@ -48,6 +48,22 @@ export function resolveTransferRef(ref: TransferRef): ResolvedTransferRef | null
   return { badge: rail.name, color: rail.color, name: rail.fullName };
 }
 
+// Display order for a transfer's refs: Main line, then Secondary (feeder), then
+// Tertiary, then Railway — regardless of the order routes were picked in the editor.
+export function transferRefRank(ref: TransferRef): number {
+  if (ref.kind === 'main') return 0;
+  if (ref.kind === 'sub') {
+    const line = LINES.find((l) => l.id === ref.lineId);
+    const route = line?.routes.find((r) => r.c === ref.routeCode);
+    return route?.tertiary ? 2 : 1;
+  }
+  return 3; // rail
+}
+
+export function sortTransferRefs(refs: TransferRef[]): TransferRef[] {
+  return [...refs].sort((a, b) => transferRefRank(a) - transferRefRank(b));
+}
+
 // Stable identity string for a ref — used as a <select> option value and for equality
 // checks, since two refs are "the same route" iff this key matches.
 export function transferRefKey(ref: TransferRef): string {

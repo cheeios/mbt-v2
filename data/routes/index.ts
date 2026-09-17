@@ -21,6 +21,7 @@ import r_line1 from './line1.json';
 import r_line2_20 from './line2-20.json';
 import r_line2_200 from './line2-200.json';
 import r_line2_201 from './line2-201.json';
+import r_line2_202 from './line2-202.json';
 import r_line2_21 from './line2-21.json';
 import r_line2_22 from './line2-22.json';
 import r_line2_23 from './line2-23.json';
@@ -69,6 +70,7 @@ import r_line5_55 from './line5-55.json';
 import r_line5_56 from './line5-56.json';
 import r_line5_57 from './line5-57.json';
 import r_line5_58 from './line5-58.json';
+import r_line5_59 from './line5-59.json';
 import r_line5 from './line5.json';
 import r_line6_60 from './line6-60.json';
 import r_line6_600 from './line6-600.json';
@@ -90,6 +92,7 @@ import r_rail_lrt2 from './rail-lrt2.json';
 import r_rail_mrt3 from './rail-mrt3.json';
 import r_rail_mrt7 from './rail-mrt7.json';
 import r_rail_nscr from './rail-nscr.json';
+import r_rail_mmsp from './rail-mmsp.json';
 
 export interface SavedRouteAnchor {
   lat: number;
@@ -131,6 +134,7 @@ const ALL_ROUTES = [
   r_line2_20,
   r_line2_200,
   r_line2_201,
+  r_line2_202,
   r_line2_21,
   r_line2_22,
   r_line2_23,
@@ -179,6 +183,7 @@ const ALL_ROUTES = [
   r_line5_56,
   r_line5_57,
   r_line5_58,
+  r_line5_59,
   r_line5,
   r_line6_60,
   r_line6_600,
@@ -200,6 +205,7 @@ const ALL_ROUTES = [
   r_rail_mrt3,
   r_rail_mrt7,
   r_rail_nscr,
+  r_rail_mmsp,
 ] as SavedRoute[];
 
 // Main line geometry (one per L1-L7), keyed by lineId — same shape used by /test-map/editor's

@@ -56,14 +56,15 @@ export default function RoutesClient() {
           Seven corridors.<br />One system.
         </h1>
         <p style={{ fontSize: 14, fontWeight: 300, color: 'var(--ink2)', lineHeight: 1.75, maxWidth: 520, marginBottom: 24 }}>
-          Proposed bus stops &amp; stations across all 7 BRT main lines, with feeder routes — 139 km of dedicated busway for Metro Manila.
+          Proposed bus stops &amp; stations across all 7 BRT main lines, with feeder routes — 131.42 km of dedicated busway for Metro Manila.
         </p>
         <div style={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
           {[
             { num: '7', label: 'Main lines' },
-            { num: '139', label: 'Total km' },
-            { num: '118', label: 'Total stops' },
-            { num: '64', label: 'Feeder routes' },
+            { num: '131.42', label: 'Main line km' },
+            { num: '529.91', label: 'Total network km' },
+            { num: '121', label: 'Total stops' },
+            { num: '79', label: 'Feeder routes' },
           ].map((s) => (
             <div key={s.label} style={{ padding: '11px 18px', background: 'var(--white)', border: '1px solid var(--border)', fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' as const, color: 'var(--ink3)' }}>
               <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 20, display: 'block', lineHeight: 1, marginBottom: 3, color: 'var(--ink)', letterSpacing: '-0.01em' }}>{s.num}</strong>

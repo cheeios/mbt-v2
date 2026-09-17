@@ -6,16 +6,17 @@ export interface RailLine {
   fullName: string;
   color: string;
   built: boolean; // false = under construction/not yet operational (drawn lighter/dashed, same * convention as data/gateways.ts)
+  coverageIncluded?: boolean; // count this unbuilt line's walking-distance band in "Existing Rail Coverage" anyway — for lines far enough into construction that treating them as coverage is reasonable, unlike more speculative unbuilt lines
 }
 
 export const RAIL_LINES: RailLine[] = [
   { id: 'lrt1', name: 'LRT-1', fullName: 'LRT Line 1', color: '#2D9E5F', built: true },
   { id: 'lrt2', name: 'LRT-2', fullName: 'LRT Line 2', color: '#7B3FA0', built: true },
   { id: 'mrt3', name: 'MRT-3', fullName: 'MRT Line 3', color: '#1E5FA8', built: true },
-  { id: 'mmsp', name: 'MMSP', fullName: 'Metro Manila Subway', color: '#C2185B', built: false },
-  { id: 'nscr', name: 'NSCR', fullName: 'North-South Commuter Railway', color: '#F07020', built: false },
+  { id: 'mmsp', name: 'MMSP', fullName: 'Metro Manila Subway', color: '#C2185B', built: false, coverageIncluded: true },
+  { id: 'nscr', name: 'NSCR', fullName: 'North-South Commuter Railway', color: '#F07020', built: false, coverageIncluded: true },
   // Placeholder color, not verified against official branding — swap freely.
-  { id: 'mrt7', name: 'MRT-7', fullName: 'MRT Line 7', color: '#4A6670', built: false },
+  { id: 'mrt7', name: 'MRT-7', fullName: 'MRT Line 7', color: '#4A6670', built: false, coverageIncluded: true },
 ];
 
 export const RAIL_IDS: string[] = RAIL_LINES.map((r) => r.id);

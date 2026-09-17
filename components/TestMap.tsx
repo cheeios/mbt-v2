@@ -22,7 +22,7 @@ import { RAIL_LINES } from '@/data/rail-lines';
 import { HEAT_POINTS, CATEGORY_COLORS } from '@/data/heatpoints';
 import { GATEWAYS } from '@/data/gateways';
 import { DISTRICTS, lineIntersectsRing } from '@/data/districts';
-import { TRANSFERS, resolveTransferRef } from '@/data/transfers';
+import { TRANSFERS, resolveTransferRef, sortTransferRefs } from '@/data/transfers';
 
 // Routes that don't pass through the selected district recede to this neutral grey
 // instead of disappearing — keeps the network's overall shape legible while the
@@ -59,6 +59,29 @@ const meterWidthExpression = (meters: number): ExpressionSpecification => [
   22,
   pixelsForMeters(meters, 22),
 ];
+
+// Chaikin corner-cutting: replaces each interior vertex with two points pulled in
+// along its edges, iteratively rounding sharp kinks into gentle curves. Used only for
+// MMSP — unlike LRT/MRT's straight anchor-to-anchor segments (those are elevated/at-grade
+// and can bend sharply at a pylon), a bored subway tunnel physically can't turn on a dime,
+// so its station-to-station polyline reads more truthfully with softened corners.
+// Endpoints are preserved so the line still terminates exactly at the first/last station.
+function chaikinSmooth(points: [number, number][], iterations = 2): [number, number][] {
+  let result = points;
+  for (let iter = 0; iter < iterations; iter++) {
+    if (result.length < 3) break;
+    const next: [number, number][] = [result[0]];
+    for (let i = 0; i < result.length - 1; i++) {
+      const [x0, y0] = result[i];
+      const [x1, y1] = result[i + 1];
+      next.push([0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1]);
+      next.push([0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1]);
+    }
+    next.push(result[result.length - 1]);
+    result = next;
+  }
+  return result;
+}
 
 // MapLibre derives its worker script URL from import.meta.url at runtime, which
 // resolves to a bundler-hashed chunk path that doesn't exist under Turbopack —
@@ -162,7 +185,7 @@ export default function TestMap() {
   const [showCoverage, setShowCoverage] = useState(false);
   const [showRailCoverage, setShowRailCoverage] = useState(false);
   const [legendOpen, setLegendOpen] = useState(true);
-  const [showCitationModal, setShowCitationModal] = useState(false);
+  const [citationModal, setCitationModal] = useState<'residential' | 'rail' | null>(null);
 
   // The full checklist eats a lot of a phone screen over the map — start collapsed
   // on narrow viewports so the map is visible on load, still one tap away.
@@ -314,35 +337,51 @@ export default function TestMap() {
       for (const route of RAIL_ROUTES) {
         const rail = RAIL_LINES.find((r) => r.id === route.railId);
         if (!rail) continue;
-        const coordinates = route.gps.map(([lat, lon]) => [lon, lat] as [number, number]);
+        const isSubway = rail.id === 'mmsp';
+        let coordinates = route.gps.map(([lat, lon]) => [lon, lat] as [number, number]);
+        if (isSubway) {
+          // Drop the duplicate junction points straightSegment leaves at each anchor
+          // (each station-to-station segment repeats its shared endpoint) before
+          // smoothing — Chaikin on a zero-length edge just wastes an iteration on it.
+          const deduped = coordinates.filter(
+            (p, i) => i === 0 || p[0] !== coordinates[i - 1][0] || p[1] !== coordinates[i - 1][1]
+          );
+          coordinates = chaikinSmooth(deduped, 3);
+        }
         const sourceId = `rail-${route.railId}`;
         const casingId = `${sourceId}-casing`;
         const railLineId = `${sourceId}-line`;
-        const baseWidth = 6;
+        // Uniformly thinner across every rail line now — the subway's understated
+        // look reads better next to surface rail than the old chunky width=6 did.
+        // Squared-off termini stay subway-only: a bored tunnel doesn't end in a
+        // rounded cap the way a track does, but LRT/MRT/NSCR still run to a stop.
+        const baseWidth = 4.5;
+        const lineCap = isSubway ? 'butt' : 'round';
 
         map.addSource(sourceId, {
           type: 'geojson',
           data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } },
         });
-        // Not-yet-operational rail (MMSP, NSCR, MRT-7) reads as "proposed" the same way
-        // gateways.ts's built:false does — lighter casing, sparser dash, dimmer line —
-        // instead of looking identical to track that's actually running today.
-        const casingOpacity = rail.built ? 1 : 0.45;
-        const lineOpacity = rail.built ? 1 : 0.55;
-        const dasharray: [number, number] = rail.built ? [3, 2] : [2, 3];
+        // Every rail line now gets a shade of the same muted treatment — running
+        // track is least muted (still reads as solid/real), not-yet-built track more
+        // so, and the subway most of all, so the built/unbuilt distinction survives
+        // as a gradient instead of a hard cutoff between "solid" and "faded."
+        const casingOpacity = rail.built ? 0.85 : isSubway ? 0.28 : 0.45;
+        const lineOpacity = rail.built ? 0.9 : isSubway ? 0.35 : 0.55;
+        const dasharray: [number, number] = rail.built ? [3, 2] : isSubway ? [1, 4] : [2, 3];
 
         map.addLayer({
           id: casingId,
           type: 'line',
           source: sourceId,
-          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          layout: { 'line-join': 'round', 'line-cap': lineCap },
           paint: { 'line-color': '#1A1917', 'line-width': baseWidth + 2.5, 'line-opacity': casingOpacity },
         });
         map.addLayer({
           id: railLineId,
           type: 'line',
           source: sourceId,
-          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          layout: { 'line-join': 'round', 'line-cap': lineCap },
           paint: {
             'line-color': rail.color,
             'line-width': baseWidth,
@@ -352,10 +391,17 @@ export default function TestMap() {
         });
 
         railLayerIds.current.push(casingId, railLineId);
-        const label = `${rail.name} — ${rail.fullName}${rail.built ? '' : ' (not yet operational)'}`;
+        // Badge shows the short code, with the same trailing "*" convention as
+        // data/gateways.ts and the station tags in data/lines.ts for not-yet-built
+        // infrastructure — explained once in the legend's "[*]" note instead of
+        // spelling out "(not yet operational)" inline on every hover.
+        const badgeNumber = rail.built ? rail.name : `${rail.name}*`;
+        const label = rail.fullName;
         layerMeta.current[casingId] = {
           label,
           baseWidth: baseWidth + 2.5,
+          badgeNumber,
+          badgeColor: rail.color,
           color: '#1A1917',
           opacity: casingOpacity,
           coords: coordinates,
@@ -363,14 +409,17 @@ export default function TestMap() {
         layerMeta.current[railLineId] = {
           label,
           baseWidth,
+          badgeNumber,
+          badgeColor: rail.color,
           color: rail.color,
           opacity: lineOpacity,
           coords: coordinates,
         };
 
-        // "Existing Rail Coverage" means coverage that exists *today* — track that isn't
-        // running yet shouldn't count toward it.
-        if (rail.built) railCoverageLines.push(coordinates);
+        // "Existing Rail Coverage" is mostly track that's running *today*, but MRT-7 and
+        // NSCR (coverageIncluded) are far enough into construction to count too — unlike
+        // MMSP, which stays excluded as more speculative.
+        if (rail.built || rail.coverageIncluded) railCoverageLines.push(coordinates);
         extend(coordinates);
       }
 
@@ -561,7 +610,24 @@ export default function TestMap() {
         const meta = layerMeta.current[layerId];
         if (meta) {
           map.setPaintProperty(layerId, 'line-width', meta.baseWidth + 2);
-          if (meta.badgeNumber) {
+          // Rail gets a colored swatch + its short code + full name, no white-on-color
+          // text — a colored pill with white text reads fine for a 1-3 char BRT route
+          // number, but felt off for rail, so this is just a plain dot in the line's
+          // color, with the code/name both in the card's normal ink color.
+          if (layerId.startsWith('rail-') && meta.badgeNumber) {
+            popup
+              .setLngLat(lngLat)
+              .setHTML(
+                `<div style="display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.15);white-space:nowrap;">
+                  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${meta.badgeColor};flex-shrink:0;"></span>
+                  <span style="font-size:11px;font-weight:700;color:var(--ink);">${meta.badgeNumber}</span>
+                  <span style="font-size:11px;color:var(--ink2);">${meta.label}</span>
+                </div>`
+              )
+              .addTo(map);
+            popup.addClassName('transfer-popup');
+            popup.removeClassName('badge-popup');
+          } else if (meta.badgeNumber) {
             popup
               .setLngLat(lngLat)
               .setHTML(
@@ -737,10 +803,20 @@ export default function TestMap() {
       const el = document.createElement('div');
       el.style.display = 'flex';
       el.style.cursor = 'pointer';
-      const names = t.refs.map((ref) => resolveTransferRef(ref)?.name ?? '?').join(' ↔ ');
+      // Always show Main line first, then Secondary (feeder), Tertiary, then Railway —
+      // regardless of the order routes were picked when the transfer was plotted.
+      const sortedRefs = sortTransferRefs(t.refs);
+      const names = sortedRefs.map((ref) => resolveTransferRef(ref)?.name ?? '?').join(' ↔ ');
       el.title = t.label ? `${t.label} — ${names}` : names;
 
-      t.refs.forEach((ref, ri) => {
+      // The badge cluster stays bus/BRT-only — a rail code like "MMSP" doesn't fit a
+      // 20px circle (it was rendering as clipped/wrapped text), and the rail line
+      // itself is already visible on the map at that point, so nothing is lost by
+      // not badging it here too. The hover card below still lists every ref, rail
+      // included, since a text row has no size constraint.
+      const badgeRefs = sortedRefs.filter((ref) => ref.kind !== 'rail');
+
+      badgeRefs.forEach((ref, ri) => {
         const resolved = resolveTransferRef(ref);
         const dot = document.createElement('div');
         dot.style.width = '20px';
@@ -769,7 +845,7 @@ export default function TestMap() {
       el.addEventListener('mouseenter', () => {
         const popup = popupRef.current;
         if (!popup) return;
-        const rows = t.refs
+        const rows = sortedRefs
           .map((ref) => {
             const resolved = resolveTransferRef(ref);
             return `<div style="display:flex;align-items:flex-start;gap:8px;">
@@ -934,10 +1010,28 @@ export default function TestMap() {
           Tertiary routes
         </label>
         <div style={{ height: 1, background: 'var(--border)', margin: '2px 0' }} />
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-          <input type="checkbox" checked={showRail} onChange={(e) => setShowRail(e.target.checked)} />
-          Rail Lines
-        </label>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', flex: 1 }}>
+            <input type="checkbox" checked={showRail} onChange={(e) => setShowRail(e.target.checked)} />
+            Rail Lines
+          </label>
+          <button
+            onClick={() => setCitationModal('rail')}
+            title="About the * marker"
+            style={{
+              fontSize: 9,
+              color: 'var(--ink3)',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              lineHeight: 1,
+              textDecoration: 'underline',
+            }}
+          >
+            [*]
+          </button>
+        </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
           <input type="checkbox" checked={showGateways} onChange={(e) => setShowGateways(e.target.checked)} />
           Gateways
@@ -969,7 +1063,7 @@ export default function TestMap() {
             Residential Density
           </label>
           <button
-            onClick={() => setShowCitationModal(true)}
+            onClick={() => setCitationModal('residential')}
             title="Data source and coverage note"
             style={{
               fontSize: 9,
@@ -1015,9 +1109,9 @@ export default function TestMap() {
         )}
       </div>
 
-      {showCitationModal && (
+      {citationModal && (
         <div
-          onClick={() => setShowCitationModal(false)}
+          onClick={() => setCitationModal(null)}
           style={{
             position: 'fixed',
             inset: 0,
@@ -1042,10 +1136,10 @@ export default function TestMap() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink)' }}>
-                Residential Density — Data Note
+                {citationModal === 'rail' ? 'Rail Lines — About the *' : 'Residential Density — Data Note'}
               </div>
               <button
-                onClick={() => setShowCitationModal(false)}
+                onClick={() => setCitationModal(null)}
                 aria-label="Close"
                 style={{
                   background: 'none',
@@ -1062,32 +1156,45 @@ export default function TestMap() {
               </button>
             </div>
 
-            <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 12 }}>
-              <strong style={{ color: 'var(--ink)' }}>[1] Source:</strong>{' '}
-              Philippine Statistics Authority,{' '}
-              <em>Highlights of the National Capital Region (NCR) Population, 2024 Census of Population
-              (2024 POPCEN)</em> — official barangay-level population counts for all 17 NCR cities and
-              municipalities, as of 1 July 2024.
-            </div>
+            {citationModal === 'rail' ? (
+              <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6 }}>
+                <strong style={{ color: 'var(--ink)' }}>*</strong> marks MRT-7, NSCR, and MMSP (Metro
+                Manila Subway) as not yet operational — under construction or still in planning, as of{' '}
+                <strong style={{ color: 'var(--ink)' }}>September 2026</strong>, when this map was put
+                together. LRT-1, LRT-2, and MRT-3 carry no asterisk because they&rsquo;re running today.
+                Construction status can advance quickly, so treat this as a snapshot rather than a live feed —
+                check official DOTr updates for the current status of any unmarked line.
+              </div>
+            ) : (
+              <>
+                <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 12 }}>
+                  <strong style={{ color: 'var(--ink)' }}>[1] Source:</strong>{' '}
+                  Philippine Statistics Authority,{' '}
+                  <em>Highlights of the National Capital Region (NCR) Population, 2024 Census of Population
+                  (2024 POPCEN)</em> — official barangay-level population counts for all 17 NCR cities and
+                  municipalities, as of 1 July 2024.
+                </div>
 
-            <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 14 }}>
-              <strong style={{ color: 'var(--ink)' }}>Why Manila looks empty:</strong>{' '}
-              the PSA data covers
-              Manila too, but Manila&rsquo;s 897 individually numbered barangays aren&rsquo;t available as mapped
-              boundaries in either of the two geographic sources checked for this project — so there&rsquo;s
-              no reliable coordinate to plot each one at. Every other NCR city/municipality (99.6% of the
-              matched population) uses real barangay boundaries. Manila will be filled in once a usable
-              boundary source is found.
-            </div>
+                <div style={{ fontSize: 12, color: 'var(--ink2)', lineHeight: 1.6, marginBottom: 14 }}>
+                  <strong style={{ color: 'var(--ink)' }}>Why Manila looks empty:</strong>{' '}
+                  the PSA data covers
+                  Manila too, but Manila&rsquo;s 897 individually numbered barangays aren&rsquo;t available as mapped
+                  boundaries in either of the two geographic sources checked for this project — so there&rsquo;s
+                  no reliable coordinate to plot each one at. Every other NCR city/municipality (99.6% of the
+                  matched population) uses real barangay boundaries. Manila will be filled in once a usable
+                  boundary source is found.
+                </div>
 
-            <a
-              href="https://psa.gov.ph/content/highlights-national-capital-region-ncr-population-2024-census-population-2024-popcen"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ fontSize: 11, color: 'var(--ink)', textDecoration: 'underline' }}
-            >
-              View the PSA source page →
-            </a>
+                <a
+                  href="https://psa.gov.ph/content/highlights-national-capital-region-ncr-population-2024-census-population-2024-popcen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: 11, color: 'var(--ink)', textDecoration: 'underline' }}
+                >
+                  View the PSA source page →
+                </a>
+              </>
+            )}
           </div>
         </div>
       )}
