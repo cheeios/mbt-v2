@@ -267,7 +267,7 @@ export default function HomePage() {
         >
           {[
             { num: '7', label: 'BRT corridors', accent: false },
-            { num: '73+', label: 'Feeder routes', accent: false },
+            { num: '79', label: 'Feeder routes', accent: false },
             { num: '24/7', label: 'Main line ops', accent: false },
             { num: '2019', label: 'Conceived', accent: true },
           ].map((stat) => (
@@ -507,9 +507,9 @@ export default function HomePage() {
               >
                 {[
                   { num: '7', label: 'Main lines' },
-                  { num: '139', label: 'Total km' },
-                  { num: '118', label: 'Total stops' },
-                  { num: '46', label: 'Feeder routes' },
+                  { num: '131.42', label: 'Total km' },
+                  { num: '121', label: 'Total stops' },
+                  { num: '79', label: 'Feeder routes' },
                 ].map((s) => (
                   <div
                     key={s.label}

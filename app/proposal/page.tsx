@@ -198,9 +198,9 @@ export default function ProposalPage() {
           <div className="stat-grid" style={{ marginTop: 60 }}>
             {[
               { n: '7',    label: 'BRT Corridors' },
-              { n: '139',  label: 'Total KM' },
-              { n: '118',  label: 'Total Stops' },
-              { n: '46',   label: 'Feeder Routes', accent: true },
+              { n: '131.42',  label: 'Total KM' },
+              { n: '121',  label: 'Total Stops' },
+              { n: '79',   label: 'Feeder Routes', accent: true },
             ].map((s) => (
               <div
                 key={s.label}
