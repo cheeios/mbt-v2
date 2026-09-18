@@ -3,44 +3,43 @@
 
 import r_line1_10 from './line1-10.json';
 import r_line1_100 from './line1-100.json';
-import r_line1_101 from './line1-101.json';
-import r_line1_102 from './line1-102.json';
-import r_line1_103 from './line1-103.json';
-import r_line1_104 from './line1-104.json';
-import r_line1_105 from './line1-105.json';
 import r_line1_11 from './line1-11.json';
 import r_line1_12 from './line1-12.json';
+import r_line1_120 from './line1-120.json';
 import r_line1_13 from './line1-13.json';
 import r_line1_14 from './line1-14.json';
 import r_line1_15 from './line1-15.json';
+import r_line1_150 from './line1-150.json';
 import r_line1_16 from './line1-16.json';
 import r_line1_17 from './line1-17.json';
 import r_line1_18 from './line1-18.json';
+import r_line1_180 from './line1-180.json';
+import r_line1_181 from './line1-181.json';
 import r_line1_19 from './line1-19.json';
 import r_line1 from './line1.json';
 import r_line2_20 from './line2-20.json';
 import r_line2_200 from './line2-200.json';
-import r_line2_201 from './line2-201.json';
-import r_line2_202 from './line2-202.json';
 import r_line2_21 from './line2-21.json';
 import r_line2_22 from './line2-22.json';
+import r_line2_220 from './line2-220.json';
 import r_line2_23 from './line2-23.json';
 import r_line2_24 from './line2-24.json';
 import r_line2_25 from './line2-25.json';
 import r_line2_26 from './line2-26.json';
 import r_line2_27 from './line2-27.json';
 import r_line2_28 from './line2-28.json';
+import r_line2_280 from './line2-280.json';
 import r_line2_29 from './line2-29.json';
 import r_line2 from './line2.json';
 import r_line3_30 from './line3-30.json';
-import r_line3_300 from './line3-300.json';
-import r_line3_301 from './line3-301.json';
-import r_line3_302 from './line3-302.json';
-import r_line3_303 from './line3-303.json';
 import r_line3_31 from './line3-31.json';
 import r_line3_32 from './line3-32.json';
+import r_line3_320 from './line3-320.json';
 import r_line3_33 from './line3-33.json';
+import r_line3_330 from './line3-330.json';
 import r_line3_34 from './line3-34.json';
+import r_line3_340 from './line3-340.json';
+import r_line3_341 from './line3-341.json';
 import r_line3_35 from './line3-35.json';
 import r_line3_36 from './line3-36.json';
 import r_line3_37 from './line3-37.json';
@@ -48,14 +47,15 @@ import r_line3_38 from './line3-38.json';
 import r_line3 from './line3.json';
 import r_line4_40 from './line4-40.json';
 import r_line4_400 from './line4-400.json';
-import r_line4_401 from './line4-401.json';
-import r_line4_402 from './line4-402.json';
-import r_line4_403 from './line4-403.json';
 import r_line4_41 from './line4-41.json';
+import r_line4_410 from './line4-410.json';
 import r_line4_42 from './line4-42.json';
 import r_line4_43 from './line4-43.json';
 import r_line4_44 from './line4-44.json';
 import r_line4_45 from './line4-45.json';
+import r_line4_450 from './line4-450.json';
+import r_line4_451 from './line4-451.json';
+import r_line4_452 from './line4-452.json';
 import r_line4_46 from './line4-46.json';
 import r_line4 from './line4.json';
 import r_line5_50 from './line5-50.json';
@@ -73,10 +73,10 @@ import r_line5_58 from './line5-58.json';
 import r_line5_59 from './line5-59.json';
 import r_line5 from './line5.json';
 import r_line6_60 from './line6-60.json';
-import r_line6_600 from './line6-600.json';
-import r_line6_601 from './line6-601.json';
 import r_line6_61 from './line6-61.json';
+import r_line6_610 from './line6-610.json';
 import r_line6_62 from './line6-62.json';
+import r_line6_620 from './line6-620.json';
 import r_line6_63 from './line6-63.json';
 import r_line6_64 from './line6-64.json';
 import r_line6_65 from './line6-65.json';
@@ -116,44 +116,43 @@ export interface SavedRoute {
 const ALL_ROUTES = [
   r_line1_10,
   r_line1_100,
-  r_line1_101,
-  r_line1_102,
-  r_line1_103,
-  r_line1_104,
-  r_line1_105,
   r_line1_11,
   r_line1_12,
+  r_line1_120,
   r_line1_13,
   r_line1_14,
   r_line1_15,
+  r_line1_150,
   r_line1_16,
   r_line1_17,
   r_line1_18,
+  r_line1_180,
+  r_line1_181,
   r_line1_19,
   r_line1,
   r_line2_20,
   r_line2_200,
-  r_line2_201,
-  r_line2_202,
   r_line2_21,
   r_line2_22,
+  r_line2_220,
   r_line2_23,
   r_line2_24,
   r_line2_25,
   r_line2_26,
   r_line2_27,
   r_line2_28,
+  r_line2_280,
   r_line2_29,
   r_line2,
   r_line3_30,
-  r_line3_300,
-  r_line3_301,
-  r_line3_302,
-  r_line3_303,
   r_line3_31,
   r_line3_32,
+  r_line3_320,
   r_line3_33,
+  r_line3_330,
   r_line3_34,
+  r_line3_340,
+  r_line3_341,
   r_line3_35,
   r_line3_36,
   r_line3_37,
@@ -161,14 +160,15 @@ const ALL_ROUTES = [
   r_line3,
   r_line4_40,
   r_line4_400,
-  r_line4_401,
-  r_line4_402,
-  r_line4_403,
   r_line4_41,
+  r_line4_410,
   r_line4_42,
   r_line4_43,
   r_line4_44,
   r_line4_45,
+  r_line4_450,
+  r_line4_451,
+  r_line4_452,
   r_line4_46,
   r_line4,
   r_line5_50,
@@ -186,10 +186,10 @@ const ALL_ROUTES = [
   r_line5_59,
   r_line5,
   r_line6_60,
-  r_line6_600,
-  r_line6_601,
   r_line6_61,
+  r_line6_610,
   r_line6_62,
+  r_line6_620,
   r_line6_63,
   r_line6_64,
   r_line6_65,
@@ -221,4 +221,3 @@ export const SUB_ROUTES: SavedRoute[] = ALL_ROUTES.filter(
 
 // Existing (non-MBT) rail lines — see data/rail-lines.ts.
 export const RAIL_ROUTES: SavedRoute[] = ALL_ROUTES.filter((r) => r.railId !== undefined);
-
