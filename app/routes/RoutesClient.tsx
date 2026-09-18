@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { LINES, feederTagColors, mbtTagColors, type Line, type Station } from '@/data/lines';
 import { TbTrain } from 'react-icons/tb';
 import RouteMap from '@/components/RouteMap';
+import RouteIndexTable from '@/components/RouteIndexTable';
 
 export default function RoutesClient() {
   const [openLineId, setOpenLineId] = useState<number | null>(null);
@@ -195,7 +196,26 @@ export default function RoutesClient() {
         </div>
       </div>
 
+      {/* Full route index */}
+      <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 40px 80px', borderTop: '1px solid var(--border)' }} className="routes-index">
+        <div style={{ padding: '32px 0 20px' }}>
+          <div style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.5px', color: 'var(--ink3)', marginBottom: 6 }}>
+            Route Index
+          </div>
+          <p style={{ fontSize: 12, color: 'var(--ink3)', lineHeight: 1.6, maxWidth: 480 }}>
+            Every main, feeder, and tertiary route in the network — 86 routes across 7 lines. Lengths shown are approximate, subject to revision as routes are finalized.
+          </p>
+        </div>
+        <RouteIndexTable />
+      </div>
+
       <style>{`
+        @media (max-width: 640px) {
+          .routes-index {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+          }
+        }
         @media (max-width: 960px) {
           .routes-layout {
             grid-template-columns: 1fr !important;
