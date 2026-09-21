@@ -2,8 +2,8 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react';
 
-const SVG_W = 1299;
-const SVG_H = 918;
+const SVG_W = 900;
+const SVG_H = 938;
 const SVG_ASPECT = SVG_W / SVG_H;
 const MIN_VBW = SVG_W / 8;   // max zoom = 8×
 const MAX_VBW = SVG_W * 2;   // min zoom = 0.5×
@@ -62,7 +62,7 @@ export default function TransitMapViewer() {
 
   // Fetch and inline the SVG so it renders as real vectors (no rasterisation)
   useEffect(() => {
-    fetch('/transit-map.svg')
+    fetch('/Transit_Map.svg')
       .then(r => r.text())
       .then(text => {
         const container = mapRef.current;

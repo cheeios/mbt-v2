@@ -343,8 +343,8 @@ export const LINES: Line[] = [
       { c: '46', n: 'Festival Mall – Muntinlupa GC Line', km: '4.23' },
       { c: '400', n: 'Aurora Boulevard, Pasay Line', tertiary: true, km: '1.09' },
       { c: '410', n: 'Carlos P. Garcia Ave. Ext. – Diego Cera Avenue Line', tertiary: true, km: '6.00' },
-      { c: '450', n: 'Commerce Avenue Line', tertiary: true, km: '6.57' },
-      { c: '451', n: 'Daang-Hari Road Line', tertiary: true, km: '1.64' },
+      { c: '450', n: 'Filinvest Avenue Line', tertiary: true, km: '1.64' },
+      { c: '451', n: 'Daang-Hari Road Line', tertiary: true, km: '6.57' },
       { c: '452', n: 'Marcos Alvarez Avenue Line', tertiary: true, km: '3.43' },
     ],
     gps: [
@@ -414,9 +414,9 @@ export const LINES: Line[] = [
       { c: '57', n: 'P. Ocampo Street Line', km: '3.29' },
       { c: '58', n: 'Seaside Drive – NAIA Road Line', km: '5.57' },
       { c: '59', n: 'Diosdado Macapagal Boulevard Line', km: '5.14' },
-      { c: '500', n: 'Abad Santos Avenue Line', tertiary: true, km: '2.95' },
-      { c: '501', n: 'Tejeron Street – B. Morcilla Street Line', tertiary: true, km: '8.82' },
-      { c: '502', n: 'J.W. Diokno Boulevard – Pacific Avenue Line', tertiary: true, km: '4.61' },
+      { c: '530', n: 'Abad Santos Avenue Line', tertiary: true, km: '2.95' },
+      { c: '560', n: 'Tejeron Street – B. Morcilla Street Line', tertiary: true, km: '8.82' },
+      { c: '580', n: 'J.W. Diokno Boulevard – Pacific Avenue Line', tertiary: true, km: '4.61' },
     ],
     gps: [
       [14.65122876168289, 120.94781866283915],

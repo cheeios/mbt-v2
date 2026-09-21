@@ -4,7 +4,15 @@ import { EDITOR_AUTH_COOKIE, expectedEditorAuthToken } from '@/lib/editor-auth';
 // Gates the /test-map/editor tool (and its save endpoints) behind a PIN — it's
 // a personal working tool, not something meant for site visitors to find or use.
 export const config = {
-  matcher: ['/test-map/editor', '/test-map/editor/:path*', '/api/save-route', '/api/save-heatpoints'],
+  matcher: [
+    '/test-map/editor',
+    '/test-map/editor/:path*',
+    '/api/save-route',
+    '/api/save-heatpoints',
+    '/api/save-gateways',
+    '/api/save-transfers',
+    '/api/save-central-hub',
+  ],
 };
 
 export async function proxy(request: NextRequest) {

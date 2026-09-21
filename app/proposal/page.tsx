@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import FadeIn from '@/components/FadeIn';
 import SecLabel from '@/components/SecLabel';
+import TrackedLink from '@/components/TrackedLink';
 import { h2Style } from '@/lib/page-styles';
 
 export const metadata: Metadata = {
@@ -833,7 +834,9 @@ export default function ProposalPage() {
                     >
                       View Interactive
                     </a>
-                    <a
+                    <TrackedLink
+                      event="download_pdf"
+                      eventProps={{ location: 'proposal-transit-map' }}
                       href="/TransitMap_MBT.pdf"
                       download="MBT-Transit-Map.pdf"
                       style={{
@@ -843,7 +846,7 @@ export default function ProposalPage() {
                       }}
                     >
                       Download PDF
-                    </a>
+                    </TrackedLink>
                   </div>
                 </div>
               </div>

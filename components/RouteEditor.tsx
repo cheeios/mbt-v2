@@ -12,7 +12,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { LINES } from '@/data/lines';
 import { RAIL_LINES } from '@/data/rail-lines';
-import { MAIN_ROUTES, SUB_ROUTES, RAIL_ROUTES } from '@/data/routes';
+import { MAIN_ROUTES, SUB_ROUTES, RAIL_ROUTES, type SavedRoute } from '@/data/routes';
 import { GATEWAYS, GATEWAY_LETTERS, type GatewayLetter } from '@/data/gateways';
 import { CENTRAL_HUB } from '@/data/central-hub';
 import { CATEGORY_COLORS, HEAT_POINTS } from '@/data/heatpoints';
@@ -134,15 +134,62 @@ function targetKey(network: Network, lineId: number, routeCode: string | null, r
   return network === 'rail' ? `rail-${railId}` : sessionKey(lineId, routeCode);
 }
 
-function loadSession(key: string): LineSession {
-  if (typeof window === 'undefined') return { anchors: [], segments: [] };
+function loadSession(key: string, fallback: LineSession): LineSession {
+  if (typeof window === 'undefined') return fallback;
   try {
     const raw = window.localStorage.getItem(STORAGE_PREFIX + key);
     if (raw) return JSON.parse(raw);
   } catch {
     // ignore corrupt storage
   }
-  return { anchors: [], segments: [] };
+  return fallback;
+}
+
+// Seeds a fresh (no browser session yet) BRT/rail editor target from whatever's already
+// plotted and saved to data/routes/*.json — mirroring loadHeatSession/loadGatewaySession/
+// loadHubSession/loadTransferSession, which all default to the real saved data instead of
+// an empty canvas. Without this, any route someone else already plotted (or that this
+// browser never touched) looked "not integrated" — selectable in the dropdown but blank
+// on the map — even though its geometry was committed to disk.
+function savedRouteToSession(saved: SavedRoute): LineSession {
+  const anchors: Anchor[] = saved.anchors.map((a) => ({ lat: a.lat, lon: a.lon, label: a.label ?? '' }));
+  if (anchors.length < 2) return { anchors, segments: [] };
+
+  const lonlat: LonLat[] = saved.gps.map(([lat, lon]) => [lon, lat]);
+
+  // Re-derive per-anchor-pair segments (needed so dragging a single anchor only re-snaps
+  // its two adjacent segments) by finding, for each interior anchor, the closest point on
+  // the saved path — searching forward-only from the last split so segments stay in order.
+  // computeSegment's concatenated output actually repeats the anchor's coordinate exactly
+  // at each internal boundary, so this normally lands on an exact match (distance 0); the
+  // nearest-point search is just a robust fallback when it doesn't.
+  const splitIndices: number[] = [];
+  let searchStart = 0;
+  for (let k = 1; k < anchors.length - 1; k++) {
+    const target = anchors[k];
+    let bestIdx = searchStart;
+    let bestDist = Infinity;
+    for (let i = searchStart; i < lonlat.length; i++) {
+      const [lon, lat] = lonlat[i];
+      const dist = (lon - target.lon) ** 2 + (lat - target.lat) ** 2;
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    splitIndices.push(bestIdx);
+    searchStart = bestIdx;
+  }
+
+  const segments: LonLat[][] = [];
+  let start = 0;
+  for (const idx of splitIndices) {
+    segments.push(lonlat.slice(start, idx + 1));
+    start = idx;
+  }
+  segments.push(lonlat.slice(start));
+
+  return { anchors, segments };
 }
 
 function saveSession(key: string, session: LineSession) {
@@ -1086,7 +1133,17 @@ export default function RouteEditor() {
     transferMarkersRef.current.forEach((m) => m.remove());
     transferMarkersRef.current = [];
 
-    const session = network === 'heat' ? loadHeatSession() : loadSession(targetKey(network, lineId, routeCode, railId));
+    const savedRoute =
+      network === 'rail'
+        ? RAIL_ROUTES.find((r) => r.railId === railId)
+        : routeCode
+          ? SUB_ROUTES.find((r) => r.lineId === lineId && r.routeCode === routeCode)
+          : MAIN_ROUTES[lineId];
+    const fallbackSession = savedRoute ? savedRouteToSession(savedRoute) : { anchors: [], segments: [] };
+    const session =
+      network === 'heat'
+        ? loadHeatSession()
+        : loadSession(targetKey(network, lineId, routeCode, railId), fallbackSession);
     anchorsRef.current = session.anchors;
     segmentsRef.current = session.segments;
     setAnchors(session.anchors);

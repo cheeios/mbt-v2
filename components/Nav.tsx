@@ -3,9 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { track } from '@vercel/analytics';
 import ThemeToggle from './ThemeToggle';
 
 const LINE_COLORS = ['#F6CF2B', '#D92B2B', '#F07020', '#2D9E5F', '#1E5FA8'];
+
+// Suspended while the proposal PDF is being revised — flip back on when it's ready to share again.
+const SHOW_READ_PROPOSAL_CTA = false;
 
 const GROUPS = [
   {
@@ -186,7 +190,10 @@ export default function Nav() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={() => setOpenDesktopGroup(null)}
+                      onClick={() => {
+                        setOpenDesktopGroup(null);
+                        track('nav_click', { label: item.label, href: item.href, variant: 'desktop' });
+                      }}
                       style={{
                         display: 'block',
                         padding: '8px 12px',
@@ -221,6 +228,7 @@ export default function Nav() {
           <li>
             <Link
               href="/map"
+              onClick={() => track('nav_click', { label: 'Map', href: '/map', variant: 'desktop' })}
               style={{
                 fontSize: 12,
                 fontWeight: pathname === '/map' ? 500 : 400,
@@ -249,6 +257,7 @@ export default function Nav() {
           <li>
             <Link
               href="/routes"
+              onClick={() => track('nav_click', { label: 'Routes', href: '/routes', variant: 'desktop' })}
               style={{
                 fontSize: 12,
                 fontWeight: pathname === '/routes' ? 500 : 400,
@@ -277,6 +286,7 @@ export default function Nav() {
           <li>
             <Link
               href="/network"
+              onClick={() => track('nav_click', { label: 'Network Map', href: '/network', variant: 'desktop' })}
               style={{
                 fontSize: 12,
                 fontWeight: pathname === '/network' ? 500 : 400,
@@ -304,31 +314,34 @@ export default function Nav() {
           </li>
 
           {/* CTA */}
-          <li>
-            <a
-              href="/mbt-proposal-v4.2.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontSize: 12,
-                fontWeight: 500,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                color: 'white',
-                padding: '6px 14px',
-                borderRadius: 2,
-                background: 'var(--ink-surface)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                transition: 'background 0.15s',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--l2)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--ink-surface)'; }}
-            >
-              Read Proposal
-            </a>
-          </li>
+          {SHOW_READ_PROPOSAL_CTA && (
+            <li>
+              <a
+                href="/mbt-proposal-v4.2.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('download_pdf', { location: 'nav' })}
+                style={{
+                  fontSize: 12,
+                  fontWeight: 500,
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  color: 'white',
+                  padding: '6px 14px',
+                  borderRadius: 2,
+                  background: 'var(--ink-surface)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  transition: 'background 0.15s',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--l2)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--ink-surface)'; }}
+              >
+                Read Proposal
+              </a>
+            </li>
+          )}
 
           {/* Theme toggle — desktop */}
           <li>
@@ -436,7 +449,10 @@ export default function Nav() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => {
+                        setMobileOpen(false);
+                        track('nav_click', { label: item.label, href: item.href, variant: 'mobile' });
+                      }}
                       style={{
                         display: 'block',
                         padding: '10px 20px',
@@ -462,7 +478,10 @@ export default function Nav() {
           <div style={{ padding: '8px 20px' }}>
             <Link
               href="/map"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setMobileOpen(false);
+                track('nav_click', { label: 'Map', href: '/map', variant: 'mobile' });
+              }}
               style={{
                 display: 'block',
                 padding: '10px 0',
@@ -478,7 +497,10 @@ export default function Nav() {
             </Link>
             <Link
               href="/routes"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setMobileOpen(false);
+                track('nav_click', { label: 'Routes', href: '/routes', variant: 'mobile' });
+              }}
               style={{
                 display: 'block',
                 padding: '10px 0',
@@ -494,7 +516,10 @@ export default function Nav() {
             </Link>
             <Link
               href="/network"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setMobileOpen(false);
+                track('nav_click', { label: 'Network Map', href: '/network', variant: 'mobile' });
+              }}
               style={{
                 display: 'block',
                 padding: '10px 0',

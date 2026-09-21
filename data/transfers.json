@@ -329,7 +329,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "500"
+          "routeCode": "530"
         }
       ]
     },
@@ -346,7 +346,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "500"
+          "routeCode": "530"
         }
       ]
     },
@@ -363,7 +363,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "500"
+          "routeCode": "530"
         }
       ]
     },
@@ -541,7 +541,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "502"
+          "routeCode": "580"
         },
         {
           "kind": "sub",
@@ -605,7 +605,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "502"
+          "routeCode": "580"
         },
         {
           "kind": "main",
@@ -1064,7 +1064,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         }
       ]
     },
@@ -1691,7 +1691,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         }
       ]
     },
@@ -1728,7 +1728,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         },
         {
           "kind": "sub",
@@ -1784,7 +1784,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         }
       ]
     },
@@ -1898,7 +1898,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         },
         {
           "kind": "sub",
@@ -3063,7 +3063,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         }
       ]
     },
@@ -3101,7 +3101,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "502"
+          "routeCode": "580"
         }
       ]
     },
@@ -3396,7 +3396,7 @@
         {
           "kind": "sub",
           "lineId": 5,
-          "routeCode": "501"
+          "routeCode": "560"
         },
         {
           "kind": "rail",
