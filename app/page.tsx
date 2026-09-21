@@ -50,7 +50,7 @@ const SECTIONS = [
       {
         href: '/why',
         label: 'Why BRT',
-        summary: 'If building a subway takes a generation, we need a solution that works in this one. ₱17–36B versus ₱355B+ — and it can be built in months, not decades.',
+        summary: 'If building a subway takes a generation, we need a solution that works in this one — built in months, not decades.',
         accent: 'var(--l6)',
       },
     ],
@@ -115,7 +115,7 @@ export default function HomePage() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/visual-map.svg" alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          <img src="/EmptyTransit_Map.svg" alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
         </div>
 
         {/* Line routes background SVG */}

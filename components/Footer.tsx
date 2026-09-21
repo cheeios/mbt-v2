@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { track } from '@vercel/analytics';
 
 export default function Footer() {
   return (
@@ -167,6 +168,7 @@ export default function Footer() {
               href="/mbt-proposal-v4.2.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track('download_pdf', { location: 'footer' })}
               style={{
                 fontSize: 11,
                 letterSpacing: '0.12em',

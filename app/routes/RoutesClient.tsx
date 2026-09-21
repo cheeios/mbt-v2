@@ -63,7 +63,6 @@ export default function RoutesClient() {
           {[
             { num: '7', label: 'Main lines' },
             { num: '131.42', label: 'Main line km' },
-            { num: '529.91', label: 'Total network km' },
             { num: '121', label: 'Total stops' },
             { num: '79', label: 'Feeder routes' },
           ].map((s) => (
@@ -73,8 +72,8 @@ export default function RoutesClient() {
             </div>
           ))}
           <div style={{ padding: '11px 18px', background: 'var(--ink-surface)', border: '1px solid var(--ink-surface)', fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.55)' }}>
-            <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 20, display: 'block', lineHeight: 1, marginBottom: 3, color: 'var(--l1)', letterSpacing: '-0.01em' }}>24/7</strong>
-            Operations
+            <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 20, display: 'block', lineHeight: 1, marginBottom: 3, color: 'var(--l1)', letterSpacing: '-0.01em' }}>529.91</strong>
+            Network km
           </div>
         </div>
       </div>

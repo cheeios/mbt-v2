@@ -59,9 +59,9 @@ import r_line4_452 from './line4-452.json';
 import r_line4_46 from './line4-46.json';
 import r_line4 from './line4.json';
 import r_line5_50 from './line5-50.json';
-import r_line5_500 from './line5-500.json';
-import r_line5_501 from './line5-501.json';
-import r_line5_502 from './line5-502.json';
+import r_line5_530 from './line5-530.json';
+import r_line5_560 from './line5-560.json';
+import r_line5_580 from './line5-580.json';
 import r_line5_51 from './line5-51.json';
 import r_line5_52 from './line5-52.json';
 import r_line5_53 from './line5-53.json';
@@ -172,9 +172,9 @@ const ALL_ROUTES = [
   r_line4_46,
   r_line4,
   r_line5_50,
-  r_line5_500,
-  r_line5_501,
-  r_line5_502,
+  r_line5_530,
+  r_line5_560,
+  r_line5_580,
   r_line5_51,
   r_line5_52,
   r_line5_53,

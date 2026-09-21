@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
+import SectionView from '@/components/SectionView';
 import { h2Style } from '@/lib/page-styles';
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function WhyPage() {
         next={{ label: 'Jeepney', href: '/jeepney' }}
       />
 
+      <SectionView id="why-hero">
       <section style={{ padding: '0 0 100px', background: 'var(--ink-surface)', color: 'white' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '60px 40px 0' }}>
           <SecLabel dark>The case for BRT</SecLabel>
@@ -47,75 +49,6 @@ export default function WhyPage() {
                   already exist. Manila already proved it on EDSA. The question is when — not if —
                   the other six corridors follow.
                 </p>
-                <div
-                  style={{
-                    marginTop: 24,
-                    padding: '20px 24px',
-                    background: 'rgba(255,255,255,0.06)',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: 11,
-                      letterSpacing: '0.15em',
-                      textTransform: 'uppercase',
-                      color: 'rgba(255,255,255,0.3)',
-                      marginBottom: 8,
-                    }}
-                  >
-                    Compare
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      gap: 16,
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <div>
-                      <div
-                        style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: 32,
-                          color: 'var(--l1)',
-                        }}
-                      >
-                        ₱17–36B
-                      </div>
-                      <div
-                        style={{
-                          fontSize: 11,
-                          color: 'rgba(255,255,255,0.35)',
-                          marginTop: 2,
-                        }}
-                      >
-                        MBT Phase 1 rough estimate
-                      </div>
-                    </div>
-                    <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.2)' }}>vs</div>
-                    <div>
-                      <div
-                        style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: 32,
-                          color: 'rgba(255,255,255,0.4)',
-                        }}
-                      >
-                        ₱355B+
-                      </div>
-                      <div
-                        style={{
-                          fontSize: 11,
-                          color: 'rgba(255,255,255,0.35)',
-                          marginTop: 2,
-                        }}
-                      >
-                        Metro Manila Subway (33km)
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </FadeIn>
             </div>
           </div>
@@ -178,8 +111,10 @@ export default function WhyPage() {
           </div>
         </div>
       </section>
+      </SectionView>
 
       {/* Essay Section */}
+      <SectionView id="why-essay">
       <section>
         <div style={{ padding: '60px 40px 80px', maxWidth: 1100, margin: '0 auto' }}>
           <SecLabel>Philippines vs SEA, Filipinos vs. Filipinos</SecLabel>
@@ -338,6 +273,7 @@ export default function WhyPage() {
           </div>
         </div>
       </section>
+      </SectionView>
 
       <div
         style={{

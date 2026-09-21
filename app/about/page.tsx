@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
+import SectionView from '@/components/SectionView';
+import TrackedLink from '@/components/TrackedLink';
 import { bodyTextStyle } from '@/lib/page-styles';
 
 export const metadata: Metadata = {
@@ -49,6 +51,7 @@ export default function AboutPage() {
       <PageHeader prev={{ label: 'Discussion', href: '/discussion' }} />
 
       {/* ── Origin opener ─────────────────────────────────────── */}
+      <SectionView id="about-origin">
       <section style={{ background: 'var(--ink-surface)', padding: '80px 40px 100px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <SecLabel dark>The origin</SecLabel>
@@ -83,8 +86,10 @@ export default function AboutPage() {
           </FadeIn>
         </div>
       </section>
+      </SectionView>
 
       {/* ── Story + Timeline ──────────────────────────────────── */}
+      <SectionView id="about-timeline">
       <section style={{ background: 'var(--white)', padding: '80px 40px' }}>
         <div
           className="two-col-grid"
@@ -200,38 +205,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Pull quote ────────────────────────────────────────── */}
-      <section style={{ background: 'var(--bg2)', padding: '72px 40px' }}>
-        <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-              fontSize: 'clamp(18px, 2.5vw, 26px)',
-              color: 'var(--ink)',
-              lineHeight: 1.55,
-            }}
-          >
-            &ldquo;The proposal is not perfect and will never be perfect &mdash; it&apos;s
-            just that some things are meant to change, especially for the benefit of the
-            Filipino commuters.&rdquo;
-          </div>
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: 10,
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              color: 'var(--ink3)',
-            }}
-          >
-            From the original 2019 paper
-          </div>
-        </div>
-      </section>
+      </SectionView>
 
       {/* ── Position statement ────────────────────────────────── */}
+      <SectionView id="about-position">
       <section style={{ background: 'var(--white)', padding: '60px 40px' }}>
         <div
           className="three-col-grid"
@@ -283,229 +260,233 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      </SectionView>
 
       {/* ── Bio + Actions ─────────────────────────────────────── */}
-      <section
-        style={{
-          padding: '60px 40px 100px',
-          maxWidth: 1100,
-          margin: '0 auto',
-          background: 'var(--white)',
-        }}
-      >
-        <SecLabel>About this proposal</SecLabel>
-        <div
-          className="two-col-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 60,
-            alignItems: 'start',
-          }}
-        >
-          {/* Bio card */}
-          <div>
-            <div
-              style={{
-                padding: '20px 24px',
-                background: 'var(--bg2)',
-                borderLeft: '3px solid var(--l2)',
-              }}
-            >
-              <div style={{ fontFamily: 'var(--font-serif)', fontSize: 20, marginBottom: 4 }}>
-                Carlo Corcuera
-              </div>
+      <SectionView id="about-bio-actions">
+      <section style={{ background: 'var(--white)', padding: '60px 40px 100px' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <SecLabel>About this proposal</SecLabel>
+          <div
+            className="two-col-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 60,
+              alignItems: 'start',
+            }}
+          >
+            {/* Bio card */}
+            <div>
               <div
                 style={{
-                  fontSize: 11,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink3)',
-                  marginBottom: 12,
+                  padding: '20px 24px',
+                  background: 'var(--bg2)',
+                  borderLeft: '3px solid var(--l2)',
                 }}
               >
-                Citizen · Transit Advocate · Developer
-              </div>
-              <a
-                href="mailto:carlo@mbt.ph"
-                style={{
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: 'var(--l6)',
-                  textDecoration: 'none',
-                }}
-              >
-                carlo@mbt.ph
-              </a>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {/* Download PDF */}
-            <div style={{ background: 'var(--ink-surface)', padding: '32px 28px' }}>
-              <div
-                style={{
-                  fontSize: 10,
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.35)',
-                  marginBottom: 16,
-                }}
-              >
-                Read the full proposal
-              </div>
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 300,
-                  color: 'rgba(255,255,255,0.6)',
-                  lineHeight: 1.8,
-                  marginBottom: 20,
-                }}
-              >
-                The complete MBT document covers the full network logic, governance framework,
-                bus models, cost estimates, provincial integration, and the case for the jeepney
-                — all in one place.
-              </div>
-              <a
-                href="/mbt-proposal-v4.2.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '12px 20px',
-                  background: 'var(--l2)',
-                  color: 'white',
-                  fontSize: 11,
-                  fontWeight: 500,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  textDecoration: 'none',
-                  borderRadius: 2,
-                }}
-              >
-                Download PDF
-              </a>
-            </div>
-
-            {/* Share */}
-            <div style={{ background: 'var(--bg2)', padding: 28 }}>
-              <div
-                style={{
-                  fontSize: 10,
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink3)',
-                  marginBottom: 12,
-                }}
-              >
-                Share MBT
-              </div>
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 300,
-                  color: 'var(--ink2)',
-                  lineHeight: 1.75,
-                  marginBottom: 16,
-                }}
-              >
-                If you believe Metro Manila&apos;s commuters deserve better — share this
-                proposal. Every conversation it starts is one step closer to making it real.
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {[
-                  {
-                    href: 'https://twitter.com/intent/tweet?text=Connecting+every+Juan,+wherever+in+Metro+Manila.+A+citizen+BRT+proposal+for+Metro+Manila%27s+14+million+daily+commuters.&url=https://mbt.ph',
-                    label: 'Share on X / Twitter',
-                  },
-                  {
-                    href: 'https://www.facebook.com/sharer/sharer.php?u=https://mbt.ph',
-                    label: 'Share on Facebook',
-                  },
-                  {
-                    href: "mailto:?subject=MBT — Manila Busway Transit&body=A citizen-driven BRT proposal for Metro Manila's 14 million daily commuters. Read more at https://mbt.ph",
-                    label: 'Share via Email',
-                  },
-                ].map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target={s.href.startsWith('http') ? '_blank' : undefined}
-                    rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      padding: '10px 14px',
-                      background: 'var(--white)',
-                      fontSize: 12,
-                      color: 'var(--ink)',
-                      textDecoration: 'none',
-                      borderRadius: 2,
-                    }}
-                  >
-                    <span style={{ fontWeight: 500 }}>{s.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* AI disclosure */}
-            <div style={{ background: 'var(--ink-surface)', padding: 28 }}>
-              <div
-                style={{
-                  fontSize: 10,
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.35)',
-                  marginBottom: 16,
-                }}
-              >
-                Built with AI assistance
-              </div>
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 300,
-                  color: 'rgba(255,255,255,0.55)',
-                  lineHeight: 1.8,
-                  marginBottom: 16,
-                }}
-              >
-                This proposal was researched, written, and designed with the help of two AI
-                tools. All ideas, route planning, network logic, and every strategic position
-                are the author&apos;s own. AI assisted with language and structure — not with
-                the thinking.
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
-                <div style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 18px' }}>
-                  <div
-                    style={{ fontSize: 13, fontWeight: 500, color: 'white', marginBottom: 4 }}
-                  >
-                    Claude
-                  </div>
-                  <div
-                    style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}
-                  >
-                    Anthropic · Research synthesis, writing, visual layout, and iterative
-                    document building.
-                  </div>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 20, marginBottom: 4 }}>
+                  Carlo Corcuera
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 18px' }}>
-                  <div
-                    style={{ fontSize: 13, fontWeight: 500, color: 'white', marginBottom: 4 }}
-                  >
-                    ChatGPT
+                <div
+                  style={{
+                    fontSize: 11,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: 'var(--ink3)',
+                    marginBottom: 12,
+                  }}
+                >
+                  Citizen · Transit Advocate · Developer
+                </div>
+                <a
+                  href="mailto:carlo@mbt.ph"
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    color: 'var(--l6)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  carlo@mbt.ph
+                </a>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              {/* Download PDF */}
+              <div style={{ background: 'var(--ink-surface)', padding: '32px 28px' }}>
+                <div
+                  style={{
+                    fontSize: 10,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255,255,255,0.35)',
+                    marginBottom: 16,
+                  }}
+                >
+                  Read the full proposal
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 300,
+                    color: 'rgba(255,255,255,0.6)',
+                    lineHeight: 1.8,
+                    marginBottom: 20,
+                  }}
+                >
+                  The complete MBT document covers the full network logic, governance framework,
+                  bus models, cost estimates, provincial integration, and the case for the jeepney
+                  — all in one place.
+                </div>
+                <TrackedLink
+                  event="download_pdf"
+                  eventProps={{ location: 'about' }}
+                  href="/mbt-proposal-v4.2.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '12px 20px',
+                    background: 'var(--l2)',
+                    color: 'white',
+                    fontSize: 11,
+                    fontWeight: 500,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    borderRadius: 2,
+                  }}
+                >
+                  Download PDF
+                </TrackedLink>
+              </div>
+
+              {/* Share */}
+              <div style={{ background: 'var(--bg2)', padding: 28 }}>
+                <div
+                  style={{
+                    fontSize: 10,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: 'var(--ink3)',
+                    marginBottom: 12,
+                  }}
+                >
+                  Share MBT
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 300,
+                    color: 'var(--ink2)',
+                    lineHeight: 1.75,
+                    marginBottom: 16,
+                  }}
+                >
+                  If you believe Metro Manila&apos;s commuters deserve better — share this
+                  proposal. Every conversation it starts is one step closer to making it real.
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {[
+                    {
+                      href: 'https://twitter.com/intent/tweet?text=Connecting+every+Juan,+wherever+in+Metro+Manila.+A+citizen+BRT+proposal+for+Metro+Manila%27s+14+million+daily+commuters.&url=https://mbt.ph',
+                      label: 'Share on X / Twitter',
+                      channel: 'twitter',
+                    },
+                    {
+                      href: 'https://www.facebook.com/sharer/sharer.php?u=https://mbt.ph',
+                      label: 'Share on Facebook',
+                      channel: 'facebook',
+                    },
+                    {
+                      href: "mailto:?subject=MBT — Manila Busway Transit&body=A citizen-driven BRT proposal for Metro Manila's 14 million daily commuters. Read more at https://mbt.ph",
+                      label: 'Share via Email',
+                      channel: 'email',
+                    },
+                  ].map((s) => (
+                    <TrackedLink
+                      key={s.label}
+                      event="share_click"
+                      eventProps={{ channel: s.channel }}
+                      href={s.href}
+                      target={s.href.startsWith('http') ? '_blank' : undefined}
+                      rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        padding: '10px 14px',
+                        background: 'var(--white)',
+                        fontSize: 12,
+                        color: 'var(--ink)',
+                        textDecoration: 'none',
+                        borderRadius: 2,
+                      }}
+                    >
+                      <span style={{ fontWeight: 500 }}>{s.label}</span>
+                    </TrackedLink>
+                  ))}
+                </div>
+              </div>
+
+              {/* AI disclosure */}
+              <div style={{ background: 'var(--ink-surface)', padding: 28 }}>
+                <div
+                  style={{
+                    fontSize: 10,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255,255,255,0.35)',
+                    marginBottom: 16,
+                  }}
+                >
+                  Built with AI assistance
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 300,
+                    color: 'rgba(255,255,255,0.55)',
+                    lineHeight: 1.8,
+                    marginBottom: 16,
+                  }}
+                >
+                  This proposal was researched, written, and designed with the help of two AI
+                  tools. All ideas, route planning, network logic, and every strategic position
+                  are the author&apos;s own. AI assisted with language and structure — not with
+                  the thinking.
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+                  <div style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 18px' }}>
+                    <div
+                      style={{ fontSize: 13, fontWeight: 500, color: 'white', marginBottom: 4 }}
+                    >
+                      Claude
+                    </div>
+                    <div
+                      style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}
+                    >
+                      Anthropic · Research synthesis, writing, visual layout, and iterative
+                      document building.
+                    </div>
                   </div>
-                  <div
-                    style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}
-                  >
-                    OpenAI · Used in 2023 research phase for data gathering and comparative
-                    city analysis.
+                  <div style={{ background: 'rgba(255,255,255,0.06)', padding: '16px 18px' }}>
+                    <div
+                      style={{ fontSize: 13, fontWeight: 500, color: 'white', marginBottom: 4 }}
+                    >
+                      ChatGPT
+                    </div>
+                    <div
+                      style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}
+                    >
+                      OpenAI · Used in 2023 research phase for data gathering and comparative
+                      city analysis.
+                    </div>
                   </div>
                 </div>
               </div>
@@ -513,6 +494,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </SectionView>
 
       {/* ── Bottom nav ────────────────────────────────────────── */}
       <div
