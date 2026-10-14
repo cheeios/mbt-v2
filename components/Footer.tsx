@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { track } from '@vercel/analytics';
+import { AI_DISCLOSURE_SHORT, AI_DISCLOSURE_HREF } from '@/data/ai-disclosure';
 
 export default function Footer() {
   return (
@@ -61,6 +62,25 @@ export default function Footer() {
             style={{
               fontSize: 13,
               fontWeight: 300,
+              color: 'rgba(255,255,255,0.5)',
+              lineHeight: 1.85,
+              maxWidth: 700,
+              marginBottom: 12,
+            }}
+          >
+            <span style={{ color: 'rgba(255,255,255,0.75)', fontWeight: 400 }}>AI usage disclosure.</span>{' '}
+            {AI_DISCLOSURE_SHORT}{' '}
+            <Link
+              href={AI_DISCLOSURE_HREF}
+              style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'underline', textUnderlineOffset: 3 }}
+            >
+              Read the full disclosure
+            </Link>
+          </p>
+          <p
+            style={{
+              fontSize: 13,
+              fontWeight: 300,
               color: 'rgba(255,255,255,0.7)',
               fontStyle: 'italic',
               lineHeight: 1.85,
@@ -68,7 +88,7 @@ export default function Footer() {
             }}
           >
             For public discussion and advocacy only. Not for sale. Not for political use.
-            Version 4.1 — June 2026.
+            Version 4 — June 2026.
           </p>
         </div>
       </div>
@@ -125,16 +145,16 @@ export default function Footer() {
               justifyContent: 'flex-end',
             }}
           >
+            {/* Topic pages live in the nav — the footer only carries what the nav doesn't */}
             {[
-              { href: '/problem', label: 'The Problem' },
-              { href: '/lines', label: 'The Lines' },
-              { href: '/why', label: 'Why BRT' },
-              { href: '/gateways', label: 'Gateways' },
               { href: '/about', label: 'About' },
+              { href: '/transparency', label: 'Transparency Board' },
+              { href: '/proposal', label: 'Full Proposal', event: 'read_proposal' },
             ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={link.event ? () => track(link.event, { location: 'footer' }) : undefined}
                 style={{
                   fontSize: 11,
                   letterSpacing: '0.12em',
@@ -149,37 +169,6 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/routes"
-              style={{
-                fontSize: 11,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.35)',
-                textDecoration: 'none',
-                transition: 'color 0.2s',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.8)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; }}
-            >
-              Routes
-            </Link>
-            <Link
-              href="/proposal"
-              onClick={() => track('read_proposal', { location: 'footer' })}
-              style={{
-                fontSize: 11,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.35)',
-                textDecoration: 'none',
-                transition: 'color 0.2s',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.8)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; }}
-            >
-              Full Proposal
-            </Link>
           </div>
           <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.2)' }}>
             Conceived 2019 · Connecting every Juan, wherever in Metro Manila.

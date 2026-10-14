@@ -6,6 +6,7 @@ import SecLabel from '@/components/SecLabel';
 import SectionView from '@/components/SectionView';
 import TrackedLink from '@/components/TrackedLink';
 import { bodyTextStyle } from '@/lib/page-styles';
+import { MILESTONES } from '@/data/milestones';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About MBT',
@@ -13,39 +14,6 @@ export const metadata: Metadata = pageMetadata({
     'MBT began on October 25, 2019 — a 19-year-old from Balintawak, Quezon City writing a transit proposal nobody asked for. This is how it grew.',
   path: '/about',
 });
-
-const MILESTONES = [
-  {
-    date: 'Oct 25, 2019',
-    title: 'The first paper.',
-    body: 'Written at home in Balintawak, Quezon City. A Yellow Line concept for EDSA. No institution, no name yet.',
-    color: '#F6CF2B',
-  },
-  {
-    date: '2019',
-    title: 'A name takes shape.',
-    body: '"Bus Transit System" evolves into "Metro Busway Transit." The MBT acronym is born.',
-    color: '#D92B2B',
-  },
-  {
-    date: 'Jun 2020',
-    title: 'The proof arrives.',
-    body: 'The EDSA Busway launches — dedicated median lane, proper stations, one operator. The Yellow Line concept, now operating.',
-    color: '#F07020',
-  },
-  {
-    date: '2019 – 2024',
-    title: 'The network grows.',
-    body: 'One corridor expands into 7 main BRT lines and 73+ feeder routes covering Metro Manila.',
-    color: '#2D9E5F',
-  },
-  {
-    date: 'June 2026',
-    title: 'Manila Busway Transit.',
-    body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4.1 — June 2026.',
-    color: '#1E5FA8',
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -434,8 +402,11 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* AI disclosure */}
-              <div style={{ background: 'var(--ink-surface)', padding: 28 }}>
+              {/* AI disclosure — the footer on every page links here */}
+              <div
+                id="ai-disclosure"
+                style={{ background: 'var(--ink-surface)', padding: 28, scrollMarginTop: 'calc(var(--nav-h) + 24px)' }}
+              >
                 <div
                   style={{
                     fontSize: 10,
@@ -471,7 +442,7 @@ export default function AboutPage() {
                     <div
                       style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}
                     >
-                      Anthropic · Research synthesis, writing, visual layout, and iterative
+                      Anthropic · Research synthesis, writing, page layout, and iterative
                       document building.
                     </div>
                   </div>

@@ -32,22 +32,20 @@ const securityHeaders = [
 // files served from /public keep their filename across edits, so Next.js can't safely
 // assume they're immutable — it sends no strong Cache-Control for them out of the box.
 // Split by how each file actually changes:
-//  - Pinned/versioned assets (the transit map PDF, the maplibre vendor bundles, favicons,
+//  - Pinned/versioned assets (the maplibre vendor bundles, favicons,
 //    the Next.js template icons) are never edited in place — a new version gets a new
 //    filename — so a year-long immutable cache is safe.
-//  - The transit map art (metro-manila-brt-map-mbt.svg/.png, EmptyTransit_Map.*, etc.) gets redrawn and
+//  - The transit map art (metro-manila-brt-map-mbt.svg/.png, the visual map, the share card) gets redrawn and
 //    re-saved under the same filename as the map is iterated on, so it gets a short
 //    cache with background revalidation instead — real caching benefit without risking
 //    a stale map surviving a same-URL update for a year.
 const immutableAssets =
-  'TransitMap_MBT\\.pdf|' +
   'maplibre-gl-shared\\.mjs|maplibre-gl-worker\\.mjs|' +
   'favicon\\.ico|favicon-16x16\\.png|favicon-32x32\\.png|favicon-96x96\\.png|favicon-180x180\\.png|favicon-192x192\\.png|favicon-512x512\\.png|' +
   'og-image\\.png|file\\.svg|globe\\.svg|next\\.svg|vercel\\.svg|window\\.svg';
 
 const revalidatedAssets =
-  'metro-manila-brt-map-mbt\\.svg|metro-manila-brt-map-mbt\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
-  'transit-map\\.svg|transit-map-old\\.svg|visual-map\\.svg|visual-map-old\\.svg';
+  'metro-manila-brt-map-mbt\\.svg|metro-manila-brt-map-mbt\\.png|Transit_Map-og\\.png|metro-manila-brt-visual-map-mbt\\.svg';
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -58,6 +56,8 @@ const nextConfig: NextConfig = {
       // Same for the SVG — the file's own name is what downloads get (Vercel's
       // Content-Disposition filename overrides the <a download> attribute)
       { source: '/Transit_Map.svg', destination: '/metro-manila-brt-map-mbt.svg', permanent: true },
+      { source: '/EmptyTransit_Map.svg', destination: '/metro-manila-brt-visual-map-mbt.svg', permanent: true },
+      { source: '/visual-map.svg', destination: '/metro-manila-brt-visual-map-mbt.svg', permanent: true },
     ];
   },
   async headers() {
