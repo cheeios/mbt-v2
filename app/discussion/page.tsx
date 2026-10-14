@@ -12,8 +12,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/discussion',
 });
 
-const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = [
+// `id` is the shareable anchor, e.g. mbt.ph/discussion#ai — keep ids stable once published
+const THOUGHTS: { id: string; label: string; heading: string; body: React.ReactNode[] }[] = [
   {
+    id: 'urban-planning',
     label: 'On urban planning',
     heading: 'We have been acting like it is the first time. We are not.',
     body: [
@@ -22,6 +24,7 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    id: 'cars',
     label: 'On the car question',
     heading: 'I do not use public transportation. And that is exactly the problem.',
     body: [
@@ -32,6 +35,7 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    id: 'government',
     label: 'On government action',
     heading: 'From 2019 to now — what are the answers, and do they work?',
     body: [
@@ -41,6 +45,7 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    id: 'corridors',
     label: 'On the new busway corridors · October 2026',
     heading: 'C5, Quezon Avenue, and even Ortigas–Aurora.',
     body: [
@@ -101,6 +106,7 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    id: 'continuing',
     label: 'On continuing',
     heading: 'I would have stopped if the numbers were decreasing. They are not.',
     body: [
@@ -110,6 +116,7 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    id: 'ai',
     label: 'On using AI',
     heading: 'I started writing this before the rise of AI.',
     body: [
@@ -199,6 +206,12 @@ export default function DiscussionPage() {
           margin-bottom: 20px;
         }
 
+        .essay-section { scroll-margin-top: calc(var(--nav-h) + 24px); }
+        .essay-anchor { display: block; text-decoration: none; }
+        .essay-anchor-hash { opacity: 0; transition: opacity 0.15s; }
+        .essay-anchor:hover .essay-anchor-hash,
+        .essay-anchor:focus-visible .essay-anchor-hash { opacity: 1; }
+
         .essay-section-heading {
           font-family: var(--font-serif);
           font-size: clamp(20px, 3vw, 28px);
@@ -271,10 +284,14 @@ export default function DiscussionPage() {
         </FadeIn>
 
         {/* Sections */}
-        {THOUGHTS.map((thought, i) => (
-          <FadeIn key={i}>
-            <div className="essay-section">
-              <div className="essay-section-label">{thought.label}</div>
+        {THOUGHTS.map((thought) => (
+          <FadeIn key={thought.id}>
+            <div id={thought.id} className="essay-section">
+              {/* The label doubles as the essay's permalink, so it can be copied and shared */}
+              <a href={`#${thought.id}`} className="essay-section-label essay-anchor">
+                {thought.label}
+                <span className="essay-anchor-hash" aria-hidden> #</span>
+              </a>
               <h2 className="essay-section-heading">{thought.heading}</h2>
               <div className="essay-body">
                 {thought.body.map((para, j) => (

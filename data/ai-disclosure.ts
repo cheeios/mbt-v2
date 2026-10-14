@@ -1,7 +1,7 @@
-// AI usage disclosure — the footer line on every page links to the full card on
-// /about (#ai-disclosure); /proposal shows the full statement.
+// AI usage disclosure — the footer line on every page links to the author's essay
+// (/discussion#ai); /about has the tool-by-tool card; /proposal shows the full statement.
 
-export const AI_DISCLOSURE_HREF = '/about#ai-disclosure';
+export const AI_DISCLOSURE_HREF = '/discussion#ai';
 
 /** One-line version for the site-wide footer */
 export const AI_DISCLOSURE_SHORT =
