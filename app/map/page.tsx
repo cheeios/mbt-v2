@@ -95,8 +95,8 @@ export default function MapPage() {
           Pinch · Drag
         </div>
         <a
-          href="/Transit_Map.svg"
-          download="MBT-Transit-Map.svg"
+          href={MAP_IMAGE.svg}
+          download
           style={{
             fontSize: 10,
             letterSpacing: '0.12em',

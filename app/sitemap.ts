@@ -7,7 +7,7 @@ const PAGES: { path: string; priority: number; images?: string[] }[] = [
   { path: '', priority: 1, images: [DEFAULT_OG_IMAGE.url] },
   // Listing the PNG here is what lets Google Images index the map: the /map
   // viewer draws its SVG client-side, which image search won't pick up on its own.
-  { path: '/map', priority: 0.9, images: [MAP_IMAGE.png, '/Transit_Map.svg'] },
+  { path: '/map', priority: 0.9, images: [MAP_IMAGE.png, MAP_IMAGE.svg] },
   { path: '/network', priority: 0.9 },
   { path: '/proposal', priority: 0.9 },
   { path: '/lines', priority: 0.8 },

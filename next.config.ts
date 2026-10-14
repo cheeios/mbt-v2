@@ -35,7 +35,7 @@ const securityHeaders = [
 //  - Pinned/versioned assets (the transit map PDF, the maplibre vendor bundles, favicons,
 //    the Next.js template icons) are never edited in place — a new version gets a new
 //    filename — so a year-long immutable cache is safe.
-//  - The transit map art (Transit_Map.svg, EmptyTransit_Map.*, etc.) gets redrawn and
+//  - The transit map art (metro-manila-brt-map-mbt.svg/.png, EmptyTransit_Map.*, etc.) gets redrawn and
 //    re-saved under the same filename as the map is iterated on, so it gets a short
 //    cache with background revalidation instead — real caching benefit without risking
 //    a stale map surviving a same-URL update for a year.
@@ -46,7 +46,7 @@ const immutableAssets =
   'og-image\\.png|file\\.svg|globe\\.svg|next\\.svg|vercel\\.svg|window\\.svg';
 
 const revalidatedAssets =
-  'Transit_Map\\.svg|metro-manila-brt-map-mbt\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
+  'metro-manila-brt-map-mbt\\.svg|metro-manila-brt-map-mbt\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
   'transit-map\\.svg|transit-map-old\\.svg|visual-map\\.svg|visual-map-old\\.svg';
 
 const nextConfig: NextConfig = {
@@ -55,6 +55,9 @@ const nextConfig: NextConfig = {
       // The map PNG was renamed to a descriptive filename for image search; the old URL
       // was already submitted in the sitemap, so point it at the new one permanently
       { source: '/Transit_Map.png', destination: '/metro-manila-brt-map-mbt.png', permanent: true },
+      // Same for the SVG — the file's own name is what downloads get (Vercel's
+      // Content-Disposition filename overrides the <a download> attribute)
+      { source: '/Transit_Map.svg', destination: '/metro-manila-brt-map-mbt.svg', permanent: true },
     ];
   },
   async headers() {

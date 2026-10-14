@@ -63,7 +63,7 @@ export default function TransitMapViewer() {
 
   // Fetch and inline the SVG so it renders as real vectors (no rasterisation)
   useEffect(() => {
-    fetch('/Transit_Map.svg')
+    fetch(MAP_IMAGE.svg)
       .then(r => r.text())
       .then(text => {
         const container = mapRef.current;
