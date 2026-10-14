@@ -74,7 +74,7 @@ export default function Footer() {
               href={AI_DISCLOSURE_HREF}
               style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'underline', textUnderlineOffset: 3 }}
             >
-              Read the full disclosure
+              Read why I used AI
             </Link>
           </p>
           <p
