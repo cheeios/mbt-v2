@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import SectionView from '@/components/SectionView';
 import { h2Style } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'Why BRT — The Case for Bus Rapid Transit',
+export const metadata: Metadata = pageMetadata({
+  title: 'Why BRT? The Case for Bus Rapid Transit',
   description:
-    'BRT mirrors railway logic exactly — median stations, dedicated lanes, high-capacity buses. If building a subway takes a generation, we need a solution that works in this one.',
-};
+    'BRT mirrors railway logic — median stations, dedicated busway lanes, high-capacity buses. If a subway takes a generation, bus rapid transit works in this one.',
+  path: '/why',
+});
 
 export default function WhyPage() {
   return (

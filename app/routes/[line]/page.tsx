@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { pageMetadata, jsonLd, SITE_URL } from '@/lib/seo';
 import Link from 'next/link';
-import { LINES, getLineBySlug, feederTagColors, mbtTagColors } from '@/data/lines';
+import { LINES, getLineBySlug, feederTagColors, mbtTagColors, type Line } from '@/data/lines';
 import { TbTrain } from 'react-icons/tb';
 import RouteMap from '@/components/RouteMap';
 
@@ -13,18 +14,25 @@ export async function generateStaticParams() {
   return LINES.map((line) => ({ line: line.slug }));
 }
 
+// Search snippets cut off around 160 characters — lead with the route facts, then add
+// as much of the line's own description as fits
+function lineDescription(line: Line) {
+  const facts = `L${line.id} ${line.name}: a proposed Metro Manila BRT line from ${line.from} to ${line.to} — ${line.stops} stops over ${line.km} km.`;
+  const extra = line.description.split(/(?<=\.)\s/)[0];
+  return facts.length + extra.length + 1 <= 160 ? `${facts} ${extra}` : facts;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { line: slug } = await params;
   const line = getLineBySlug(slug);
   if (!line) return { title: 'Line Not Found' };
-  return {
-    title: `L${line.id} ${line.geo} — ${line.name} | MBT Routes`,
-    description: `${line.from} → ${line.to} · ${line.stops} stops · ${line.km} km. ${line.description}`,
-    openGraph: {
-      title: `MBT L${line.id} ${line.geo} — ${line.name}`,
-      description: line.description,
-    },
-  };
+  return pageMetadata({
+    title: `L${line.id} ${line.name} — BRT Route`,
+    description: lineDescription(line),
+    path: `/routes/${line.slug}`,
+    ogTitle: `MBT L${line.id} ${line.geo} — ${line.name}`,
+    ogDescription: line.description,
+  });
 }
 
 export default async function LineDetailPage({ params }: Props) {
@@ -35,8 +43,20 @@ export default async function LineDetailPage({ params }: Props) {
   const feeders = line.routes.filter((r) => !r.tertiary);
   const tertiary = line.routes.filter((r) => r.tertiary);
 
+  // Home › Routes › Line breadcrumb in search results
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'BRT Routes', item: `${SITE_URL}/routes` },
+      { '@type': 'ListItem', position: 3, name: `L${line.id} ${line.name}`, item: `${SITE_URL}/routes/${line.slug}` },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumb)} />
       {/* ── Line header ───────────────────────────────────────── */}
       <div style={{ paddingTop: 'var(--nav-h)', background: line.color }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }} className="line-hdr">
@@ -71,17 +91,18 @@ export default async function LineDetailPage({ params }: Props) {
               L{line.id}
             </div>
             <div>
-              <div
+              <h1
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: 'clamp(22px, 4vw, 40px)',
+                  fontWeight: 'inherit',
                   lineHeight: 1,
                   color: 'rgba(0,0,0,0.75)',
                   letterSpacing: '-0.02em',
                 }}
               >
                 {line.name}
-              </div>
+              </h1>
               <div style={{ fontSize: 13, color: 'rgba(0,0,0,0.45)', marginTop: 6, lineHeight: 1.4 }}>
                 {line.from} → {line.to}
               </div>

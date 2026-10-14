@@ -210,16 +210,22 @@ export default function TransitMapViewer() {
         borderRadius: 2, padding: '6px 10px',
       }}>100%</div>
 
-      {/* Loading state */}
-      {!loaded && (
-        <div style={{
-          position: 'absolute', inset: 0, zIndex: 5,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--ink3)',
-        }}>
-          Loading map…
-        </div>
-      )}
+      {/* Raster preview — server-rendered so crawlers (Google Images) see a real <img>
+          and visitors see the map instantly; fades out once the interactive SVG is in */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- static PNG, needs a stable URL for image search */}
+      <img
+        src="/Transit_Map.png"
+        alt="MBT transit map of Metro Manila showing 7 proposed BRT lines — EDSA, Quezon Ave, C5, Osmeña, Roxas Blvd, Aurora Blvd and Ortigas Ave — with interchanges and existing LRT/MRT rail"
+        width={2400}
+        height={2510}
+        fetchPriority="high"
+        style={{
+          position: 'absolute', inset: 0, zIndex: 1,
+          width: '100%', height: '100%', objectFit: 'contain',
+          background: 'var(--bg2)', pointerEvents: 'none',
+          opacity: loaded ? 0 : 1, transition: 'opacity 200ms',
+        }}
+      />
 
       {/* Interaction surface */}
       <div

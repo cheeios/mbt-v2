@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import GatewayCard from '@/components/GatewayCard';
 import { h2Style, bodyTextStyle } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'Gateways — Provincial Integration',
+export const metadata: Metadata = pageMetadata({
+  title: 'Provincial Bus Gateways',
   description:
-    'Provincial buses stop at the gate. MBT takes it from there. Eight gateways cover every major provincial approach — northwest, north, north-northeast, northeast, southeast, south-southeast, southwest, and south.',
-};
+    'Provincial buses stop at the gate; MBT takes it from there. Eight gateway terminals connect every provincial bus approach to the Metro Manila BRT network.',
+  path: '/gateways',
+});
 
 export default function GatewaysPage() {
   return (

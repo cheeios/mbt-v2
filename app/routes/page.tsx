@@ -1,17 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import RoutesClient from './RoutesClient';
 
-export const metadata: Metadata = {
-  title: 'Routes | MBT Manila Busway Transit System Overview',
+export const metadata: Metadata = pageMetadata({
+  title: 'BRT Routes & Feeder Network',
   description:
-    'Explore the proposed MBT route network for Metro Manila, including main lines, feeder routes, and interchange connections.',
-  openGraph: {
-    url: 'https://mbt.ph/routes/',
-    title: 'MBT Routes | Manila Busway Transit System Overview',
-    description:
-      'Explore the proposed MBT route network for Metro Manila, including main lines, feeder routes, and interchange connections.',
-  },
-};
+    'Every proposed MBT route — 7 BRT main lines, feeder and tertiary bus routes, and interchanges with the EDSA Busway, LRT and MRT across Metro Manila.',
+  path: '/routes',
+  ogTitle: 'MBT Routes | Manila Busway Transit System Overview',
+});
 
 export default function RoutesPage() {
   return <RoutesClient />;
