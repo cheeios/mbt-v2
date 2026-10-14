@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import React from 'react';
+import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 
@@ -40,12 +41,95 @@ const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = 
     ],
   },
   {
+    label: 'On the new busway corridors · October 2026',
+    heading: 'C5, Quezon Avenue, and even Ortigas–Aurora.',
+    body: [
+      <>
+        As of writing this, the{' '}
+        <a
+          href="https://mb.com.ph/2026/10/08/dotr-eyes-new-brt-systems-along-c5-quezon-avenue-ortigas-aurora"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}
+        >
+          Department of Transportation is studying the possible implementation
+        </a>{' '}
+        &mdash; and I say, thank God. Thanks to the Father Almighty, who gifted our transportation planners
+        enough vision to expand the EDSA Busway.
+      </>,
+      <>
+        These identified routes are even included in this proposal: Line 3 (Orange Line), Line 2
+        (Red Line), and Lines 6 &amp; 7 (Blue &amp; Violet). I hope it indeed translates into an
+        actual project, and not just a paper victory for the{' '}
+        <a
+          href="https://www.philstar.com/nation/2026/10/09/2561980/dotr-build-new-busways-c5-quezon-ave-ortigas"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}
+        >
+          ASEAN Transportation Forum
+        </a>
+        , where it was announced.
+      </>,
+      'Since they are now looking at the main routes, I personally pray to the Father Almighty, the Creator of heaven and earth, of all things visible and invisible, that they will also visit the secondary and tertiary lines, as these routes are the real game changer aside from the BRT routes themselves.',
+      <span key="sources" style={{ display: 'block', fontSize: 12, lineHeight: 1.8, color: 'var(--ink3)' }}>
+        <span style={{ display: 'block', letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 10, marginBottom: 4 }}>
+          Sources
+        </span>
+          <span key="Manila Bulletin" style={{ display: 'block' }}>
+            [1] Manila Bulletin &mdash;{' '}
+            <a href="https://mb.com.ph/2026/10/08/dotr-eyes-new-brt-systems-along-c5-quezon-avenue-ortigas-aurora" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              DOTr eyes new BRT systems along C5, Quezon Avenue, Ortigas-Aurora
+            </a>
+            , Oct 8, 2026
+          </span>
+          <span key="The Philippine Star" style={{ display: 'block' }}>
+            [2] The Philippine Star &mdash;{' '}
+            <a href="https://www.philstar.com/nation/2026/10/09/2561980/dotr-build-new-busways-c5-quezon-ave-ortigas" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              DOTr to build new busways in C5, Quezon Ave, Ortigas
+            </a>
+            , Oct 9, 2026
+          </span>
+          <span key="Top Gear Philippines" style={{ display: 'block' }}>
+            [3] Top Gear Philippines &mdash;{' '}
+            <a href="https://www.topgear.com.ph/news/motoring-news/dotr-c5-qave-ortigas-busway-study-a6941-20261009" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              DOTr to study feasibility of C5, Quezon Ave, and Ortigas busways
+            </a>
+            , Oct 9, 2026
+          </span>
+      </span>,
+    ],
+  },
+  {
     label: 'On continuing',
     heading: 'I would have stopped if the numbers were decreasing. They are not.',
     body: [
       'The number of people affected keeps growing. Every time I visit another city and see a functioning transit system, I am reminded of how achievable this actually is. The answer is not complicated: build more subways, build more trains. And if that future arrives — if Metro Manila one day has a complete rail network — then Manila Busway Transit may no longer be necessary.',
       'I have made peace with that. The goal was never MBT. The goal was always the commuter.',
       <><s>I have also never submitted this proposal directly to any government office — not yet, at least. But I want to. Especially this newer version.</s> The idea is not terrible. Sometimes I think that what the government and private entities have been attempting in Metro Manila is actually harder to pull off than what MBT is proposing.</>,
+    ],
+  },
+  {
+    label: 'On using AI',
+    heading: 'I started writing this before the rise of AI.',
+    body: [
+      'Yes, I utilized Artificial Intelligence in building this project. The actual website, the layout, and some title boards are made with the help of AI. I won\u2019t hide that.',
+      <>
+        To be clear as well, the network map, the transit map, and the visuals are done by
+        myself and are not a byproduct of any prompt generation by any AI model &mdash; and neither
+        are the routes, the stops, and the stations. They come from my personal experiences living
+        within Metro Manila and visiting other cities outside our beloved country. To further
+        support this claim, I even added a{' '}
+        <Link href="/transparency" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          Transparency Board
+        </Link>
+        , which cites my earlier writings to the Department of Transportation about Metro Busway
+        Transit, the earlier name of this project.
+      </>,
+      'Also, this is done only by myself. No private conglomerate, no financier, just a pure passion project for the betterment of our region. Isn\u2019t that what AI should be for \u2014 to improve our lives, not to hold us back? Lastly, to those who will discount the project\u2019s vision just because it\u2019s done with AI: it\u2019s fine. But I started writing this before the rise of AI.',
+      <Link key="transparency-link" href="/transparency" style={{ fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink)', textDecoration: 'none' }}>
+        See the Transparency Board &rarr;
+      </Link>,
     ],
   },
 ];

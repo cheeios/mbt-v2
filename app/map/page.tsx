@@ -7,7 +7,7 @@ import TransitMapViewer from '@/components/TransitMapViewer';
 export const metadata: Metadata = pageMetadata({
   title: 'Metro Manila BRT Map',
   description:
-    'Transit map of the proposed MBT network — 7 BRT lines, including the EDSA Busway, and 73+ feeder routes across Metro Manila, with LRT and MRT interchanges.',
+    'Transit map of the proposed MBT network — 7 BRT lines, including the EDSA Busway, and 79 feeder routes across Metro Manila, with LRT and MRT interchanges.',
   path: '/map',
   ogTitle: 'MBT Transit Map | Manila Busway Transit',
   image: MAP_IMAGE.og,
@@ -68,7 +68,7 @@ export default function MapPage() {
             MBT Transit Map
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: 12, lineHeight: 1.35, color: 'var(--ink2)' }}>
-            Proposed Metro Manila BRT network — 7 lines, 73+ feeder routes
+            Proposed Metro Manila BRT network — 7 lines, 79 feeder routes
           </p>
         </div>
         <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />

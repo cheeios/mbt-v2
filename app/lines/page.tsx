@@ -7,7 +7,7 @@ import SecLabel from '@/components/SecLabel';
 export const metadata: Metadata = pageMetadata({
   title: '7 BRT Lines for Metro Manila',
   description:
-    '7 BRT corridors covering Metro Manila — EDSA, Quezon Ave., C5, Osmeña, Roxas Blvd., Aurora Blvd., and Ortigas Ave. 73+ feeder routes, 24/7 main line operations.',
+    '7 BRT corridors covering Metro Manila — EDSA, Quezon Ave., C5, Osmeña, Roxas Blvd., Aurora Blvd., and Ortigas Ave. 79 feeder routes, 24/7 main line operations.',
   path: '/lines',
 });
 

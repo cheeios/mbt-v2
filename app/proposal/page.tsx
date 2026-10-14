@@ -4,26 +4,36 @@ import FadeIn from '@/components/FadeIn';
 import SecLabel from '@/components/SecLabel';
 import TrackedLink from '@/components/TrackedLink';
 import { h2Style } from '@/lib/page-styles';
+import { LINES } from '@/data/lines';
+import { MILESTONES } from '@/data/milestones';
+import { AI_DISCLOSURE_FULL } from '@/data/ai-disclosure';
+import { MAP_IMAGE } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Metro Manila BRT Proposal',
   description:
-    'Manila Busway Transit — a citizen proposal for 7 bus rapid transit (BRT) corridors and 73+ feeder routes across Metro Manila. Version 4 · 2026.',
+    'Manila Busway Transit — a citizen proposal for 7 bus rapid transit (BRT) corridors and 79 feeder routes across Metro Manila. Version 4 · 2026.',
   path: '/proposal',
   ogTitle: 'MBT Proposal | Manila Busway Transit',
   ogDescription:
     'Seven corridors. One network. A citizen proposal connecting every Juan, wherever in Metro Manila.',
 });
 
-const LINE_COLORS: { code: string; name: string; color: string; sub: string; from: string; to: string; stops: number }[] = [
-  { code: 'L1', name: 'EDSA Line',        color: '#F6CF2B', sub: 'YELLOW', from: 'Navotas',    to: 'SM MOA',              stops: 25 },
-  { code: 'L2', name: 'Quezon Ave. Line', color: '#D92B2B', sub: 'RED',    from: 'Novaliches', to: 'Met. Theater',         stops: 21 },
-  { code: 'L3', name: 'C5 Line',          color: '#F07020', sub: 'ORANGE', from: 'Libis',      to: 'East Service Terminal',stops: 12 },
-  { code: 'L4', name: 'Osmeña Line',      color: '#7B4F2E', sub: 'BROWN',  from: 'P. Quirino',  to: 'Muntinlupa',          stops: 12 },
-  { code: 'L5', name: 'Roxas Blvd. Line', color: '#2D9E5F', sub: 'GREEN',  from: 'Navotas',    to: 'PITX',                stops: 18 },
-  { code: 'L6', name: 'Aurora Blvd. Line',color: '#1E5FA8', sub: 'BLUE',   from: 'Cubao',      to: 'Sumulong Hwy',        stops: 12 },
-  { code: 'L7', name: 'Ortigas Ave. Line',color: '#7B3FA0', sub: 'VIOLET', from: 'Gilmore',    to: 'Taytay Rotonda',      stops: 18 },
-];
+// Line facts come from the route data so the proposal can't drift from /routes
+const LINE_COLORS = LINES.map((l) => ({
+  code: `L${l.id}`,
+  name: l.name,
+  color: l.color,
+  sub: l.geo.toUpperCase(),
+  from: l.from,
+  to: l.to,
+  stops: l.stops,
+  desc: `${l.rationaleTitle} ${l.rationale}`,
+}));
+
+const TOTAL_KM = LINES.reduce((sum, l) => sum + parseFloat(l.km), 0).toFixed(2);
+const TOTAL_STOPS = LINES.reduce((sum, l) => sum + l.stops, 0);
+const TOTAL_ROUTES = LINES.reduce((sum, l) => sum + l.feederCount + l.tertiaryCount, 0);
 
 const PYRAMID_ROWS = [
   'Rail System  |  LRT 1, LRT 2, MRT 3, MRT 7, PNR',
@@ -105,7 +115,7 @@ export default function ProposalPage() {
         .gw-card { padding: 28px; border: 1px solid var(--border); }
         .prop-quote { background: var(--bg2); border-left: 3px solid var(--l2); padding: 24px 28px; margin: 28px 0; }
         .prop-quote p { font-family: var(--font-serif); font-style: italic; font-size: clamp(16px, 2.5vw, 22px); line-height: 1.55; color: var(--ink); }
-        .gw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 32px; }
+        .gw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 32px; }
         @media (max-width: 768px) { .gw-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 480px) { .gw-grid { grid-template-columns: 1fr; } }
         .timeline-row { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
@@ -198,9 +208,9 @@ export default function ProposalPage() {
           <div className="stat-grid" style={{ marginTop: 60 }}>
             {[
               { n: '7',    label: 'BRT Corridors' },
-              { n: '131.42',  label: 'Total KM' },
-              { n: '121',  label: 'Total Stops' },
-              { n: '79',   label: 'Feeder Routes', accent: true },
+              { n: TOTAL_KM,  label: 'Total KM' },
+              { n: String(TOTAL_STOPS),  label: 'Total Stops' },
+              { n: String(TOTAL_ROUTES),   label: 'Feeder Routes', accent: true },
             ].map((s) => (
               <div
                 key={s.label}
@@ -371,7 +381,7 @@ export default function ProposalPage() {
                 <div style={{ fontSize: 10, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--l6)', marginBottom: 20 }}>Context</div>
                 {[
                   { n: '07', title: 'The Jeepney',   sub: 'Not a transit problem. A cultural institution put in the wrong place.', href: '#jeepney' },
-                  { n: '08', title: 'The Six Gateways', sub: 'Provincial buses stop at the gate. MBT takes it from there.', href: '#gateways' },
+                  { n: '08', title: 'The Eight Gateways', sub: 'Provincial buses stop at the gate. MBT takes it from there.', href: '#gateways' },
                   { n: '—',  title: 'The Maps',      sub: 'Transit network map and visual overview map.', href: '#maps' },
                 ].map((r) => (
                   <a key={r.n + r.title} href={r.href} style={{ display: 'flex', gap: 20, padding: '16px 0', borderBottom: '1px solid var(--border)', textDecoration: 'none' }}>
@@ -692,15 +702,6 @@ export default function ProposalPage() {
 
             <div style={{ border: '1px solid var(--border)' }}>
               {LINE_COLORS.map((l) => {
-                const descs: Record<string, string> = {
-                  L1: 'EDSA — extended to where it actually starts. The Yellow Line passes through Malabon and Navotas before EDSA. Navotas Terminal is the shared terminus with L5 Green — the critical junction for commuters arriving from Cavite, Batangas, and Laguna via PITX.',
-                  L2: 'From UP to España — no transfer needed. Commonwealth and Quezon Avenue connect northern QC communities through UP Campus and down to España, Manila. Students and workers get a direct, uninterrupted ride. Complements MRT 7 and connects into LRT 1.',
-                  L3: "EDSA's alter ego on the east side. C5 connects Libis, Pasig, BGC, and Taguig — yet has no dedicated transit. The Orange Line gives the east side what EDSA gives the west.",
-                  L4: 'Maximizing SLEX — south to the heart of Manila. Osmeña Highway connects Manila City southward to Muntinlupa. For commuters from the south, this line moves them into the heart of Manila without multiple transfers.',
-                  L5: 'Cavite to northern Manila — along the bay. From PITX (gateway for Cavite, Batangas, Laguna) northward along Manila Bay to Navotas. Shared terminus with L1 Yellow. Primary link to the network for bayside communities.',
-                  L6: 'East to Cubao — connecting Marikina, Antipolo, and Rizal. Connects Marikina, Antipolo, and Rizal province into LRT 2 and MRT 3 at Araneta Center. Effectively makes Rizal part of the Metro Manila transit network.',
-                  L7: "Rizal to Pasig to Gilmore — the east's second path in. Runs from Taytay Rotonda through Pasig City to Gilmore, QC. Intersects L3 Orange at C5/Ortigas and connects into L1 Yellow at Gilmore — one of the key cross-connectors in the network.",
-                };
                 return (
                   <div key={l.code} className="line-row">
                     <div className="line-swatch" style={{ background: l.color }} />
@@ -714,7 +715,7 @@ export default function ProposalPage() {
                         {l.stops} stops
                       </div>
                     </div>
-                    <div className="line-body">{descs[l.code]}</div>
+                    <div className="line-body">{l.desc}</div>
                   </div>
                 );
               })}
@@ -811,7 +812,7 @@ export default function ProposalPage() {
                 <div style={{ background: 'var(--bg2)', overflow: 'hidden', maxHeight: 480 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/transit-map.svg"
+                    src={MAP_IMAGE.png}
                     alt="MBT Transit Map — 7 BRT corridors and feeder routes across Metro Manila"
                     className="map-img"
                     style={{ objectFit: 'cover', display: 'block', width: '100%' }}
@@ -834,17 +835,17 @@ export default function ProposalPage() {
                       View Interactive
                     </a>
                     <TrackedLink
-                      event="download_pdf"
+                      event="download_map"
                       eventProps={{ location: 'proposal-transit-map' }}
-                      href="/TransitMap_MBT.pdf"
-                      download="MBT-Transit-Map.pdf"
+                      href={MAP_IMAGE.svg}
+                      download
                       style={{
                         fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
                         color: 'white', textDecoration: 'none', padding: '6px 12px',
                         background: 'var(--ink-surface)', borderRadius: 2, whiteSpace: 'nowrap',
                       }}
                     >
-                      Download PDF
+                      Download SVG
                     </TrackedLink>
                   </div>
                 </div>
@@ -855,7 +856,7 @@ export default function ProposalPage() {
                 <div style={{ background: 'var(--bg2)', overflow: 'hidden', maxHeight: 480 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/visual-map.svg"
+                    src={MAP_IMAGE.visual}
                     alt="MBT Visual Map — high-level overview of the Manila Busway Transit network"
                     className="map-img"
                     style={{ objectFit: 'cover', display: 'block', width: '100%' }}
@@ -868,8 +869,8 @@ export default function ProposalPage() {
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
                     <a
-                      href="/visual-map.svg"
-                      download="MBT-Visual-Map.svg"
+                      href={MAP_IMAGE.visual}
+                      download
                       style={{
                         fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
                         color: 'white', textDecoration: 'none', padding: '6px 12px',
@@ -997,7 +998,7 @@ export default function ProposalPage() {
               <div style={{ fontSize: 15, lineHeight: 1.9, color: 'var(--ink2)', fontWeight: 300 }}>
                 <p>
                   If MBT&apos;s internal network is strong enough, provincial buses no longer need to fight Manila
-                  traffic. They stop at a gateway terminal. MBT handles the rest. Seven gateways intercept buses
+                  traffic. They stop at a gateway terminal. MBT handles the rest. Eight gateways intercept buses
                   at the Metro Manila boundary — covering every major provincial approach road.
                 </p>
               </div>
@@ -1005,13 +1006,14 @@ export default function ProposalPage() {
 
             <div className="gw-grid">
               {[
-                { dir: 'NW — Northwestern',  name: 'MacArthur Highway Terminal*',             sub: 'MacArthur Hwy · Metro Manila northern boundary', body: 'Proposed intercept terminal for buses via MacArthur Highway from Bulacan, Pampanga, and Tarlac. Stops buses at the city boundary before penetrating Metro Manila traffic.', conn: 'L11 Yellow — MacArthur Highway Line', color: 'var(--l11)', dark: false },
-                { dir: 'N — Northern',       name: 'Valenzuela Gateway Complex',               sub: 'VGC · Paso de Blas, Valenzuela City',            body: 'Built in 2018 for buses from Central and Northern Luzon — Bulacan, Bataan, Pampanga, Pangasinan, Baguio, Ilocos, and Cagayan Valley. Adjacent to the NLEX at Paso de Blas.', conn: 'L1 Yellow — EDSA Line via Balintawak', color: 'var(--l1)', dark: false },
-                { dir: 'NNE — N-Northeastern',name: 'Quirino Highway Terminal*',              sub: 'Quirino Hwy · North Caloocan / San Jose del Monte', body: 'Intercepts provincial buses from San Jose del Monte and interior Bulacan via Quirino Highway — before they enter Caloocan.', conn: 'L20 Yellow — Quirino Hwy–Angat Line', color: 'var(--l20)', dark: true },
-                { dir: 'NE — Northeastern',  name: 'Sumulong Highway Terminal*',              sub: 'Sumulong Hwy · Antipolo / Marikina boundary',    body: 'Intercept terminal for buses from Antipolo, upland Rizal, and the Sierra Madre corridor. Stops flow at the Metro Manila edge before buses descend into Marikina and Pasig traffic.', conn: 'L6 Blue — Aurora Blvd. Line', color: 'var(--l6)', dark: true },
-                { dir: 'SW — Southwestern',  name: 'Parañaque Integrated Terminal Exchange', sub: 'PITX · Dr. A. Santos Ave., Parañaque City',      body: 'Purpose-built intermodal exchange — receiving provincial buses from Cavite, Batangas, and Laguna and redistributing passengers into the metro network. Already operational.', conn: 'L5 Green — Roxas Blvd. northbound to Navotas', color: 'var(--l5)', dark: true },
-                { dir: 'S — Southern',       name: 'SM Center Muntinlupa Terminal*',         sub: 'Pan-Philippine Hwy · Muntinlupa City',           body: 'Gateway at the southeastern edge of Metro Manila, intercepting buses from Laguna, Quezon, Bicol, and the rest of the archipelago traveling via the Pan-Philippine Highway.', conn: 'L4 Brown — Main Line', color: 'var(--l4)', dark: true },
-                { dir: 'SE — Southeastern',  name: 'Taytay Rotonda Monument Terminal*',      sub: 'Manila East Rd · Taytay, Rizal',                 body: 'Gateway intercepting buses from Taytay, Angono, Binangonan, Cardona, and eastern/coastal Rizal before they enter Pasig and the metro core.', conn: 'L7 Violet — Ortigas Ave. Line', color: 'var(--l7)', dark: true },
+                { dir: 'NW — Northwestern',     name: 'MacArthur Highway Terminal*',              sub: 'MacArthur Hwy · Metro Manila northern boundary',            body: 'Proposed intercept terminal for provincial buses arriving via MacArthur Highway — the old trunk road from Bulacan, Pampanga, and Tarlac. Stops buses at the city boundary so they do not need to penetrate Metro Manila traffic.', conn: 'L11 Yellow — MacArthur Highway Line', color: 'var(--l11)', dark: false },
+                { dir: 'N — Northern',          name: 'Valenzuela Gateway Complex',               sub: 'VGC · Paso de Blas, Valenzuela City',                       body: 'Built in 2018 as the designated terminal for buses from Central and Northern Luzon — Bulacan, Bataan, Pampanga, Pangasinan, Baguio, Ilocos, and Cagayan Valley. Adjacent to the NLEX at Paso de Blas.', conn: 'L1 Yellow — EDSA Line via Balintawak', color: 'var(--l1)', dark: false },
+                { dir: 'NNE — N-Northeastern',  name: 'Quirino Highway Terminal*',                sub: 'Quirino Hwy · North Caloocan / San Jose del Monte, Bulacan', body: 'Intercepts provincial buses from San Jose del Monte and interior Bulacan via Quirino Highway — before they enter Caloocan.', conn: 'Line 20 — Quirino Hwy – Angat Line', color: 'var(--l20)', dark: true },
+                { dir: 'NE — Northeastern',     name: 'Sumulong Highway Terminal*',               sub: 'Sumulong Hwy · Antipolo / Marikina boundary',               body: 'Intercept terminal for buses from Antipolo, upland Rizal, and the Sierra Madre corridor. Stops the flow at the Metro Manila edge before buses descend into Marikina and Pasig traffic.', conn: 'L6 Blue — Aurora Blvd. Line', color: 'var(--l6)', dark: true },
+                { dir: 'SW — Southwestern',     name: 'Parañaque Integrated Terminal Exchange',   sub: 'PITX · Dr. A. Santos Ave., Parañaque City',                 body: 'Southwestern gateway for buses from Cavite, Batangas, and Laguna. Purpose-built as an intermodal exchange — receiving provincial buses and redistributing passengers into the metro network.', conn: 'L5 Green — Roxas Blvd. northbound to Navotas', color: 'var(--l5)', dark: true },
+                { dir: 'S — Southern',          name: 'SM Center Muntinlupa Terminal*',           sub: 'Pan-Philippine Hwy · Muntinlupa City',                      body: 'Gateway at the southeastern edge of Metro Manila, intercepting buses from Laguna, Quezon, Bicol, and the rest of the archipelago traveling via the Pan-Philippine Highway. Space is constrained, but the route logic demands the stop.', conn: 'L4 Brown — Main Line', color: 'var(--l4)', dark: true },
+                { dir: 'SSE — S-Southeastern',  name: 'Muntinlupa Gateway Complex*',              sub: 'MGC · SLEX Entrance, Alabang, Muntinlupa City',             body: 'A second Muntinlupa gateway, distinct from the Pan-Philippine Highway terminal — this one intercepts buses arriving via SLEX from Cavite, Batangas, and Laguna before they cross into the city proper, sitting right where SLEX traffic funnels into Metro Manila near Festival Mall.', conn: 'L4 Brown — Main Line', color: 'var(--l4)', dark: true },
+                { dir: 'SE — Southeastern',     name: 'TayTay Rotonda Monumento Terminal*',       sub: 'Manila East Rd · Taytay, Rizal',                            body: 'Gateway at the well-known Taytay rotonda, intercepting buses from Taytay, Angono, Binangonan, Cardona, and the rest of eastern and coastal Rizal before they enter Pasig and the metro core.', conn: 'L7 Violet — Ortigas Ave. Line', color: 'var(--l7)', dark: true },
               ].map((gw) => (
                 <div key={gw.dir} style={{ background: gw.color, padding: '24px' }}>
                   <div style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: gw.dark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)', marginBottom: 10 }}>{gw.dir}</div>
@@ -1142,13 +1144,7 @@ export default function ProposalPage() {
 
               {/* Timeline */}
               <div style={{ border: '1px solid var(--border)' }}>
-                {[
-                  { date: 'Oct 2019', title: 'The first paper.', body: 'Written at home in Balintawak, Quezon City. A Yellow Line concept for EDSA. No institution, no name yet.' },
-                  { date: '2019',     title: 'A name takes shape.', body: '"Bus Transit System" evolves into "Metro Busway Transit." The MBT acronym is born.' },
-                  { date: 'Jun 2020', title: 'The proof arrives.', body: 'The EDSA Busway launches — dedicated median lane, proper stations, one operator. The Yellow Line concept, now operating.' },
-                  { date: '2019–2024',title: 'The network grows.', body: 'One corridor expands into 7 main BRT lines and 73+ feeder routes covering Metro Manila.' },
-                  { date: '2025–2026',title: 'Manila Busway Transit.', body: 'Metro becomes Manila. Same MBT acronym, sharper identity. Version 4 — live at mbt.ph.' },
-                ].map((row) => (
+                {MILESTONES.map((row) => (
                   <div key={row.date} className="timeline-row">
                     <div style={{ fontSize: 11, color: 'var(--ink3)', paddingTop: 4, flexShrink: 0 }}>{row.date}</div>
                     <div>
@@ -1186,7 +1182,7 @@ export default function ProposalPage() {
 
             {/* AI disclosure */}
             <div style={{ marginTop: 32, padding: '20px 24px', border: '1px solid var(--border)', fontSize: 12, lineHeight: 1.85, color: 'var(--ink3)', fontWeight: 300 }}>
-              Built with AI assistance — Claude (Anthropic) for research synthesis, writing, and design; ChatGPT (OpenAI) for 2023 research phase. All ideas, route planning, network logic, and every strategic position are the author&apos;s own. AI assisted with language and structure — not with the thinking.
+              {AI_DISCLOSURE_FULL}
             </div>
           </FadeIn>
         </div>

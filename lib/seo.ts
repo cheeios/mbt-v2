@@ -15,6 +15,8 @@ export const MAP_IMAGE = {
   // Descriptive filename — Google Images reads it as a ranking signal
   png: '/metro-manila-brt-map-mbt.png',
   svg: '/metro-manila-brt-map-mbt.svg',
+  // Label-free version of the same network — home hero art, home network section, /proposal
+  visual: '/metro-manila-brt-visual-map-mbt.svg',
   og: {
     url: '/Transit_Map-og.png',
     width: 1200,

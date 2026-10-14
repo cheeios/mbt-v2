@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Manila Busway Transit',
   },
   description:
-    'A citizen proposal for a Metro Manila BRT network — 7 bus rapid transit lines built on the EDSA Busway, 73+ feeder routes, one system for 14 million commuters.',
+    'A citizen proposal for a Metro Manila BRT network — 7 bus rapid transit lines built on the EDSA Busway, 79 feeder routes, one system for 14 million commuters.',
   authors: [{ name: 'Carlo Corcuera' }],
   creator: 'Carlo Corcuera',
   openGraph: {
@@ -80,7 +80,7 @@ const SITE_JSON_LD = {
   url: SITE_URL,
   inLanguage: 'en-PH',
   description:
-    'A citizen proposal for a Metro Manila bus rapid transit (BRT) network — 7 BRT lines built on the EDSA Busway, with 73+ feeder routes.',
+    'A citizen proposal for a Metro Manila bus rapid transit (BRT) network — 7 BRT lines built on the EDSA Busway, with 79 feeder routes.',
   author: { '@type': 'Person', name: AUTHOR },
 };
 

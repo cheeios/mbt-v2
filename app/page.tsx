@@ -3,6 +3,7 @@ import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
 import RouteMap from '@/components/RouteMap';
 import { LINES } from '@/data/lines';
+import { MAP_IMAGE } from '@/lib/seo';
 
 // Title, description and share card come from the root layout defaults
 export const metadata: Metadata = {
@@ -50,7 +51,7 @@ const SECTIONS = [
       {
         href: '/lines',
         label: 'The Lines',
-        summary: '7 BRT corridors, 73+ feeder routes, 24/7 main line operations. One unified system for 14 million daily commuters.',
+        summary: '7 BRT corridors, 79 feeder routes, 24/7 main line operations. One unified system for 14 million daily commuters.',
         accent: 'var(--l5)',
       },
       {
@@ -121,7 +122,7 @@ export default function HomePage() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/EmptyTransit_Map.svg" alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          <img src={MAP_IMAGE.visual} alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
         </div>
 
         {/* Line routes background SVG */}
@@ -208,7 +209,7 @@ export default function HomePage() {
               }}
             >
               Wherever in Metro Manila. A citizen-driven proposal for a complete city bus
-              network — 7 BRT corridors, 73+ routes, and one unified system for 14 million
+              network — 7 BRT corridors, 79 routes, and one unified system for 14 million
               daily commuters.
             </p>
           </FadeIn>
@@ -361,7 +362,7 @@ export default function HomePage() {
             {/* Map */}
             <div className="hidden md:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/visual-map.svg" alt="MBT network map" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <img src={MAP_IMAGE.visual} alt="MBT network map — 7 proposed BRT lines across Metro Manila" style={{ width: '100%', height: 'auto', display: 'block' }} />
               <p
                 style={{
                   marginTop: 8,
