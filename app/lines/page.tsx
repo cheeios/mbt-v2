@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/PageHeader';
 import LinesSection from '@/components/LinesSection';
 import SecLabel from '@/components/SecLabel';
 
-export const metadata: Metadata = {
-  title: 'The Lines — 7 BRT Corridors',
+export const metadata: Metadata = pageMetadata({
+  title: '7 BRT Lines for Metro Manila',
   description:
     '7 BRT corridors covering Metro Manila — EDSA, Quezon Ave., C5, Osmeña, Roxas Blvd., Aurora Blvd., and Ortigas Ave. 73+ feeder routes, 24/7 main line operations.',
-};
+  path: '/lines',
+});
 
 export default function LinesPage() {
   return (

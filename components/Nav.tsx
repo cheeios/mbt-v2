@@ -170,9 +170,10 @@ export default function Nav() {
                   <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              {openDesktopGroup === group.label && (
+              {/* Always rendered (just hidden) so the links exist in the server HTML for crawlers */}
                 <div
                   style={{
+                    display: openDesktopGroup === group.label ? 'block' : 'none',
                     position: 'absolute',
                     top: 'calc(100% + 8px)',
                     left: '50%',
@@ -220,7 +221,6 @@ export default function Nav() {
                     </Link>
                   ))}
                 </div>
-              )}
             </li>
           ))}
 
@@ -316,11 +316,9 @@ export default function Nav() {
           {/* CTA */}
           {SHOW_READ_PROPOSAL_CTA && (
             <li>
-              <a
-                href="/mbt-proposal-v4.2.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track('download_pdf', { location: 'nav' })}
+              <Link
+                href="/proposal"
+                onClick={() => track('read_proposal', { location: 'nav' })}
                 style={{
                   fontSize: 12,
                   fontWeight: 500,
@@ -339,7 +337,7 @@ export default function Nav() {
                 onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--ink-surface)'; }}
               >
                 Read Proposal
-              </a>
+              </Link>
             </li>
           )}
 

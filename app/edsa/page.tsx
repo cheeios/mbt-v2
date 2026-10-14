@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import { h2Style, bodyTextStyle } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'EDSA Proof of Concept — MBT Line 1 Already Works',
+export const metadata: Metadata = pageMetadata({
+  title: 'EDSA Busway — Proof That BRT Works',
   description:
-    'The EDSA Busway, launched June 2020, is live proof of BRT. MBT\'s Yellow Line (L1) extends the Carousel concept to Navotas in the north and SM MOA in the south.',
-};
+    'The EDSA Busway, launched in 2020, is live proof that BRT works in Metro Manila. MBT Line 1 extends the EDSA Carousel from Navotas to SM Mall of Asia.',
+  path: '/edsa',
+});
 
 export default function EdsaPage() {
   return (

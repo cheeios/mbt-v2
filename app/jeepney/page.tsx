@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import { cardBodyStyle } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'The Jeepney — MBT\'s Position on the Phaseout',
+export const metadata: Metadata = pageMetadata({
+  title: 'Jeepney Phaseout — MBT\'s Position',
   description:
-    'MBT opposes the blanket jeepney phaseout. The jeepney is not a transit problem — it\'s a cultural institution put in the wrong place. Route rationalization, not replacement.',
-};
+    'MBT opposes the blanket jeepney phaseout. The jeepney isn\'t a transit problem — it\'s a cultural institution in the wrong place. Rationalize, don\'t replace.',
+  path: '/jeepney',
+});
 
 export default function JeepneyPage() {
   return (
@@ -20,7 +22,7 @@ export default function JeepneyPage() {
 
       <section style={{ background: 'var(--white)' }}>
         <div style={{ padding: '60px 40px 100px', maxWidth: 1100, margin: '0 auto' }}>
-          <SecLabel>On the jeepney phaseout — MBT says no</SecLabel>
+          <SecLabel as="h1">On the jeepney phaseout — MBT says no</SecLabel>
           <div
             className="two-col-grid"
             style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginBottom: 2 }}

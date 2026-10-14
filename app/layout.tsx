@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { jsonLd, SITE_URL, SITE_NAME, AUTHOR } from '@/lib/seo';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -23,17 +24,17 @@ const dmSerifDisplay = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://mbt.ph'),
   title: {
-    default: 'MBT — Manila Busway Transit | Connecting Metro Manila',
-    template: '%s | MBT Manila Busway Transit',
+    default: 'Manila Busway Transit (MBT) — A BRT Network for Metro Manila',
+    template: '%s | Manila Busway Transit',
   },
   description:
-    'A citizen-driven proposal for a complete city bus network in Metro Manila — 7 BRT corridors, 73+ routes, one unified system for 14 million daily commuters.',
+    'A citizen proposal for a Metro Manila BRT network — 7 bus rapid transit lines built on the EDSA Busway, 73+ feeder routes, one system for 14 million commuters.',
   authors: [{ name: 'Carlo Corcuera' }],
   creator: 'Carlo Corcuera',
   openGraph: {
     type: 'website',
     url: 'https://mbt.ph/',
-    title: 'MBT — Manila Busway Transit | Connecting Metro Manila',
+    title: 'Manila Busway Transit (MBT) — A BRT Network for Metro Manila',
     description:
       'Connecting every Juan, wherever in Metro Manila. A citizen-driven BRT proposal for Metro Manila\'s 14 million daily commuters.',
     images: [
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MBT — Manila Busway Transit | Connecting Metro Manila',
+    title: 'Manila Busway Transit (MBT) — A BRT Network for Metro Manila',
     description:
       'Connecting every Juan, wherever in Metro Manila. A citizen-driven BRT proposal for Metro Manila\'s 14 million daily commuters.',
     images: [{ url: '/og-image.png', alt: 'MBT — Manila Busway Transit' }],
@@ -71,6 +72,18 @@ export const metadata: Metadata = {
   },
 };
 
+const SITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: 'MBT',
+  url: SITE_URL,
+  inLanguage: 'en-PH',
+  description:
+    'A citizen proposal for a Metro Manila bus rapid transit (BRT) network — 7 BRT lines built on the EDSA Busway, with 73+ feeder routes.',
+  author: { '@type': 'Person', name: AUTHOR },
+};
+
 export const viewport: Viewport = {
   themeColor: '#1A1917',
 };
@@ -80,7 +93,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      lang="en-PH"
       className={`${dmSans.variable} ${dmSerifDisplay.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
@@ -94,6 +107,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(SITE_JSON_LD)} />
         <Nav />
         <main>{children}</main>
         <Footer />

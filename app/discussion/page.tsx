@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import React from 'react';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Discussion — Carlo\'s Take on MBT',
   description:
     'Personal thoughts from the author — on urban planning, the car-centric city, what the government has done, and why this proposal still exists.',
-};
+  path: '/discussion',
+});
 
 const THOUGHTS: { label: string; heading: string; body: React.ReactNode[] }[] = [
   {

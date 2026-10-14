@@ -32,7 +32,7 @@ const securityHeaders = [
 // files served from /public keep their filename across edits, so Next.js can't safely
 // assume they're immutable — it sends no strong Cache-Control for them out of the box.
 // Split by how each file actually changes:
-//  - Pinned/versioned assets (proposal PDFs, the maplibre vendor bundles, favicons,
+//  - Pinned/versioned assets (the transit map PDF, the maplibre vendor bundles, favicons,
 //    the Next.js template icons) are never edited in place — a new version gets a new
 //    filename — so a year-long immutable cache is safe.
 //  - The transit map art (Transit_Map.svg, EmptyTransit_Map.*, etc.) gets redrawn and
@@ -40,13 +40,13 @@ const securityHeaders = [
 //    cache with background revalidation instead — real caching benefit without risking
 //    a stale map surviving a same-URL update for a year.
 const immutableAssets =
-  'mbt-proposal-3\\.pdf|mbt-proposal-v4\\.pdf|mbt-proposal-v4\\.2\\.pdf|TransitMap_MBT\\.pdf|' +
+  'TransitMap_MBT\\.pdf|' +
   'maplibre-gl-shared\\.mjs|maplibre-gl-worker\\.mjs|' +
   'favicon\\.ico|favicon-16x16\\.png|favicon-32x32\\.png|favicon-96x96\\.png|favicon-180x180\\.png|favicon-192x192\\.png|favicon-512x512\\.png|' +
   'og-image\\.png|file\\.svg|globe\\.svg|next\\.svg|vercel\\.svg|window\\.svg';
 
 const revalidatedAssets =
-  'Transit_Map\\.svg|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
+  'Transit_Map\\.svg|Transit_Map\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
   'transit-map\\.svg|transit-map-old\\.svg|visual-map\\.svg|visual-map-old\\.svg';
 
 const nextConfig: NextConfig = {

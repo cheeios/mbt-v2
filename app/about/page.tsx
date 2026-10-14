@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
@@ -6,11 +7,12 @@ import SectionView from '@/components/SectionView';
 import TrackedLink from '@/components/TrackedLink';
 import { bodyTextStyle } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'About — MBT Manila Busway Transit',
+export const metadata: Metadata = pageMetadata({
+  title: 'About MBT',
   description:
     'MBT began on October 25, 2019 — a 19-year-old from Balintawak, Quezon City writing a transit proposal nobody asked for. This is how it grew.',
-};
+  path: '/about',
+});
 
 const MILESTONES = [
   {
@@ -54,7 +56,7 @@ export default function AboutPage() {
       <SectionView id="about-origin">
       <section style={{ background: 'var(--ink-surface)', padding: '80px 40px 100px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <SecLabel dark>The origin</SecLabel>
+          <SecLabel dark as="h1">The origin of Manila Busway Transit</SecLabel>
           <FadeIn>
             <div
               style={{
@@ -315,7 +317,7 @@ export default function AboutPage() {
 
             {/* Actions */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              {/* Download PDF */}
+              {/* Read the proposal */}
               <div style={{ background: 'var(--ink-surface)', padding: '32px 28px' }}>
                 <div
                   style={{
@@ -342,11 +344,9 @@ export default function AboutPage() {
                   — all in one place.
                 </div>
                 <TrackedLink
-                  event="download_pdf"
+                  event="read_proposal"
                   eventProps={{ location: 'about' }}
-                  href="/mbt-proposal-v4.2.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/proposal"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -362,7 +362,7 @@ export default function AboutPage() {
                     borderRadius: 2,
                   }}
                 >
-                  Download PDF
+                  Read the proposal
                 </TrackedLink>
               </div>
 

@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
 import RouteMap from '@/components/RouteMap';
 import { LINES } from '@/data/lines';
+
+// Title, description and share card come from the root layout defaults
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const LINE_COLORS = [
   '#F6CF2B', '#D92B2B', '#F07020',
@@ -229,10 +235,8 @@ export default function HomePage() {
               >
                 Explore the network
               </Link>
-              <a
-                href="/mbt-proposal-v4.2.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/proposal"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -250,7 +254,7 @@ export default function HomePage() {
                 }}
               >
                 Read the full proposal
-              </a>
+              </Link>
             </div>
           </FadeIn>
         </div>

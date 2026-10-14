@@ -51,7 +51,7 @@ export default function LinesSection() {
             marginBottom: 0,
           }}
         >
-          <h2
+          <h1
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(32px, 5vw, 56px)',
@@ -60,7 +60,7 @@ export default function LinesSection() {
             }}
           >
             Seven corridors.<br />One network.
-          </h2>
+          </h1>
           <p
             style={{ paddingBottom: 4, fontSize: 15, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink2)' }}
           >

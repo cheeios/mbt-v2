@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import SecLabel from '@/components/SecLabel';
 import TrackedLink from '@/components/TrackedLink';
 import { h2Style } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'Proposal | Manila Busway Transit',
+export const metadata: Metadata = pageMetadata({
+  title: 'Metro Manila BRT Proposal',
   description:
-    'MBT — Manila Busway Transit. A citizen proposal for 7 BRT corridors and 73+ feeder routes across Metro Manila. Version 4 · 2026.',
-  openGraph: {
-    url: 'https://mbt.ph/proposal/',
-    title: 'MBT Proposal | Manila Busway Transit',
-    description:
-      'Seven corridors. One network. A citizen proposal connecting every Juan, wherever in Metro Manila.',
-  },
-};
+    'Manila Busway Transit — a citizen proposal for 7 bus rapid transit (BRT) corridors and 73+ feeder routes across Metro Manila. Version 4 · 2026.',
+  path: '/proposal',
+  ogTitle: 'MBT Proposal | Manila Busway Transit',
+  ogDescription:
+    'Seven corridors. One network. A citizen proposal connecting every Juan, wherever in Metro Manila.',
+});
 
 const LINE_COLORS: { code: string; name: string; color: string; sub: string; from: string; to: string; stops: number }[] = [
   { code: 'L1', name: 'EDSA Line',        color: '#F6CF2B', sub: 'YELLOW', from: 'Navotas',    to: 'SM MOA',              stops: 25 },

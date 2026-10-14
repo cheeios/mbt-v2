@@ -164,11 +164,9 @@ export default function Footer() {
             >
               Routes
             </Link>
-            <a
-              href="/mbt-proposal-v4.2.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('download_pdf', { location: 'footer' })}
+            <Link
+              href="/proposal"
+              onClick={() => track('read_proposal', { location: 'footer' })}
               style={{
                 fontSize: 11,
                 letterSpacing: '0.12em',
@@ -181,7 +179,7 @@ export default function Footer() {
               onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; }}
             >
               Full Proposal
-            </a>
+            </Link>
           </div>
           <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.2)' }}>
             Conceived 2019 · Connecting every Juan, wherever in Metro Manila.

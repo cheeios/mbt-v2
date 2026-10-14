@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import { h2Style, bodyTextStyle, cardBodyStyle } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'LTFRB — Why the Current System Fails',
+export const metadata: Metadata = pageMetadata({
+  title: 'LTFRB — Why the System Fails',
   description:
-    'The LTFRB framework was written in 1987. Routes still exist because an operator found them profitable — not because a planner found them necessary. There is no network map. No unified card.',
-};
+    'The LTFRB framework dates to 1987. Routes exist because an operator found them profitable, not because a planner found them necessary. There is no network map.',
+  path: '/ltfrb',
+});
 
 const REGIONS = [
   { name: 'National Capital Region', pop: 14001751 },

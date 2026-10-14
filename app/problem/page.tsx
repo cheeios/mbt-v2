@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
@@ -10,11 +11,12 @@ import {
   cardBodyStyle,
 } from '@/lib/page-styles';
 
-export const metadata: Metadata = {
-  title: 'The Problem — Metro Manila Transit',
+export const metadata: Metadata = pageMetadata({
+  title: 'The Problem — Metro Manila Traffic',
   description:
-    'Metro Manila ranked worst in global traffic in 2023. Car travel accounts for 30% of person-km but takes up 72% of road traffic. The math works against the majority every single day.',
-};
+    'Metro Manila ranked worst in global traffic in 2023. Cars carry 30% of person-km but take 72% of road traffic — the math works against the majority every day.',
+  path: '/problem',
+});
 
 export default function ProblemPage() {
   return (
