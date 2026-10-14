@@ -12,7 +12,8 @@ export const DEFAULT_OG_IMAGE = {
 };
 
 export const MAP_IMAGE = {
-  png: '/Transit_Map.png',
+  // Descriptive filename — Google Images reads it as a ranking signal
+  png: '/metro-manila-brt-map-mbt.png',
   og: {
     url: '/Transit_Map-og.png',
     width: 1200,

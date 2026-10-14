@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect, useCallback } from 'react';
+import { MAP_IMAGE } from '@/lib/seo';
 
 const SVG_W = 900;
 const SVG_H = 938;
@@ -214,7 +215,7 @@ export default function TransitMapViewer() {
           and visitors see the map instantly; fades out once the interactive SVG is in */}
       {/* eslint-disable-next-line @next/next/no-img-element -- static PNG, needs a stable URL for image search */}
       <img
-        src="/Transit_Map.png"
+        src={MAP_IMAGE.png}
         alt="MBT transit map of Metro Manila showing 7 proposed BRT lines — EDSA, Quezon Ave, C5, Osmeña, Roxas Blvd, Aurora Blvd and Ortigas Ave — with interchanges and existing LRT/MRT rail"
         width={2400}
         height={2510}

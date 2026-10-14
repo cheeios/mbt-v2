@@ -54,18 +54,23 @@ export default function MapPage() {
           background: 'var(--bg)',
         }}
       >
-        <h1
-          style={{
-            margin: 0,
-            fontSize: 10,
-            fontWeight: 'inherit',
-            letterSpacing: '0.25em',
-            textTransform: 'uppercase',
-            color: 'var(--ink3)',
-          }}
-        >
-          MBT Transit Map
-        </h1>
+        <div style={{ minWidth: 0 }}>
+          <h1
+            style={{
+              margin: 0,
+              fontSize: 10,
+              fontWeight: 'inherit',
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: 'var(--ink3)',
+            }}
+          >
+            MBT Transit Map
+          </h1>
+          <p style={{ margin: '4px 0 0', fontSize: 12, lineHeight: 1.35, color: 'var(--ink2)' }}>
+            Proposed Metro Manila BRT network — 7 lines, 73+ feeder routes
+          </p>
+        </div>
         <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
         <div
           className="hidden md:block"

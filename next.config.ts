@@ -46,10 +46,17 @@ const immutableAssets =
   'og-image\\.png|file\\.svg|globe\\.svg|next\\.svg|vercel\\.svg|window\\.svg';
 
 const revalidatedAssets =
-  'Transit_Map\\.svg|Transit_Map\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
+  'Transit_Map\\.svg|metro-manila-brt-map-mbt\\.png|Transit_Map-og\\.png|EmptyTransit_Map\\.png|EmptyTransit_Map\\.svg|' +
   'transit-map\\.svg|transit-map-old\\.svg|visual-map\\.svg|visual-map-old\\.svg';
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // The map PNG was renamed to a descriptive filename for image search; the old URL
+      // was already submitted in the sitemap, so point it at the new one permanently
+      { source: '/Transit_Map.png', destination: '/metro-manila-brt-map-mbt.png', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -15,8 +15,8 @@ const full = await sharp(SRC, { density: 288 })
   .resize(2400)
   .flatten({ background: '#ffffff' })
   .png({ compressionLevel: 9, palette: true })
-  .toFile('public/Transit_Map.png');
-console.log(`public/Transit_Map.png  ${full.width}×${full.height}  ${(full.size / 1024).toFixed(0)} KB`);
+  .toFile('public/metro-manila-brt-map-mbt.png');
+console.log(`public/metro-manila-brt-map-mbt.png  ${full.width}×${full.height}  ${(full.size / 1024).toFixed(0)} KB`);
 
 // 1200×630 social card — the map is nearly square, so letterbox it rather than crop
 const og = await sharp(SRC, { density: 144 })
