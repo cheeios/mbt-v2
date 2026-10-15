@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "map:png": "node scripts/render-map-png.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "postinstall": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/"
   },
   "dependencies": {
