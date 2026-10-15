@@ -93,6 +93,8 @@ export default function ProposalPage() {
         @media (max-width: 640px) { .brt-grid { grid-template-columns: 1fr; } }
         .toc-grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; }
         @media (max-width: 640px) { .toc-grid { grid-template-columns: 1fr; } }
+        .line-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        @media (max-width: 640px) { .line-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
         .prop-scroll-nav { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border); }
         .prop-scroll-nav::-webkit-scrollbar { display: none; }
         .prop-scroll-nav a {
@@ -101,6 +103,8 @@ export default function ProposalPage() {
           border-right: 1px solid var(--border); white-space: nowrap; transition: background 0.15s, color 0.15s;
         }
         .prop-scroll-nav a:hover { background: var(--bg2); color: var(--ink); }
+        /* Tablets and phones: the bar only scrolls sideways there — the Contents section covers navigation */
+        @media (max-width: 1024px) { .prop-scroll-nav { display: none; } }
         .line-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); }
         .line-row:last-child { border-bottom: none; }
         .line-swatch { width: 5px; flex-shrink: 0; }
@@ -277,7 +281,7 @@ export default function ProposalPage() {
 
       {/* ── 00 — A NOTE ON INTENT ─────────────────────────────────────────── */}
       <section id="intent" style={{ background: 'var(--white)' }}>
-        <div className="prop-wrap" style={{ padding: '80px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 80, paddingBottom: 80 }}>
           <FadeIn>
             <div style={secLabel}>Before anything else <span style={{ flex: 1, height: 1, background: 'var(--border)', display: 'block' }} /></div>
             <div className="prop-two">
@@ -339,7 +343,7 @@ export default function ProposalPage() {
 
       {/* ── TABLE OF CONTENTS ─────────────────────────────────────────────── */}
       <section id="toc" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 72 }}>
           <FadeIn>
             <h2 style={{ ...h2Style, marginBottom: 48 }}>Contents</h2>
             <div className="toc-grid">
@@ -411,11 +415,11 @@ export default function ProposalPage() {
             </div>
 
             {/* Line color strip */}
-            <div style={{ display: 'flex', marginTop: 48, gap: 0 }}>
+            <div className="line-strip" style={{ marginTop: 48 }}>
               {LINE_COLORS.map((l) => (
                 <div
                   key={l.code}
-                  style={{ flex: 1, background: l.color, padding: '10px 12px' }}
+                  style={{ background: l.color, padding: '10px 12px', minWidth: 0 }}
                 >
                   <div style={{ fontSize: 9, fontWeight: 700, color: l.code === 'L4' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.55)', letterSpacing: '0.12em' }}>{l.code}</div>
                   <div style={{ fontSize: 9, color: l.code === 'L4' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)', marginTop: 2 }}>{l.name.split(' ')[0]}</div>
@@ -428,7 +432,7 @@ export default function ProposalPage() {
 
       {/* ── 01 — THE PROBLEM ──────────────────────────────────────────────── */}
       <section id="problem" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>01 — The Issue · The Problem</SecLabel>
             <div className="prop-two" style={{ marginBottom: 40 }}>
@@ -493,7 +497,7 @@ export default function ProposalPage() {
 
       {/* ── 02 — TRANSPORTATION HIERARCHY ─────────────────────────────────── */}
       <section id="hierarchy" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>02 — The Issue · Figure 1.1 — The Transportation Hierarchy</SecLabel>
             <div className="prop-two">
@@ -565,7 +569,7 @@ export default function ProposalPage() {
 
       {/* ── 03 — LTFRB ────────────────────────────────────────────────────── */}
       <section id="ltfrb" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>03 — The Issue · Why the Current System Fails</SecLabel>
             <div className="prop-two">
@@ -635,7 +639,7 @@ export default function ProposalPage() {
 
       {/* ── 04 — EDSA PROOF OF CONCEPT ────────────────────────────────────── */}
       <section id="edsa" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>04 — The Solution · Proof of Concept — EDSA Carousel</SecLabel>
             <div className="prop-two">
@@ -689,7 +693,7 @@ export default function ProposalPage() {
 
       {/* ── 05 — THE 7 LINES ──────────────────────────────────────────────── */}
       <section id="lines" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>05 — The Solution · The 7 Main Lines</SecLabel>
             <h2 style={{ ...h2Style, marginBottom: 16 }}>Seven corridors. One network.</h2>
@@ -726,7 +730,7 @@ export default function ProposalPage() {
 
       {/* ── 06 — WHY BRT ──────────────────────────────────────────────────── */}
       <section id="whybrt" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>06 — The Solution · The Case for BRT</SecLabel>
             <div className="prop-two" style={{ marginBottom: 48 }}>
@@ -797,7 +801,7 @@ export default function ProposalPage() {
 
       {/* ── MAPS ──────────────────────────────────────────────────────────── */}
       <section id="maps" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>The Maps</SecLabel>
             <h2 style={{ ...h2Style, marginBottom: 16 }}>Network maps.</h2>
@@ -889,7 +893,7 @@ export default function ProposalPage() {
 
       {/* ── 07 — THE JEEPNEY ──────────────────────────────────────────────── */}
       <section id="jeepney" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>07 — Context · On the Jeepney Phaseout — MBT Says No</SecLabel>
             <div className="prop-two" style={{ marginBottom: 40 }}>
@@ -986,7 +990,7 @@ export default function ProposalPage() {
 
       {/* ── 08 — THE GATEWAYS ─────────────────────────────────────────────── */}
       <section id="gateways" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>08 — Context · Provincial Integration</SecLabel>
             <div className="prop-two" style={{ marginBottom: 48 }}>
@@ -1033,7 +1037,7 @@ export default function ProposalPage() {
 
       {/* ── 09 — DISCUSSION ───────────────────────────────────────────────── */}
       <section id="discussion" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>09 — Personal · From the Author — Carlo I. Corcuera</SecLabel>
             <h2 style={{ ...h2Style, marginBottom: 48 }}>These are my thoughts. Not the proposal&apos;s — mine.</h2>
@@ -1114,7 +1118,7 @@ export default function ProposalPage() {
 
       {/* ── 10 — ABOUT & ORIGIN ───────────────────────────────────────────── */}
       <section id="about" style={{ background: 'var(--white)', borderTop: '1px solid var(--border)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel>10 — About · The Origin</SecLabel>
             <div className="prop-two" style={{ marginBottom: 48 }}>
@@ -1143,7 +1147,7 @@ export default function ProposalPage() {
               </div>
 
               {/* Timeline */}
-              <div style={{ border: '1px solid var(--border)' }}>
+              <div style={{ borderTop: '1px solid var(--border)' }}>
                 {MILESTONES.map((row) => (
                   <div key={row.date} className="timeline-row">
                     <div style={{ fontSize: 11, color: 'var(--ink3)', paddingTop: 4, flexShrink: 0 }}>{row.date}</div>
@@ -1181,7 +1185,7 @@ export default function ProposalPage() {
             </div>
 
             {/* AI disclosure */}
-            <div style={{ marginTop: 32, padding: '20px 24px', border: '1px solid var(--border)', fontSize: 12, lineHeight: 1.85, color: 'var(--ink3)', fontWeight: 300 }}>
+            <div style={{ marginTop: 32, paddingTop: 20, borderTop: '1px solid var(--border)', fontSize: 12, lineHeight: 1.85, color: 'var(--ink3)', fontWeight: 300 }}>
               {AI_DISCLOSURE_FULL}
             </div>
           </FadeIn>
@@ -1190,7 +1194,7 @@ export default function ProposalPage() {
 
       {/* ── DISCLAIMER & SOURCES ──────────────────────────────────────────── */}
       <section id="sources" style={{ background: 'var(--ink-surface)' }}>
-        <div className="prop-wrap" style={{ padding: '72px 40px 80px' }}>
+        <div className="prop-wrap" style={{ paddingTop: 72, paddingBottom: 80 }}>
           <FadeIn>
             <SecLabel dark>Disclaimer — Living Document</SecLabel>
 

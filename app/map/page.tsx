@@ -42,19 +42,16 @@ export default function MapPage() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(MAP_JSON_LD)} />
 
-      {/* Header bar */}
+      {/* Header bar — title + download on one line, caption underneath (wraps cleanly on phones) */}
       <div
         style={{
           padding: '12px 20px',
           borderBottom: '1px solid var(--border)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 14,
           flexShrink: 0,
           background: 'var(--bg)',
         }}
       >
-        <div style={{ minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <h1
             style={{
               margin: 0,
@@ -63,54 +60,48 @@ export default function MapPage() {
               letterSpacing: '0.25em',
               textTransform: 'uppercase',
               color: 'var(--ink3)',
+              whiteSpace: 'nowrap',
             }}
           >
             MBT Transit Map
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: 12, lineHeight: 1.35, color: 'var(--ink2)' }}>
-            Proposed Metro Manila BRT network — 7 lines, 79 feeder routes
-          </p>
+          <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+          <div
+            className="hidden md:block"
+            style={{
+              fontSize: 10,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--ink3)',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Scroll or pinch to zoom · Drag to pan
+          </div>
+          <a
+            href={MAP_IMAGE.svg}
+            download
+            style={{
+              fontSize: 10,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: 'var(--ink)',
+              textDecoration: 'none',
+              padding: '5px 12px',
+              border: '1px solid var(--border)',
+              borderRadius: 2,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Download SVG
+          </a>
         </div>
-        <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-        <div
-          className="hidden md:block"
-          style={{
-            fontSize: 10,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: 'var(--ink3)',
-          }}
-        >
-          Scroll or pinch to zoom · Drag to pan
-        </div>
-        <div
-          className="md:hidden"
-          style={{
-            fontSize: 10,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: 'var(--ink3)',
-          }}
-        >
-          Pinch · Drag
-        </div>
-        <a
-          href={MAP_IMAGE.svg}
-          download
-          style={{
-            fontSize: 10,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--ink)',
-            textDecoration: 'none',
-            padding: '5px 12px',
-            border: '1px solid var(--border)',
-            borderRadius: 2,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          Download SVG
-        </a>
+        <p style={{ margin: '6px 0 0', fontSize: 12, lineHeight: 1.4, color: 'var(--ink2)' }}>
+          Proposed Metro Manila BRT network — 7 lines, 79 feeder routes
+          <span className="md:hidden" style={{ color: 'var(--ink3)', whiteSpace: 'nowrap' }}>
+            {' '}· Pinch to zoom
+          </span>
+        </p>
       </div>
 
       {/* Full-height viewer */}
