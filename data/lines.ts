@@ -166,7 +166,7 @@ export const LINES: Line[] = [
     from: 'LTO Novaliches',
     to: 'Metropolitan Theater',
     km: '25.79',
-    stops: 21,
+    stops: 23,
     feederCount: 10,
     tertiaryCount: 3,
     stations: [
@@ -250,7 +250,7 @@ export const LINES: Line[] = [
     from: 'Libis Terminal',
     to: 'East Service Terminal',
     km: '14.51',
-    stops: 12,
+    stops: 13,
     feederCount: 9,
     tertiaryCount: 4,
     stations: [
@@ -315,7 +315,7 @@ export const LINES: Line[] = [
     from: 'P. Quirino Ave.',
     to: 'SM Center Muntinlupa',
     km: '23.58',
-    stops: 12,
+    stops: 13,
     feederCount: 7,
     tertiaryCount: 5,
     stations: [
@@ -379,7 +379,7 @@ export const LINES: Line[] = [
     from: 'Navotas Terminal',
     to: 'PITX',
     km: '17.07',
-    stops: 18,
+    stops: 19,
     feederCount: 10,
     tertiaryCount: 3,
     stations: [
@@ -456,7 +456,7 @@ export const LINES: Line[] = [
     from: 'Cubao',
     to: 'Sumulong Highway',
     km: '9.34',
-    stops: 12,
+    stops: 13,
     feederCount: 6,
     tertiaryCount: 2,
     stations: [
@@ -516,7 +516,7 @@ export const LINES: Line[] = [
     from: 'Gilmore',
     to: 'Taytay Rotonda Monument',
     km: '12.97',
-    stops: 18,
+    stops: 19,
     feederCount: 4,
     tertiaryCount: 1,
     stations: [
