@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
+import Link from 'next/link';
 import { h2Style, bodyTextStyle } from '@/lib/page-styles';
 
 export const metadata: Metadata = pageMetadata({
@@ -82,6 +83,14 @@ export default function EdsaPage() {
                     argument. When buses are given a dedicated median lane, separated from mixed
                     traffic, with proper boarding stations — they work. Travel times drop. Ridership
                     climbs.
+                  </p>
+                  <p style={{ marginTop: 16 }}>
+                    <Link
+                      href="/simulation?road=edsa&t=17:30"
+                      style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 3 }}
+                    >
+                      See EDSA at 17:30 in the traffic simulation →
+                    </Link>
                   </p>
                   <p style={{ marginTop: 16 }}>
                     MBT&apos;s Yellow Line (L1) closely mirrors the existing Carousel with two key
