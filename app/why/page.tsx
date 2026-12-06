@@ -4,6 +4,7 @@ import FadeIn from '@/components/FadeIn';
 import PageHeader from '@/components/PageHeader';
 import SecLabel from '@/components/SecLabel';
 import SectionView from '@/components/SectionView';
+import Link from 'next/link';
 import { h2Style } from '@/lib/page-styles';
 
 export const metadata: Metadata = pageMetadata({
@@ -73,6 +74,7 @@ export default function WhyPage() {
                 color: 'var(--l5)',
                 title: 'Rail-comparable capacity',
                 body: 'Articulated buses carry 140–150 passengers. A BRT corridor with signal priority can move 20,000+ passengers per hour per direction — comparable to light rail at a fraction of the cost.',
+                link: { href: '/simulation#lane-compare', label: 'Compare one lane, one bus lane and one rail line →' },
               },
               {
                 color: 'var(--l6)',
@@ -108,6 +110,21 @@ export default function WhyPage() {
                 >
                   {card.body}
                 </p>
+                {'link' in card && card.link && (
+                  <Link
+                    href={card.link.href}
+                    style={{
+                      display: 'inline-block',
+                      marginTop: 14,
+                      fontSize: 13,
+                      color: 'white',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: 3,
+                    }}
+                  >
+                    {card.link.label}
+                  </Link>
+                )}
               </div>
             ))}
           </div>

@@ -18,6 +18,7 @@ const GROUPS = [
       { href: '/problem', label: 'The Problem' },
       { href: '/hierarchy', label: 'Why It Fails' },
       { href: '/ltfrb', label: 'LTFRB' },
+      { href: '/simulation', label: 'Traffic Simulation' },
     ],
   },
   {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Map,
   Marker,
@@ -13,7 +14,7 @@ import {
   type MapLayerMouseEvent,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { MdPlayArrow, MdPause, MdDirectionsBus, MdExpandMore, MdChevronRight, MdTune } from 'react-icons/md';
+import { MdPlayArrow, MdPause, MdDirectionsBus, MdExpandMore, MdChevronRight, MdTune, MdLink } from 'react-icons/md';
 import { LINES } from '@/data/lines';
 import { RAIL_LINES, MRT3_DESIGN_PPHPD, MRT3_MAX_PPHPD } from '@/data/rail';
 import {
@@ -226,18 +227,32 @@ const FEEDER_LINES = LINES.map((line) => ({
   routes: CORRIDORS.filter((c) => c.group === 'feeder' && c.parentLine === line.id),
 })).filter((g) => g.routes.length > 0);
 
+// Shareable views: /simulation?road=edsa&t=17:30&day=weekend (all optional).
+function parseClock(v: string | null) {
+  if (!v) return null;
+  const m = /^(\d{1,2})(?::(\d{2}))?$/.exec(v.trim());
+  if (!m) return null;
+  const h = Number(m[1]) + Number(m[2] ?? 0) / 60;
+  return h >= T_MIN && h <= T_MAX ? h : null;
+}
+
 export default function TrafficSim() {
+  const params = useSearchParams();
+  const initialRoad = params.get('road');
+  const startRoad = initialRoad && initialRoad in CORRIDOR_BY_ID ? (initialRoad as CorridorId) : null;
+  const startRoadRef = useRef(startRoad); // read once, by the map-init effect
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [t, setT] = useState(7.5);
-  const [day, setDay] = useState<DayType>('weekday');
+  const [t, setT] = useState(() => parseClock(params.get('t')) ?? 7.5);
+  const [day, setDay] = useState<DayType>(() => (params.get('day') === 'weekend' ? 'weekend' : 'weekday'));
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const [visible, setVisible] = useState<Record<CorridorId, boolean>>(
     () => Object.fromEntries(ALL_IDS.map((id) => [id, true])) as Record<CorridorId, boolean>,
   );
-  const [chartId, setChartId] = useState<CorridorId>('edsa');
+  const [chartId, setChartId] = useState<CorridorId>(startRoad ?? 'edsa');
+  const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState(0);
   const [showBus, setShowBus] = useState(true);
   const [showRail, setShowRail] = useState(true);
@@ -256,7 +271,7 @@ export default function TrafficSim() {
     const map = new Map({
       container: containerRef.current,
       style: dark ? DARK_STYLE : LIGHT_STYLE,
-      bounds: boundsOf(ALL_IDS),
+      bounds: boundsOf(startRoadRef.current ? [startRoadRef.current] : ALL_IDS),
       fitBoundsOptions: { padding: FIT_PADDING },
       maxZoom: 15,
       attributionControl: { compact: true },
@@ -585,6 +600,35 @@ export default function TrafficSim() {
     return () => cancelAnimationFrame(raf);
   }, [playing, rate]);
 
+  // Link to what's on screen now: the road in the chart, the clock and the day.
+  const chartName = CORRIDOR_BY_ID[chartId].name;
+  const copyLink = async () => {
+    // Built by hand so the time reads 17:30 rather than 17%3A30 when pasted.
+    const query = `road=${chartId}&t=${formatClock(t)}${day === 'weekend' ? '&day=weekend' : ''}`;
+    const url = `${window.location.origin}/simulation?${query}`;
+    window.history.replaceState(null, '', `/simulation?${query}`);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt('Copy this link', url);
+    }
+  };
+
+  // Links like /simulation#lane-compare: the panel renders on the client, so scroll there
+  // once the map is up (the browser's own jump happens before the panel exists).
+  useEffect(() => {
+    if (!mapReady || !window.location.hash) return;
+    const el = document.getElementById(window.location.hash.slice(1));
+    const panel = el?.closest('.sim-panel');
+    // Scroll the panel only, so the fixed site nav never covers the target; undo the
+    // browser's own window jump to the anchor.
+    if (!el || !panel) return;
+    window.scrollTo({ top: 0 });
+    panel.scrollTop += el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12;
+  }, [mapReady]);
+
   const focus = (ids: CorridorId[]) => {
     setChartId(ids[0]);
     setVisible((v) => ({ ...v, ...Object.fromEntries(ids.map((id) => [id, true])) }));
@@ -730,6 +774,14 @@ export default function TrafficSim() {
             ))}
           </div>
         </div>
+
+        <button type="button" className="sim-share" onClick={copyLink}>
+          <MdLink size={16} aria-hidden />
+          {copied ? 'Link copied' : `Copy link to ${chartName} at ${formatClock(t)}`}
+        </button>
+        <span className="sr-only" aria-live="polite">
+          {copied ? 'Link copied to clipboard' : ''}
+        </span>
 
         <table className="sim-trips">
           <caption>Trip time end to end by car, and by MBT bus where there&rsquo;s a bus lane</caption>
@@ -982,7 +1034,7 @@ function LaneCard({ id, day, t }: { id: CorridorId; day: DayType; t: number }) {
   ];
   const pct = (v: number) => `${r1(Math.min(100, (v / MRT3_MAX_PPHPD) * 100))}%`;
   return (
-    <section className="sim-people" aria-labelledby="sim-lane-title">
+    <section className="sim-people" id="lane-compare" aria-labelledby="sim-lane-title">
       <h2 id="sim-lane-title" className="sim-legend-title">
         One lane, compared — people per hour
       </h2>
@@ -1538,6 +1590,13 @@ const SIM_CSS = `
 [data-theme="dark"] .sim-rail-tag { background: #B69CFF; color: #1A1917; }
 [data-theme="dark"] .sim-rail-tag.building { background: var(--bg); color: #B69CFF; box-shadow: inset 0 0 0 1px #B69CFF; }
 .sim-map.farther .sim-rail-tag, .sim-map.hide-rail .sim-rail-tag { display: none; }
+.sim-share {
+  display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 14px; padding: 6px 12px 6px 9px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--white); color: var(--ink);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sim-share:hover { border-color: var(--ink3); }
 .sim-road-tag-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(255,255,255,0.7); }
 .sim-chart-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .sim-select { flex: 1 1 140px; min-width: 0; max-width: 100%; text-overflow: ellipsis; font: inherit; font-size: 12px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--white); color: var(--ink); }

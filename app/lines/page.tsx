@@ -200,6 +200,13 @@ export default function LinesPage() {
         </div>
       </section>
 
+      <p style={{ maxWidth: 1100, margin: '0 auto', padding: '0 40px 32px', fontSize: 14, color: 'var(--ink2)' }}>
+        How busy are these corridors today?{' '}
+        <a href="/simulation" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          Watch a modelled day of traffic on all seven →
+        </a>
+      </p>
+
       <div
         style={{
           borderTop: '1px solid var(--border)',

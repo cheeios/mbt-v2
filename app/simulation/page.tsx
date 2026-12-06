@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
@@ -6,9 +7,17 @@ import TrafficSim from '@/components/TrafficSim';
 export const metadata: Metadata = pageMetadata({
   title: 'Metro Manila Traffic Simulation — EDSA, NLEX, Skyway, SLEX',
   description:
-    'Watch a day of Metro Manila traffic hour by hour — a modelled time-lapse of speeds on EDSA, NLEX, Skyway and SLEX, southbound and northbound.',
+    'Watch a modelled day of Metro Manila traffic hour by hour on EDSA, the 7 MBT corridors, NLEX, Skyway and SLEX — and how many people one bus lane or rail line could move instead.',
   path: '/simulation',
-  ogTitle: 'Metro Manila Traffic Simulation | Manila Busway Transit',
+  ogTitle: 'Metro Manila Traffic, Hour by Hour | Manila Busway Transit',
+  ogDescription:
+    'A modelled day of traffic on EDSA and the MBT corridors, with the rail lines alongside. Press play and watch rush hour build.',
+  image: {
+    url: '/simulation-og.png',
+    width: 1200,
+    height: 630,
+    alt: 'Modelled Metro Manila traffic at 17:30: EDSA red in the evening rush, with MRT-3 running down its middle',
+  },
 });
 
 export default function SimulationPage() {
@@ -27,7 +36,10 @@ export default function SimulationPage() {
           See why <Link href="/edsa">the EDSA Busway works</Link>.
         </p>
       </div>
-      <TrafficSim />
+      {/* TrafficSim reads ?road=&t=&day= from the URL, so it renders on the client. */}
+      <Suspense fallback={<div style={{ height: 'calc(100vh - var(--nav-h))' }} aria-hidden />}>
+        <TrafficSim />
+      </Suspense>
     </>
   );
 }

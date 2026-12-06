@@ -37,6 +37,12 @@ const SECTIONS = [
         summary: 'Routes built for operators, not commuters. A 1987 framework governing a city that has completely transformed since.',
         accent: 'var(--l6)',
       },
+      {
+        href: '/simulation',
+        label: 'Traffic Simulation',
+        summary: 'Watch a modelled day of Metro Manila traffic, hour by hour — and how many people one bus lane or rail line could move instead.',
+        accent: 'var(--l4)',
+      },
     ],
   },
   {
