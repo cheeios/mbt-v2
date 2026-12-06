@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn';
+import EdsaDayPreview from '@/components/EdsaDayPreview';
 import RouteMap from '@/components/RouteMap';
 import { LINES } from '@/data/lines';
 import { MAP_IMAGE } from '@/lib/seo';
@@ -560,6 +561,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── A DAY ON EDSA (teaser for /simulation) ── */}
+      <EdsaDayPreview />
 
       {/* ── SECTION TEASERS ── */}
       <section style={{ padding: '80px 40px 100px', maxWidth: 1100, margin: '0 auto' }}>

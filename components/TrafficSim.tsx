@@ -255,7 +255,8 @@ export default function TrafficSim() {
   const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState(0);
   const [showBus, setShowBus] = useState(true);
-  const [showRail, setShowRail] = useState(true);
+  // Rail starts hidden so the roads read first; ?rail=1 (and copied links) turn it on.
+  const [showRail, setShowRail] = useState(() => params.get('rail') === '1');
   const [panelOpen, setPanelOpen] = useState(true);
   // Which road groups are expanded in the table (MBT corridors open by default).
   const [openGroups, setOpenGroups] = useState<Record<CorridorGroup, boolean>>({
@@ -604,7 +605,7 @@ export default function TrafficSim() {
   const chartName = CORRIDOR_BY_ID[chartId].name;
   const copyLink = async () => {
     // Built by hand so the time reads 17:30 rather than 17%3A30 when pasted.
-    const query = `road=${chartId}&t=${formatClock(t)}${day === 'weekend' ? '&day=weekend' : ''}`;
+    const query = `road=${chartId}&t=${formatClock(t)}${day === 'weekend' ? '&day=weekend' : ''}${showRail ? '&rail=1' : ''}`;
     const url = `${window.location.origin}/simulation?${query}`;
     window.history.replaceState(null, '', `/simulation?${query}`);
     try {
