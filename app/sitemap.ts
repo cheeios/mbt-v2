@@ -17,6 +17,7 @@ const PAGES: { path: string; priority: number; images?: string[] }[] = [
   { path: '/ltfrb', priority: 0.7 },
   { path: '/why', priority: 0.7 },
   { path: '/edsa', priority: 0.7 },
+  { path: '/simulation', priority: 0.6 },
   { path: '/gateways', priority: 0.7 },
   { path: '/jeepney', priority: 0.7 },
   { path: '/transparency', priority: 0.6 },
